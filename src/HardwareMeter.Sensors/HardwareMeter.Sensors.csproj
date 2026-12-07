@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Sensor source: the only project that references LibreHardwareMonitorLib. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- PrivateAssets="compile": projects referencing this one get the library at run time but cannot use its types. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" PrivateAssets="compile" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HardwareMeter.Core\HardwareMeter.Core.csproj" />
+  </ItemGroup>
+
+</Project>
