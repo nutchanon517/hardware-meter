@@ -37,3 +37,7 @@ The app asks for administrator rights on every launch (a UAC prompt), because re
 ## Commits
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by commitlint, locally through husky and in CI on every pull request.
+
+## License
+
+Hardware Meter is MIT-licensed (see [`LICENSE`](LICENSE)). It uses LibreHardwareMonitorLib, unmodified, under the Mozilla Public License 2.0. Third-party notices and license texts are in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
