@@ -23,6 +23,10 @@ internal sealed class TestApp
 
     public static TestApp Start(FakeSensorSource sensors) => new(sensors);
 
-    public MetricViewModel CpuMetric(string name) =>
-        Dashboard.Cards.Single(c => c.Title == "CPU").Metrics.Single(m => m.Name == name);
+    public MetricViewModel CpuMetric(string name) => Metric("CPU", name);
+
+    public MetricViewModel GpuMetric(string name) => Metric("GPU", name);
+
+    private MetricViewModel Metric(string card, string name) =>
+        Dashboard.Cards.Single(c => c.Title == card).Metrics.Single(m => m.Name == name);
 }

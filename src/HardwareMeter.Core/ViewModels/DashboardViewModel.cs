@@ -57,7 +57,7 @@ public sealed class MetricViewModel : INotifyPropertyChanged
 
     private void Show(Reading? reading)
     {
-        ValueText = reading?.Value is { } value ? _metric.Format(value) : Unavailable;
+        ValueText = reading?.Value is { } value ? _metric.Format(value, reading.Value.Total) : Unavailable;
         UnavailableReason = reading?.Reason?.Describe();
     }
 

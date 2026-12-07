@@ -5,13 +5,13 @@ namespace HardwareMeter.Tests;
 public class DashboardCpuCardTests
 {
     [Fact]
-    public void Dashboard_has_a_CPU_card_with_usage_then_temperature()
+    public void The_CPU_card_comes_first_with_usage_temperature_clock_and_power()
     {
         var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
 
-        var card = Assert.Single(app.Dashboard.Cards);
+        var card = app.Dashboard.Cards[0];
         Assert.Equal("CPU", card.Title);
-        Assert.Equal(["Usage", "Temperature"], card.Metrics.Select(m => m.Name));
+        Assert.Equal(["Usage", "Temperature", "Clock", "Power"], card.Metrics.Select(m => m.Name));
     }
 
     [Fact]
@@ -33,6 +33,55 @@ public class DashboardCpuCardTests
         // Fixture: Cpu / Load / "CPU Total" = 0.82, Cpu / Temperature / "CPU Package" = 57.
         Assert.Equal("0.8 %", app.CpuMetric("Usage").ValueText);
         Assert.Equal("57 °C", app.CpuMetric("Temperature").ValueText);
+    }
+
+    [Fact]
+    public void CPU_clock_is_the_average_of_the_P_core_and_E_core_clocks_in_GHz()
+    {
+        var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
+
+        app.Clock.Tick();
+
+        // Fixture: 8 P-cores at 4712.531 MHz, 3 E-cores at 3609.598 and 1 at 2005.3322; mean 4211.2 MHz.
+        // Bus Speed (100.27 MHz) is a Cpu Clock Sensor too, but not a core clock.
+        Assert.Equal("4.21 GHz", app.CpuMetric("Clock").ValueText);
+    }
+
+    [Fact]
+    public void When_one_core_clock_has_no_value_CPU_clock_shows_a_dash_rather_than_a_partial_average()
+    {
+        var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
+        app.Sensors.Set("Cpu", "Clock", "E-Core #4", null);
+
+        app.Clock.Tick();
+
+        Assert.Equal("—", app.CpuMetric("Clock").ValueText);
+        Assert.Equal("PawnIO driver failed to load", app.CpuMetric("Clock").UnavailableReason);
+    }
+
+    [Fact]
+    public void CPU_power_is_the_package_power()
+    {
+        var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
+
+        app.Clock.Tick();
+
+        // Fixture: Cpu / Power / "CPU Package" = 58.99; "CPU Cores" = 56.9 is only part of it.
+        Assert.Equal("59 W", app.CpuMetric("Power").ValueText);
+    }
+
+    [Fact]
+    public void Without_PawnIO_CPU_clock_and_power_show_a_dash_rather_than_the_0_W_the_Sensor_reports()
+    {
+        var app = TestApp.Start(SensorFixture.ElevatedWithoutPawnIo());
+
+        app.Clock.Tick();
+
+        // Fixture: core clocks are null and "CPU Package" power reads 0.
+        Assert.Equal("—", app.CpuMetric("Clock").ValueText);
+        Assert.Equal("PawnIO driver not installed", app.CpuMetric("Clock").UnavailableReason);
+        Assert.Equal("—", app.CpuMetric("Power").ValueText);
+        Assert.Equal("PawnIO driver not installed", app.CpuMetric("Power").UnavailableReason);
     }
 
     [Fact]
