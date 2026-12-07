@@ -1,0 +1,4720 @@
+{
+  "label": "elevated-pawnio",
+  "capturedAt": "2026-12-08T00:08:21.478281+07:00",
+  "elevated": true,
+  "pawnIoInstalled": true,
+  "pawnIoVersion": "2.2.0.0",
+  "sensorCount": 471,
+  "sensors": [
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "CPU Fan",
+      "identifier": "/lpc/nct6687d/0/control/0",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "Pump Fan",
+      "identifier": "/lpc/nct6687d/0/control/1",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "System Fan #1",
+      "identifier": "/lpc/nct6687d/0/control/2",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "System Fan #2",
+      "identifier": "/lpc/nct6687d/0/control/3",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "System Fan #3",
+      "identifier": "/lpc/nct6687d/0/control/4",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "System Fan #4",
+      "identifier": "/lpc/nct6687d/0/control/5",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "System Fan #5",
+      "identifier": "/lpc/nct6687d/0/control/6",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Control",
+      "sensorName": "System Fan #6",
+      "identifier": "/lpc/nct6687d/0/control/7",
+      "value": 100
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "\u002B12V",
+      "identifier": "/lpc/nct6687d/0/voltage/0",
+      "value": 12.096001
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "\u002B5V",
+      "identifier": "/lpc/nct6687d/0/voltage/1",
+      "value": 5.0200005
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "Vcore",
+      "identifier": "/lpc/nct6687d/0/voltage/2",
+      "value": 1.21
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "Voltage #1",
+      "identifier": "/lpc/nct6687d/0/voltage/3",
+      "value": 1.23
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "DIMM",
+      "identifier": "/lpc/nct6687d/0/voltage/4",
+      "value": 1.3520001
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "CPU I/O",
+      "identifier": "/lpc/nct6687d/0/voltage/5",
+      "value": 0.81600004
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "CPU System Agent",
+      "identifier": "/lpc/nct6687d/0/voltage/6",
+      "value": 0.906
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "Voltage #2",
+      "identifier": "/lpc/nct6687d/0/voltage/7",
+      "value": 1.5280001
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "AVCC3",
+      "identifier": "/lpc/nct6687d/0/voltage/8",
+      "value": 3.3160002
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "CPU Termination",
+      "identifier": "/lpc/nct6687d/0/voltage/9",
+      "value": 1.062
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "VRef",
+      "identifier": "/lpc/nct6687d/0/voltage/10",
+      "value": 1.8320001
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "VSB",
+      "identifier": "/lpc/nct6687d/0/voltage/11",
+      "value": 3.3320003
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "AVSB",
+      "identifier": "/lpc/nct6687d/0/voltage/12",
+      "value": 3.3320003
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Voltage",
+      "sensorName": "CMOS Battery",
+      "identifier": "/lpc/nct6687d/0/voltage/13",
+      "value": 3.1320002
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "CPU",
+      "identifier": "/lpc/nct6687d/0/temperature/0",
+      "value": 48.5
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "System",
+      "identifier": "/lpc/nct6687d/0/temperature/1",
+      "value": 44.5
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "VRM MOS",
+      "identifier": "/lpc/nct6687d/0/temperature/2",
+      "value": 46.5
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "PCH",
+      "identifier": "/lpc/nct6687d/0/temperature/3",
+      "value": 54
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "CPU Socket",
+      "identifier": "/lpc/nct6687d/0/temperature/4",
+      "value": 45.5
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "PCIe x1",
+      "identifier": "/lpc/nct6687d/0/temperature/5",
+      "value": 36
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Temperature",
+      "sensorName": "M2 #1",
+      "identifier": "/lpc/nct6687d/0/temperature/6",
+      "value": 31
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "CPU Fan",
+      "identifier": "/lpc/nct6687d/0/fan/0",
+      "value": 0
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "Pump Fan",
+      "identifier": "/lpc/nct6687d/0/fan/1",
+      "value": 3217
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "System Fan #1",
+      "identifier": "/lpc/nct6687d/0/fan/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "System Fan #2",
+      "identifier": "/lpc/nct6687d/0/fan/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "System Fan #3",
+      "identifier": "/lpc/nct6687d/0/fan/4",
+      "value": 0
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "System Fan #4",
+      "identifier": "/lpc/nct6687d/0/fan/5",
+      "value": 1368
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "System Fan #5",
+      "identifier": "/lpc/nct6687d/0/fan/6",
+      "value": 0
+    },
+    {
+      "hardwareType": "SuperIO",
+      "hardwareName": "Nuvoton NCT6687D",
+      "hardwareIdentifier": "/lpc/nct6687d/0",
+      "parentHardwareName": "MSI PRO Z690-A DDR4(MS-7D25)",
+      "sensorType": "Fan",
+      "sensorName": "System Fan #6",
+      "identifier": "/lpc/nct6687d/0/fan/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #1 Thread #1",
+      "identifier": "/intelcpu/0/load/2",
+      "value": 1.16
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #1 Thread #2",
+      "identifier": "/intelcpu/0/load/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #2 Thread #1",
+      "identifier": "/intelcpu/0/load/4",
+      "value": 1.16
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #2 Thread #2",
+      "identifier": "/intelcpu/0/load/5",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #3 Thread #1",
+      "identifier": "/intelcpu/0/load/6",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #3 Thread #2",
+      "identifier": "/intelcpu/0/load/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #4 Thread #1",
+      "identifier": "/intelcpu/0/load/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #4 Thread #2",
+      "identifier": "/intelcpu/0/load/9",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #5 Thread #1",
+      "identifier": "/intelcpu/0/load/10",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #5 Thread #2",
+      "identifier": "/intelcpu/0/load/11",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #6 Thread #1",
+      "identifier": "/intelcpu/0/load/12",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #6 Thread #2",
+      "identifier": "/intelcpu/0/load/13",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #7 Thread #1",
+      "identifier": "/intelcpu/0/load/14",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #7 Thread #2",
+      "identifier": "/intelcpu/0/load/15",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #8 Thread #1",
+      "identifier": "/intelcpu/0/load/16",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #8 Thread #2",
+      "identifier": "/intelcpu/0/load/17",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #9",
+      "identifier": "/intelcpu/0/load/18",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #10",
+      "identifier": "/intelcpu/0/load/19",
+      "value": 2.35
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #11",
+      "identifier": "/intelcpu/0/load/20",
+      "value": 1.16
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core #12",
+      "identifier": "/intelcpu/0/load/21",
+      "value": 10.47
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Total",
+      "identifier": "/intelcpu/0/load/0",
+      "value": 0.82
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "CPU Core Max",
+      "identifier": "/intelcpu/0/load/1",
+      "value": 10.47
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Core Max",
+      "identifier": "/intelcpu/0/temperature/0",
+      "value": 55
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Core Average",
+      "identifier": "/intelcpu/0/temperature/1",
+      "value": 47.166668
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #1",
+      "identifier": "/intelcpu/0/temperature/2",
+      "value": 43
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #2",
+      "identifier": "/intelcpu/0/temperature/3",
+      "value": 43
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #3",
+      "identifier": "/intelcpu/0/temperature/4",
+      "value": 46
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #4",
+      "identifier": "/intelcpu/0/temperature/5",
+      "value": 44
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #5",
+      "identifier": "/intelcpu/0/temperature/6",
+      "value": 55
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #6",
+      "identifier": "/intelcpu/0/temperature/7",
+      "value": 46
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #7",
+      "identifier": "/intelcpu/0/temperature/8",
+      "value": 51
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #8",
+      "identifier": "/intelcpu/0/temperature/9",
+      "value": 51
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #1",
+      "identifier": "/intelcpu/0/temperature/10",
+      "value": 46
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #2",
+      "identifier": "/intelcpu/0/temperature/11",
+      "value": 47
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #3",
+      "identifier": "/intelcpu/0/temperature/12",
+      "value": 47
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #4",
+      "identifier": "/intelcpu/0/temperature/13",
+      "value": 47
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "CPU Package",
+      "identifier": "/intelcpu/0/temperature/14",
+      "value": 57
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #1 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/15",
+      "value": 57
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #2 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/16",
+      "value": 57
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #3 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/17",
+      "value": 54
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #4 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/18",
+      "value": 56
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #5 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/19",
+      "value": 45
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #6 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/20",
+      "value": 54
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #7 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/21",
+      "value": 49
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "P-Core #8 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/22",
+      "value": 49
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #1 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/23",
+      "value": 54
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #2 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/24",
+      "value": 53
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #3 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/25",
+      "value": 53
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "E-Core #4 Distance to TjMax",
+      "identifier": "/intelcpu/0/temperature/26",
+      "value": 53
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #1",
+      "identifier": "/intelcpu/0/clock/1",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #2",
+      "identifier": "/intelcpu/0/clock/2",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #3",
+      "identifier": "/intelcpu/0/clock/3",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #4",
+      "identifier": "/intelcpu/0/clock/4",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #5",
+      "identifier": "/intelcpu/0/clock/5",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #6",
+      "identifier": "/intelcpu/0/clock/6",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #7",
+      "identifier": "/intelcpu/0/clock/7",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "P-Core #8",
+      "identifier": "/intelcpu/0/clock/8",
+      "value": 4712.531
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "E-Core #1",
+      "identifier": "/intelcpu/0/clock/9",
+      "value": 3609.598
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "E-Core #2",
+      "identifier": "/intelcpu/0/clock/10",
+      "value": 3609.598
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "E-Core #3",
+      "identifier": "/intelcpu/0/clock/11",
+      "value": 3609.598
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "E-Core #4",
+      "identifier": "/intelcpu/0/clock/12",
+      "value": 2005.3322
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Power",
+      "sensorName": "CPU Package",
+      "identifier": "/intelcpu/0/power/0",
+      "value": 58.991386
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Power",
+      "sensorName": "CPU Cores",
+      "identifier": "/intelcpu/0/power/1",
+      "value": 56.900192
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Power",
+      "sensorName": "CPU Memory",
+      "identifier": "/intelcpu/0/power/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Power",
+      "sensorName": "CPU Platform",
+      "identifier": "/intelcpu/0/power/4",
+      "value": 0
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "CPU Core",
+      "identifier": "/intelcpu/0/voltage/0",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #1",
+      "identifier": "/intelcpu/0/voltage/1",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #2",
+      "identifier": "/intelcpu/0/voltage/2",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #3",
+      "identifier": "/intelcpu/0/voltage/3",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #4",
+      "identifier": "/intelcpu/0/voltage/4",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #5",
+      "identifier": "/intelcpu/0/voltage/5",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #6",
+      "identifier": "/intelcpu/0/voltage/6",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #7",
+      "identifier": "/intelcpu/0/voltage/7",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "P-Core #8",
+      "identifier": "/intelcpu/0/voltage/8",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "E-Core #1",
+      "identifier": "/intelcpu/0/voltage/9",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "E-Core #2",
+      "identifier": "/intelcpu/0/voltage/10",
+      "value": 0.91918945
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "E-Core #3",
+      "identifier": "/intelcpu/0/voltage/11",
+      "value": 0.9124756
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "E-Core #4",
+      "identifier": "/intelcpu/0/voltage/12",
+      "value": 0.9124756
+    },
+    {
+      "hardwareType": "Cpu",
+      "hardwareName": "12th Gen Intel Core i7-12700K",
+      "hardwareIdentifier": "/intelcpu/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "Bus Speed",
+      "identifier": "/intelcpu/0/clock/0",
+      "value": 100.26661
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Virtual Memory",
+      "hardwareIdentifier": "/vram",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Memory Used",
+      "identifier": "/vram/data/2",
+      "value": 39.401264
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Virtual Memory",
+      "hardwareIdentifier": "/vram",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Memory Available",
+      "identifier": "/vram/data/3",
+      "value": 11.326408
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Virtual Memory",
+      "hardwareIdentifier": "/vram",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Memory",
+      "identifier": "/vram/load/1",
+      "value": 77.672134
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Total Memory",
+      "hardwareIdentifier": "/ram",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Memory Used",
+      "identifier": "/ram/data/0",
+      "value": 27.697136
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Total Memory",
+      "hardwareIdentifier": "/ram",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Memory Available",
+      "identifier": "/ram/data/1",
+      "value": 4.0305367
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Total Memory",
+      "hardwareIdentifier": "/ram",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Memory",
+      "identifier": "/ram/load/0",
+      "value": 87.29646
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "DIMM #1",
+      "identifier": "/memory/dimm/1/temperature/0",
+      "value": 43.75
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Temperature Sensor Resolution",
+      "identifier": "/memory/dimm/1/temperature/1",
+      "value": 0.25
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Thermal Sensor Low Limit",
+      "identifier": "/memory/dimm/1/temperature/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Thermal Sensor High Limit",
+      "identifier": "/memory/dimm/1/temperature/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Thermal Sensor Critical Limit",
+      "identifier": "/memory/dimm/1/temperature/4",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tCKAVGmin (Minimum Cycle Time)",
+      "identifier": "/memory/dimm/1/timing/20",
+      "value": 0.938
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tCKAVGmax (Maximum Cycle Time)",
+      "identifier": "/memory/dimm/1/timing/21",
+      "value": 1.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tAA (CAS Latency Time)",
+      "identifier": "/memory/dimm/1/timing/22",
+      "value": 13.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRCD (RAS to CAS Delay Time)",
+      "identifier": "/memory/dimm/1/timing/23",
+      "value": 13.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRP (Row Precharge Delay Time)",
+      "identifier": "/memory/dimm/1/timing/24",
+      "value": 13.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRAS (Active to Precharge Delay Time)",
+      "identifier": "/memory/dimm/1/timing/25",
+      "value": 33
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRC (Active to Active/Refresh Delay Time)",
+      "identifier": "/memory/dimm/1/timing/26",
+      "value": 46.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRFC1 (Refresh Recovery Delay Time)",
+      "identifier": "/memory/dimm/1/timing/27",
+      "value": 550
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRFC2 (Refresh Recovery Delay Time)",
+      "identifier": "/memory/dimm/1/timing/28",
+      "value": 350
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRFC4 (Refresh Recovery Delay Time)",
+      "identifier": "/memory/dimm/1/timing/29",
+      "value": 260
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tFAW (Four Activate Window Time)",
+      "identifier": "/memory/dimm/1/timing/30",
+      "value": 21
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRRD_S (Activate to Activate Delay Time)",
+      "identifier": "/memory/dimm/1/timing/31",
+      "value": 3.7
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRRD_L (Activate to Activate Delay Time)",
+      "identifier": "/memory/dimm/1/timing/32",
+      "value": 5.3
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tCCD_L (CAS to CAS Delay Time)",
+      "identifier": "/memory/dimm/1/timing/33",
+      "value": 5.356
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tWR (Write Recovery Time)",
+      "identifier": "/memory/dimm/1/timing/34",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tWTR_S (Write to Read Time)",
+      "identifier": "/memory/dimm/1/timing/35",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tWTR_L (Write to Read Time)",
+      "identifier": "/memory/dimm/1/timing/36",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#1)",
+      "hardwareIdentifier": "/memory/dimm/1",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Capacity",
+      "identifier": "/memory/dimm/1/data/50",
+      "value": 16
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "DIMM #3",
+      "identifier": "/memory/dimm/3/temperature/0",
+      "value": 42.75
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Temperature Sensor Resolution",
+      "identifier": "/memory/dimm/3/temperature/1",
+      "value": 0.25
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Thermal Sensor Low Limit",
+      "identifier": "/memory/dimm/3/temperature/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Thermal Sensor High Limit",
+      "identifier": "/memory/dimm/3/temperature/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Thermal Sensor Critical Limit",
+      "identifier": "/memory/dimm/3/temperature/4",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tCKAVGmin (Minimum Cycle Time)",
+      "identifier": "/memory/dimm/3/timing/20",
+      "value": 0.938
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tCKAVGmax (Maximum Cycle Time)",
+      "identifier": "/memory/dimm/3/timing/21",
+      "value": 1.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tAA (CAS Latency Time)",
+      "identifier": "/memory/dimm/3/timing/22",
+      "value": 13.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRCD (RAS to CAS Delay Time)",
+      "identifier": "/memory/dimm/3/timing/23",
+      "value": 13.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRP (Row Precharge Delay Time)",
+      "identifier": "/memory/dimm/3/timing/24",
+      "value": 13.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRAS (Active to Precharge Delay Time)",
+      "identifier": "/memory/dimm/3/timing/25",
+      "value": 33
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRC (Active to Active/Refresh Delay Time)",
+      "identifier": "/memory/dimm/3/timing/26",
+      "value": 46.5
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRFC1 (Refresh Recovery Delay Time)",
+      "identifier": "/memory/dimm/3/timing/27",
+      "value": 550
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRFC2 (Refresh Recovery Delay Time)",
+      "identifier": "/memory/dimm/3/timing/28",
+      "value": 350
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRFC4 (Refresh Recovery Delay Time)",
+      "identifier": "/memory/dimm/3/timing/29",
+      "value": 260
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tFAW (Four Activate Window Time)",
+      "identifier": "/memory/dimm/3/timing/30",
+      "value": 21
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRRD_S (Activate to Activate Delay Time)",
+      "identifier": "/memory/dimm/3/timing/31",
+      "value": 3.7
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tRRD_L (Activate to Activate Delay Time)",
+      "identifier": "/memory/dimm/3/timing/32",
+      "value": 5.3
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tCCD_L (CAS to CAS Delay Time)",
+      "identifier": "/memory/dimm/3/timing/33",
+      "value": 5.356
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tWR (Write Recovery Time)",
+      "identifier": "/memory/dimm/3/timing/34",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tWTR_S (Write to Read Time)",
+      "identifier": "/memory/dimm/3/timing/35",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Timing",
+      "sensorName": "tWTR_L (Write to Read Time)",
+      "identifier": "/memory/dimm/3/timing/36",
+      "value": 0
+    },
+    {
+      "hardwareType": "Memory",
+      "hardwareName": "Corsair - CMH32GX4M2D3600C18 (#3)",
+      "hardwareIdentifier": "/memory/dimm/3",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Capacity",
+      "identifier": "/memory/dimm/3/data/50",
+      "value": 16
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "GPU Core",
+      "identifier": "/gpu-nvidia/0/temperature/0",
+      "value": 43.703125
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "GPU Core",
+      "identifier": "/gpu-nvidia/0/clock/0",
+      "value": 1080
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "GPU Memory",
+      "identifier": "/gpu-nvidia/0/clock/4",
+      "value": 7001
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Fan",
+      "sensorName": "GPU Fan",
+      "identifier": "/gpu-nvidia/0/fan/1",
+      "value": 1164
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Control",
+      "sensorName": "GPU Fan",
+      "identifier": "/gpu-nvidia/0/control/1",
+      "value": 30
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Core",
+      "identifier": "/gpu-nvidia/0/load/0",
+      "value": 7
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Memory Controller",
+      "identifier": "/gpu-nvidia/0/load/1",
+      "value": 4
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Video Engine",
+      "identifier": "/gpu-nvidia/0/load/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Bus",
+      "identifier": "/gpu-nvidia/0/load/3",
+      "value": 100
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Power",
+      "identifier": "/gpu-nvidia/0/load/4",
+      "value": 13.111
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Board Power",
+      "identifier": "/gpu-nvidia/0/load/5",
+      "value": 16.546
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "GPU Core Voltage",
+      "identifier": "/gpu-nvidia/0/voltage/0",
+      "value": 0.855
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "D3D Dedicated Memory Used",
+      "identifier": "/gpu-nvidia/0/smalldata/3",
+      "value": 7600.4062
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "D3D Shared Memory Used",
+      "identifier": "/gpu-nvidia/0/smalldata/4",
+      "value": 349.73047
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D 3D",
+      "identifier": "/gpu-nvidia/0/load/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Video Decode",
+      "identifier": "/gpu-nvidia/0/load/18",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-nvidia/0/load/8",
+      "value": 0.31462717
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-nvidia/0/load/9",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Security",
+      "identifier": "/gpu-nvidia/0/load/16",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Video Encode",
+      "identifier": "/gpu-nvidia/0/load/19",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Optical Flow Accelerator 0",
+      "identifier": "/gpu-nvidia/0/load/15",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D JPEG Decode 1",
+      "identifier": "/gpu-nvidia/0/load/14",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-nvidia/0/load/10",
+      "value": 0.37014255
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-nvidia/0/load/11",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-nvidia/0/load/12",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-nvidia/0/load/13",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Security_1",
+      "identifier": "/gpu-nvidia/0/load/17",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "GPU Memory Junction",
+      "identifier": "/gpu-nvidia/0/temperature/3",
+      "value": 54
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "GPU Memory Total",
+      "identifier": "/gpu-nvidia/0/smalldata/2",
+      "value": 12227
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "GPU Memory Free",
+      "identifier": "/gpu-nvidia/0/smalldata/0",
+      "value": 4370
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "GPU Memory Used",
+      "identifier": "/gpu-nvidia/0/smalldata/1",
+      "value": 7856
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "GPU Memory",
+      "identifier": "/gpu-nvidia/0/load/3",
+      "value": 64.25489
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Power",
+      "sensorName": "GPU Package",
+      "identifier": "/gpu-nvidia/0/power/0",
+      "value": 37.182
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "GPU PCIe Rx",
+      "identifier": "/gpu-nvidia/0/throughput/0",
+      "value": 861361150
+    },
+    {
+      "hardwareType": "GpuNvidia",
+      "hardwareName": "NVIDIA GeForce RTX 5070",
+      "hardwareIdentifier": "/gpu-nvidia/0",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "GPU PCIe Tx",
+      "identifier": "/gpu-nvidia/0/throughput/1",
+      "value": 154303490
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Clock",
+      "sensorName": "GPU Core",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/clock/0",
+      "value": 650
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Voltage",
+      "sensorName": "GPU Core",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/voltage/0",
+      "value": 0.307
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Power",
+      "sensorName": "GPU Power",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/power/0",
+      "value": 0.011197151
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "D3D Shared Memory Total",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/smalldata/2",
+      "value": 16244.568
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "D3D Shared Memory Free",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/smalldata/1",
+      "value": 16233.396
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "SmallData",
+      "sensorName": "D3D Shared Memory Used",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/smalldata/0",
+      "value": 11.171875
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D 3D",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/6",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Video Decode",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/9",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Copy",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Video Processing",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/11",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Video Decode",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/10",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D ",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/0",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D ",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D ",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D ",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D ",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/4",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D GDI Render",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D Video Processing",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/12",
+      "value": 0
+    },
+    {
+      "hardwareType": "GpuIntel",
+      "hardwareName": "Intel(R) UHD Graphics 770",
+      "hardwareIdentifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "D3D ",
+      "identifier": "/gpu-intel-integrated/%5C%5C%3F%5CPCI%23VEN_8086%26DEV_4680%26SUBSYS_7D251462%26REV_0C%233%2611583659%260%2610%23%7B1ca05180-a699-450a-9a0c-de4fbe3ddd89%7D/load/5",
+      "value": 0
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Composite Temperature",
+      "identifier": "/nvme/0/temperature/0",
+      "value": 51
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Warning Temperature",
+      "identifier": "/nvme/0/temperature/10",
+      "value": 83
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Temperature",
+      "sensorName": "Critical Temperature",
+      "identifier": "/nvme/0/temperature/11",
+      "value": 87
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Level",
+      "sensorName": "Life",
+      "identifier": "/nvme/0/level/20",
+      "value": 96
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Read",
+      "identifier": "/nvme/0/data/21",
+      "value": 119799
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Written",
+      "identifier": "/nvme/0/data/22",
+      "value": 87757
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Factor",
+      "sensorName": "Power On Count",
+      "identifier": "/nvme/0/factor/23",
+      "value": 1990
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Factor",
+      "sensorName": "Power On Hours",
+      "identifier": "/nvme/0/factor/24",
+      "value": 18380
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Used Space",
+      "identifier": "/nvme/0/load/30",
+      "value": 85.41461
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Free Space",
+      "identifier": "/nvme/0/data/31",
+      "value": 145.88379
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Total Space",
+      "identifier": "/nvme/0/data/32",
+      "value": 1000.2049
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Read Activity",
+      "identifier": "/nvme/0/load/51",
+      "value": 9.873478
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Write Activity",
+      "identifier": "/nvme/0/load/52",
+      "value": 0.07172027
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Total Activity",
+      "identifier": "/nvme/0/load/53",
+      "value": 8.680041
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Read Rate",
+      "identifier": "/nvme/0/throughput/54",
+      "value": 54229360
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Write Rate",
+      "identifier": "/nvme/0/throughput/55",
+      "value": 415993.38
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Level",
+      "sensorName": "Available Spare",
+      "identifier": "/nvme/0/level/100",
+      "value": 100
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Level",
+      "sensorName": "Available Spare Threshold",
+      "identifier": "/nvme/0/level/101",
+      "value": 10
+    },
+    {
+      "hardwareType": "Storage",
+      "hardwareName": "WDS100T1X0E-00AFY0",
+      "hardwareIdentifier": "/nvme/0",
+      "parentHardwareName": null,
+      "sensorType": "Level",
+      "sensorName": "Percentage Used",
+      "identifier": "/nvme/0/level/102",
+      "value": 4
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet",
+      "hardwareIdentifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet",
+      "hardwareIdentifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet",
+      "hardwareIdentifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet",
+      "hardwareIdentifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet",
+      "hardwareIdentifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B00F67758-B78A-4EA7-85E0-9830B1DD3014%7D/load/1",
+      "value": "NaN"
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 2",
+      "hardwareIdentifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 2",
+      "hardwareIdentifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 2",
+      "hardwareIdentifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 2",
+      "hardwareIdentifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 2",
+      "hardwareIdentifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B1CAC6A67-E4DF-4D00-8CF6-DE83322B6451%7D/load/1",
+      "value": "NaN"
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 3",
+      "hardwareIdentifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 3",
+      "hardwareIdentifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 3",
+      "hardwareIdentifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 3",
+      "hardwareIdentifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 3",
+      "hardwareIdentifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B7C2DD9FF-C403-4EE4-8BCD-D569B1FF8348%7D/load/1",
+      "value": "NaN"
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4",
+      "hardwareIdentifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4",
+      "hardwareIdentifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4",
+      "hardwareIdentifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4",
+      "hardwareIdentifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4",
+      "hardwareIdentifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B47791E76-BC26-4218-AA57-46512AFF8AB0%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEA99-F1ED-11F1-810F-806E6F6E6963%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEA9A-F1ED-11F1-810F-806E6F6E6963%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 4-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEA98-F1ED-11F1-810F-806E6F6E6963%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5",
+      "hardwareIdentifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D/data/2",
+      "value": 0.40536454
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5",
+      "hardwareIdentifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D/data/3",
+      "value": 10.456176
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5",
+      "hardwareIdentifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D/throughput/7",
+      "value": 2364.6567
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5",
+      "hardwareIdentifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D/throughput/8",
+      "value": 2253.7073
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5",
+      "hardwareIdentifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B350A26CB-A063-4529-892B-E127DF14BD6C%7D/load/1",
+      "value": 0.003694691
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D/data/2",
+      "value": 0.40536454
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D/data/3",
+      "value": 10.456176
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D/throughput/7",
+      "value": 2364.6606
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D/throughput/8",
+      "value": 2253.711
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEA9D-F1ED-11F1-810F-806E6F6E6963%7D/load/1",
+      "value": 0.0036946973
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D/data/2",
+      "value": 0.40536454
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D/data/3",
+      "value": 10.456176
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D/throughput/7",
+      "value": 2364.6558
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D/throughput/8",
+      "value": 2253.7063
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEA9E-F1ED-11F1-810F-806E6F6E6963%7D/load/1",
+      "value": 0.0036946896
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D/data/2",
+      "value": 0.40536454
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D/data/3",
+      "value": 10.456176
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D/throughput/7",
+      "value": 2364.6482
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D/throughput/8",
+      "value": 2253.6992
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet 5-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEA9C-F1ED-11F1-810F-806E6F6E6963%7D/load/1",
+      "value": 0.003694678
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet (Kernel Debugger)",
+      "hardwareIdentifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet (Kernel Debugger)",
+      "hardwareIdentifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet (Kernel Debugger)",
+      "hardwareIdentifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet (Kernel Debugger)",
+      "hardwareIdentifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Ethernet (Kernel Debugger)",
+      "hardwareIdentifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BA72B9B6A-6129-436F-B932-775873FDEB77%7D/load/1",
+      "value": "NaN"
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10",
+      "hardwareIdentifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10",
+      "hardwareIdentifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10",
+      "hardwareIdentifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10",
+      "hardwareIdentifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10",
+      "hardwareIdentifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BCCD012D5-64B1-4C60-AC41-DD6F267D58FF%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B0CF6B9E1-631A-11ED-BD0C-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEE76-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEE77-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 10-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEE75-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 5",
+      "hardwareIdentifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 5",
+      "hardwareIdentifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 5",
+      "hardwareIdentifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 5",
+      "hardwareIdentifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 5",
+      "hardwareIdentifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BDD9A5A0C-F756-4A01-A727-399B3A170EE0%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6",
+      "hardwareIdentifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6",
+      "hardwareIdentifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6",
+      "hardwareIdentifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6",
+      "hardwareIdentifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6",
+      "hardwareIdentifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B0C6E2146-6312-469A-AAD5-6967A69E6E2F%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD2-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 6-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD1-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7",
+      "hardwareIdentifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7",
+      "hardwareIdentifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7",
+      "hardwareIdentifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7",
+      "hardwareIdentifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7",
+      "hardwareIdentifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BE7CDF01E-FFC7-4655-94CB-5CAE55808C05%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD4-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 7-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD3-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8",
+      "hardwareIdentifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8",
+      "hardwareIdentifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8",
+      "hardwareIdentifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8",
+      "hardwareIdentifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8",
+      "hardwareIdentifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BB49CAF60-FB91-4D60-B92A-378278195BF0%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD6-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 8-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD5-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9",
+      "hardwareIdentifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9",
+      "hardwareIdentifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9",
+      "hardwareIdentifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9",
+      "hardwareIdentifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9",
+      "hardwareIdentifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BFE37DDCF-B985-422C-A99D-721448EB58AD%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B0CF6B83F-631A-11ED-BD0C-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBCF-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBD0-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Local Area Connection* 9-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBCE-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Tailscale",
+      "hardwareIdentifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D/data/2",
+      "value": 0.0016114525
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Tailscale",
+      "hardwareIdentifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Tailscale",
+      "hardwareIdentifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Tailscale",
+      "hardwareIdentifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Tailscale",
+      "hardwareIdentifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B37217669-42DA-4657-A55B-0D995D328250%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D/data/2",
+      "value": 0.0019678026
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D/data/3",
+      "value": 3.0007213E-06
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B87249149-7D8F-4176-B7CF-D24EA868A400%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0.0019678026
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 3.0007213E-06
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEDCF-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0.0019678026
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 3.0007213E-06
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEDD0-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0.0019678026
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 3.0007213E-06
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vEthernet (WSL (Hyper-V firewall))-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEDCE-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))",
+      "hardwareIdentifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B76C12905-EA0C-456A-B141-65E16B697B11%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Hyper-V Virtual Switch Extension Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Hyper-V Virtual Switch Extension Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Hyper-V Virtual Switch Extension Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Hyper-V Virtual Switch Extension Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Hyper-V Virtual Switch Extension Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEDCC-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Virtual Filtering Platform VMSwitch Extension-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Virtual Filtering Platform VMSwitch Extension-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Virtual Filtering Platform VMSwitch Extension-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Virtual Filtering Platform VMSwitch Extension-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "vSwitch (WSL (Hyper-V firewall))-Virtual Filtering Platform VMSwitch Extension-0000",
+      "hardwareIdentifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEDCD-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi",
+      "hardwareIdentifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi",
+      "hardwareIdentifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi",
+      "hardwareIdentifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi",
+      "hardwareIdentifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi",
+      "hardwareIdentifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7BF800C50C-1765-4449-A359-F0AFA482A457%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Native WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B0CF6B826-631A-11ED-BD0C-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-QoS Packet Scheduler-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBBF-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Virtual WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Virtual WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Virtual WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Virtual WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-Virtual WiFi Filter Driver-0000",
+      "hardwareIdentifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B0CF6B825-631A-11ED-BD0C-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP 802.3 MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBC0-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Uploaded",
+      "identifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D/data/2",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Data",
+      "sensorName": "Data Downloaded",
+      "identifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D/data/3",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Upload Speed",
+      "identifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/7",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Throughput",
+      "sensorName": "Download Speed",
+      "identifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D/throughput/8",
+      "value": 0
+    },
+    {
+      "hardwareType": "Network",
+      "hardwareName": "Wi-Fi-WFP Native MAC Layer LightWeight Filter-0000",
+      "hardwareIdentifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D",
+      "parentHardwareName": null,
+      "sensorType": "Load",
+      "sensorName": "Network Utilization",
+      "identifier": "/nic/%7B381EEBBD-F1ED-11F1-810F-D8BBC19AAB54%7D/load/1",
+      "value": 0
+    }
+  ]
+}

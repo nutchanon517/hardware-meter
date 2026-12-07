@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HardwareMeter.App/HardwareMeter.App.csproj" />
+    <Project Path="src/HardwareMeter.Core/HardwareMeter.Core.csproj" />
+    <Project Path="src/HardwareMeter.Sensors/HardwareMeter.Sensors.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HardwareMeter.Tests/HardwareMeter.Tests.csproj" />
+  </Folder>
+</Solution>

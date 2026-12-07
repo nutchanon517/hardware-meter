@@ -1,0 +1,4 @@
+bin/
+obj/
+# LHM full reports hold motherboard serials and SMBIOS data; keep local only.
+fixtures/*.report.txt
