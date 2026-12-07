@@ -12,11 +12,13 @@ internal sealed class TestApp
     {
         Sensors = sensors;
         Clock = new ManualClock();
-        Dashboard = new DashboardViewModel(new MonitoringCore(Sensors, Clock));
+        ErrorLog = new RecordingErrorLog();
+        Dashboard = new DashboardViewModel(new MonitoringCore(Sensors, Clock, ErrorLog));
     }
 
     public FakeSensorSource Sensors { get; }
     public ManualClock Clock { get; }
+    public RecordingErrorLog ErrorLog { get; }
     public DashboardViewModel Dashboard { get; }
 
     public static TestApp Start(FakeSensorSource sensors) => new(sensors);

@@ -39,6 +39,13 @@ internal sealed class FakeSensorSource(IEnumerable<Sensor> sensors, bool pawnIoI
     public void Remove(string hardwareType, string sensorType, string name) =>
         _sensors.RemoveAll(s => s.Is(hardwareType, sensorType, name));
 
+    /// <summary>Returns the single Sensor matching hardware type, Sensor type and name.</summary>
+    public Sensor Get(string hardwareType, string sensorType, string name) =>
+        _sensors.Single(s => s.Is(hardwareType, sensorType, name));
+
+    /// <summary>Adds a Sensor, as when hardware reappears.</summary>
+    public void Add(Sensor sensor) => _sensors.Add(sensor);
+
     private List<int> Matching(string hardwareType, string sensorType, string name) =>
         Enumerable.Range(0, _sensors.Count).Where(i => _sensors[i].Is(hardwareType, sensorType, name)).ToList();
 }

@@ -1,7 +1,9 @@
+using HardwareMeter.Core.Logging;
+
 namespace HardwareMeter.Core.Monitoring;
 
 /// <summary>The production Clock: ticks every second on a thread-pool thread.</summary>
-public sealed class TimerClock : IClock, IDisposable
+public sealed class TimerClock(IErrorLog log) : IClock, IDisposable
 {
     private readonly PeriodicTimer _timer = new(TimeSpan.FromSeconds(1));
     private readonly CancellationTokenSource _stop = new();
@@ -27,7 +29,7 @@ public sealed class TimerClock : IClock, IDisposable
         }
     }
 
-    // One failing tick must not stop the Clock. Error logging arrives with #5.
+    // One failing tick must not stop the Clock.
     private void RaiseTicked()
     {
         try
@@ -36,7 +38,7 @@ public sealed class TimerClock : IClock, IDisposable
         }
         catch (Exception e)
         {
-            System.Diagnostics.Trace.TraceError($"Tick failed: {e}");
+            log.Error("Tick failed.", e);
         }
     }
 

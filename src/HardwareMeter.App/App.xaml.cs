@@ -1,4 +1,5 @@
 using System.Windows;
+using HardwareMeter.Core.Logging;
 using HardwareMeter.Core.Monitoring;
 using HardwareMeter.Core.ViewModels;
 using HardwareMeter.Sensors;
@@ -15,9 +16,15 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _sensors = new LibreHardwareMonitorSensorSource();
-        _clock = new TimerClock();
-        var dashboard = new DashboardViewModel(new MonitoringCore(_sensors, _clock));
+        var log = new DailyFileLog(DailyFileLog.DefaultDirectory, () => DateTimeOffset.Now);
+        DispatcherUnhandledException += (_, args) => log.Error("Unhandled UI error.", args.Exception);
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+            log.Error("Unhandled error.", args.ExceptionObject as Exception);
+        TaskScheduler.UnobservedTaskException += (_, args) => log.Error("Unobserved task error.", args.Exception);
+
+        _sensors = new LibreHardwareMonitorSensorSource(log);
+        _clock = new TimerClock(log);
+        var dashboard = new DashboardViewModel(new MonitoringCore(_sensors, _clock, log));
 
         MainWindow = new MainWindow { DataContext = dashboard };
         MainWindow.Show();
