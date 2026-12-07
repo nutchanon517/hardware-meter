@@ -20,7 +20,9 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="14" />
-                                        <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontSize="16" FontWeight="SemiBold" />
+                                        <!-- The tooltip explains a "—"; it is null, so not shown, while there is a value. -->
+                                        <TextBlock Grid.Column="1" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                                   ToolTipService.InitialShowDelay="200" FontSize="16" FontWeight="SemiBold" />
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

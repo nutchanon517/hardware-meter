@@ -1,23 +1,30 @@
+using HardwareMeter.Core.Logging;
 using HardwareMeter.Core.Sensors;
 
 namespace HardwareMeter.Core.Monitoring;
 
-/// <summary>The value of one Metric at one moment; <see cref="Value"/> is null when it can't be read.</summary>
-public readonly record struct Reading(DateTimeOffset At, double? Value);
+/// <summary>
+/// The value of one Metric at one moment. When it can't be read, <see cref="Value"/> is null and
+/// <see cref="Reason"/> says why.
+/// </summary>
+public readonly record struct Reading(DateTimeOffset At, double? Value, Unavailability? Reason = null);
 
 /// <summary>
 /// On each Clock tick, reads a Sensor snapshot and maps it to one Reading per Metric in the catalogue.
+/// Metrics are re-read every tick, so one that becomes readable again shows values without a restart.
 /// </summary>
 public sealed class MonitoringCore
 {
     private readonly ISensorSource _sensors;
     private readonly IClock _clock;
+    private readonly IErrorLog _log;
     private IReadOnlyDictionary<Metric, Reading> _current = new Dictionary<Metric, Reading>();
 
-    public MonitoringCore(ISensorSource sensors, IClock clock)
+    public MonitoringCore(ISensorSource sensors, IClock clock, IErrorLog log)
     {
         _sensors = sensors;
         _clock = clock;
+        _log = log;
         _clock.Ticked += (_, _) => Tick();
     }
 
@@ -31,20 +38,47 @@ public sealed class MonitoringCore
     {
         var at = _clock.Now;
         SensorSnapshot? snapshot;
+        Exception? readError = null;
         try
         {
             snapshot = _sensors.Read();
         }
-        catch (Exception)
+        catch (Exception e)
         {
             // A failed hardware read makes every Reading unavailable rather than leaving stale values.
-            // The reason and error logging arrive with #5.
             snapshot = null;
+            readError = e;
         }
 
+        var previous = _current;
         _current = MetricCatalogue.All.ToDictionary(
             m => m,
-            m => new Reading(at, snapshot is null ? null : SensorMapping.Map(m, snapshot)));
+            m => snapshot is null ? new Reading(at, null, Unavailability.ReadFailed) : SensorMapping.Map(m, snapshot, at));
+
+        LogNewErrors(previous, readError);
         Updated?.Invoke(this, EventArgs.Empty);
     }
+
+    // Errors are logged when they start, not on every tick, so a lasting failure doesn't flood the log.
+    private void LogNewErrors(IReadOnlyDictionary<Metric, Reading> previous, Exception? readError)
+    {
+        foreach (var (metric, reading) in _current)
+        {
+            if (reading.Reason is not { } reason || !IsError(reason))
+                continue;
+            if (previous.TryGetValue(metric, out var before) && before.Reason == reason)
+                continue;
+
+            if (reason == Unavailability.ReadFailed)
+            {
+                _log.Error("Reading the Sensors failed.", readError);
+                return; // Every Metric fails together; one entry is enough.
+            }
+
+            _log.Error($"{MetricCatalogue.DisplayName(metric.Component)} {metric.DisplayName}: {reason.Describe()}.");
+        }
+    }
+
+    private static bool IsError(Unavailability reason) =>
+        reason is Unavailability.PawnIoFailedToLoad or Unavailability.ReadFailed;
 }

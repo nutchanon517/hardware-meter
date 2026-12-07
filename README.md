@@ -8,7 +8,7 @@ So far the Dashboard shows a CPU card with CPU usage and CPU package temperature
 
 - Windows 10 or 11
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- The PawnIO driver, for CPU temperatures: `winget install namazso.PawnIO`. Without it, CPU temperature shows "—".
+- The PawnIO driver, for CPU temperatures: `winget install namazso.PawnIO`. Without it, CPU temperature shows "—" with the tooltip "PawnIO driver not installed".
 - Node.js, only for the commit-message hooks (`npm install`)
 
 ## Build, test and run
@@ -24,6 +24,10 @@ The app asks for administrator rights on every launch (a UAC prompt), because re
 ```powershell
 .\src\HardwareMeter.App\bin\Debug\net10.0-windows\HardwareMeter.exe
 ```
+
+## Troubleshooting
+
+A Metric that can't be read shows "—"; hover over it to see why. Errors, such as the PawnIO driver failing to load, are written to a daily log file in `%LOCALAPPDATA%\HardwareMeter\logs` (`hardwaremeter-yyyy-MM-dd.log`). Files older than 7 days are deleted.
 
 ## Layout
 

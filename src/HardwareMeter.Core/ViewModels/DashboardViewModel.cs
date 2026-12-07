@@ -30,6 +30,7 @@ public sealed class MetricViewModel : INotifyPropertyChanged
 
     private readonly Metric _metric;
     private string _valueText = Unavailable;
+    private string? _unavailableReason;
 
     public MetricViewModel(Metric metric, MonitoringCore monitoring)
     {
@@ -45,10 +46,20 @@ public sealed class MetricViewModel : INotifyPropertyChanged
         private set => SetField(ref _valueText, value);
     }
 
+    /// <summary>Why the value shows "—", for the tooltip; null while it shows a value or before the first tick.</summary>
+    public string? UnavailableReason
+    {
+        get => _unavailableReason;
+        private set => SetField(ref _unavailableReason, value);
+    }
+
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    private void Show(Reading? reading) =>
+    private void Show(Reading? reading)
+    {
         ValueText = reading?.Value is { } value ? _metric.Format(value) : Unavailable;
+        UnavailableReason = reading?.Reason?.Describe();
+    }
 
     private void SetField<T>(ref T field, T value, [CallerMemberName] string? name = null)
     {
