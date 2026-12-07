@@ -40,4 +40,4 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## License
 
-Hardware Meter is MIT-licensed (see [`LICENSE`](LICENSE)). It uses LibreHardwareMonitorLib, unmodified, under the Mozilla Public License 2.0. Third-party notices and license texts are in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
+Hardware Meter is MIT-licensed (see [`LICENSE`](LICENSE)). It uses LibreHardwareMonitorLib (MPL-2.0) and its dependencies (MPL-2.0, Apache-2.0 and MIT), all unmodified. Third-party notices and license texts are in [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
