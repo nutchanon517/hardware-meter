@@ -1,0 +1,76 @@
+using HardwareMeter.Core.Settings;
+
+namespace HardwareMeter.Tests;
+
+public sealed class SettingsStoreTests : IDisposable
+{
+    private readonly string _directory = Path.Combine(Path.GetTempPath(), "HardwareMeterTests", Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_directory))
+            Directory.Delete(_directory, recursive: true);
+    }
+
+    private JsonSettingsStore CreateStore() => new(Path.Combine(_directory, "settings.json"));
+
+    [Fact]
+    public void Without_a_settings_file_the_spec_defaults_are_loaded()
+    {
+        var settings = CreateStore().Load();
+
+        Assert.Equal("Ctrl+Shift+O", settings.OverlayHotkey);
+        Assert.Equal(OverlayCorner.TopRight, settings.OverlayCorner);
+        Assert.Null(settings.OverlayMonitor);
+        Assert.False(settings.OverlayVisible);
+        Assert.False(settings.StartWithWindows);
+    }
+
+    [Fact]
+    public void Saved_settings_are_restored_on_the_next_launch()
+    {
+        var saved = new AppSettings
+        {
+            OverlayHotkey = "Ctrl+Alt+H",
+            OverlayCorner = OverlayCorner.BottomLeft,
+            OverlayMonitor = @"\\.\DISPLAY2",
+            OverlayVisible = true,
+            StartWithWindows = true,
+        };
+
+        CreateStore().Save(saved);
+        var restored = CreateStore().Load();
+
+        Assert.Equal(saved, restored);
+    }
+
+    [Theory]
+    [InlineData("{ not json")]
+    [InlineData("")]
+    [InlineData("null")]
+    [InlineData("[1, 2, 3]")]
+    [InlineData("""{ "OverlayCorner": "Middle" }""")]
+    [InlineData("""{ "OverlayHotkey": null }""")]
+    public void A_corrupt_settings_file_falls_back_to_the_defaults(string contents)
+    {
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(Path.Combine(_directory, "settings.json"), contents);
+
+        var settings = CreateStore().Load();
+
+        Assert.Equal(new AppSettings(), settings);
+    }
+
+    [Fact]
+    public void A_settings_file_missing_some_settings_keeps_the_defaults_for_those()
+    {
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(Path.Combine(_directory, "settings.json"), """{ "StartWithWindows": true }""");
+
+        var settings = CreateStore().Load();
+
+        Assert.True(settings.StartWithWindows);
+        Assert.Equal("Ctrl+Shift+O", settings.OverlayHotkey);
+        Assert.Equal(OverlayCorner.TopRight, settings.OverlayCorner);
+    }
+}
