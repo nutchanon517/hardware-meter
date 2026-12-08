@@ -22,6 +22,7 @@ public sealed class DashboardViewModel : ObservableObject
     private Layout _layout;
     private double _cardWidth;
     private FocusViewModel? _focus;
+    private ComponentCardViewModel _compactCard;
     private FocusArrangement _focusArrangement = FocusArrangement.For(Layout.Horizontal, DashboardLayout.FirstRunWidth);
 
     public DashboardViewModel(MonitoringCore monitoring, LiveSettings settings, IErrorLog log, IDisplays displays)
@@ -39,9 +40,11 @@ public sealed class DashboardViewModel : ObservableObject
             .ToArray();
         Filter = Cards.Select(c => new ComponentToggleViewModel(c.Component, settings, log)).ToArray();
         ShownCards = Shown();
+        _compactCard = CardFor(settings.Current.CompactComponent);
         Arrange();
 
         var filter = settings.Current.ComponentFilter;
+        settings.Changed += (_, _) => SetField(ref _compactCard, CardFor(settings.Current.CompactComponent), nameof(CompactCard));
         settings.Changed += (_, _) =>
         {
             if (settings.Current.ComponentFilter == filter)
@@ -80,6 +83,31 @@ public sealed class DashboardViewModel : ObservableObject
                 return;
             _cardWidth = value;
             OnPropertyChanged(nameof(CardWidth));
+        }
+    }
+
+    /// <summary>
+    /// The Compact Component's card: the one Component Compact shows in Overview, picked from any of
+    /// <see cref="Cards"/> whether or not the Component filter shows it. CPU until the user picks one. The choice is
+    /// remembered; if it can't be saved it still applies until the app closes, and the error is logged.
+    /// </summary>
+    public ComponentCardViewModel CompactCard
+    {
+        get => _compactCard;
+        set
+        {
+            if (value == _compactCard)
+                return;
+            AppSettings Changed(AppSettings s) => s with { CompactComponent = value.Component };
+            try
+            {
+                _settings.Change(Changed);
+            }
+            catch (Exception e)
+            {
+                _log.Error($"Couldn't save {value.Title} as the Compact Component.", e);
+                _settings.ChangeUnsaved(Changed);
+            }
         }
     }
 
@@ -150,6 +178,8 @@ public sealed class DashboardViewModel : ObservableObject
         if (Focus is not null)
             Focus.Arrangement = FocusArrangement;
     }
+
+    private ComponentCardViewModel CardFor(Component component) => Cards.Single(c => c.Component == component);
 
     private ComponentCardViewModel[] Shown() =>
         Cards.Where(c => _settings.Current.ComponentFilter.Contains(c.Component)).ToArray();
@@ -229,6 +259,7 @@ public sealed class ComponentCardViewModel : ObservableObject
         _log = log;
         Title = MetricCatalogue.DisplayName(component);
         Metrics = metrics;
+        KeyMetrics = MetricCatalogue.Key(component).Select(k => metrics.Single(m => m.Metric == k)).ToArray();
         var temperature = MetricCatalogue.Temperature(component);
         MainGraph = new MainGraphViewModel(
             metrics.Single(m => m.Metric == MetricCatalogue.Main(component)),
@@ -251,6 +282,9 @@ public sealed class ComponentCardViewModel : ObservableObject
     public Component Component => _component;
 
     public IReadOnlyList<MetricViewModel> Metrics { get; }
+
+    /// <summary>The Metrics Compact shows as large numbers, in catalogue order (<see cref="MetricCatalogue.Key"/>).</summary>
+    public IReadOnlyList<MetricViewModel> KeyMetrics { get; }
 
     /// <summary>The graph the Detail shows.</summary>
     public MainGraphViewModel MainGraph { get; }

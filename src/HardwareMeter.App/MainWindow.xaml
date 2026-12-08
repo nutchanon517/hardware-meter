@@ -130,6 +130,9 @@
                     <DataTrigger Binding="{Binding IsInFocus}" Value="True">
                         <Setter Property="Visibility" Value="Collapsed" />
                     </DataTrigger>
+                    <DataTrigger Binding="{Binding Layout}" Value="{x:Static vm:Layout.Compact}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
                 </Style.Triggers>
             </Style>
         </DockPanel.Style>
@@ -263,11 +266,93 @@
             </ItemsControl>
         </ScrollViewer>
     </DockPanel>
+    <!-- Compact's Overview: the Compact Component's key Metrics as large numbers, scaled down to fit so the window
+         never scrolls, under a dropdown that picks the Compact Component from every Component, filtered or not.
+         Clicking the numbers, or pressing Enter on them, opens that Component's Focus. -->
+    <DockPanel>
+        <DockPanel.Style>
+            <Style TargetType="DockPanel">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding Layout}" Value="{x:Static vm:Layout.Compact}" />
+                            <Condition Binding="{Binding IsInFocus}" Value="False" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Visible" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+        </DockPanel.Style>
+        <ComboBox DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="6,4,6,0" MinWidth="96"
+                  Style="{StaticResource ChipDropdown}"
+                  ItemsSource="{Binding Cards}" SelectedItem="{Binding CompactCard}" DisplayMemberPath="Title"
+                  ToolTip="The Component shown here" AutomationProperties.Name="Compact Component" />
+        <Border Style="{StaticResource OverviewCard}" DataContext="{Binding CompactCard}" Margin="4"
+                Padding="6,2" VerticalAlignment="Stretch"
+                MouseLeftButtonDown="OnCardMouseDown" MouseLeftButtonUp="OnCardMouseUp" KeyDown="OnCardKeyDown"
+                AutomationProperties.Name="{Binding Title, StringFormat='Open {0} in Focus'}">
+            <!-- Each number has half the room and shrinks only itself to fit, so a long one ("7.7 / 11.9 GB")
+                 never shrinks the other. -->
+            <ItemsControl ItemsSource="{Binding KeyMetrics}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="4,0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="12" />
+                                <TextBlock Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                           FontSize="30" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Viewbox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </DockPanel>
     <!-- The Focus page: null in Overview, so its graphs exist only while a Component is in Focus. -->
     <ContentControl Content="{Binding Focus}" Focusable="False">
         <ContentControl.Resources>
             <DataTemplate DataType="{x:Type vm:FocusViewModel}">
+                <Grid>
+                <!-- Compact: Back and the current main value over the main graph, which fills the window. -->
                 <DockPanel>
+                    <DockPanel.Style>
+                        <Style TargetType="DockPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding DataContext.Layout, RelativeSource={RelativeSource AncestorType=Window}}"
+                                             Value="{x:Static vm:Layout.Compact}">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DockPanel.Style>
+                    <DockPanel DockPanel.Dock="Top" Margin="6,6,8,0">
+                        <Button Content="Back" Click="OnBackClick" Style="{StaticResource BackButton}"
+                                ToolTip="Back to the Overview (Esc)" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding MainGraph.Metric.ValueText}" ToolTip="{Binding MainGraph.Metric.UnavailableReason}"
+                                   FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <local:HistoryGraph Margin="6" ShowsHover="True"
+                                        Metric="{Binding MainGraph.Metric}" SecondAxisMetric="{Binding MainGraph.Temperature}" />
+                </DockPanel>
+                <DockPanel>
+                    <DockPanel.Style>
+                        <Style TargetType="DockPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding DataContext.Layout, RelativeSource={RelativeSource AncestorType=Window}}"
+                                             Value="{x:Static vm:Layout.Compact}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DockPanel.Style>
                     <!-- No filter toolbar: only Back and the Component's name. -->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,10,12,0">
                         <Button Content="Back" Click="OnBackClick" Style="{StaticResource BackButton}"
@@ -434,6 +519,7 @@
                         </Grid>
                     </ScrollViewer>
                 </DockPanel>
+                </Grid>
             </DataTemplate>
         </ContentControl.Resources>
     </ContentControl>

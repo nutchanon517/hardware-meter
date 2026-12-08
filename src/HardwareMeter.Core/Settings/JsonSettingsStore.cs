@@ -28,7 +28,7 @@ public sealed class JsonSettingsStore(string path, IErrorLog? log = null) : ISet
         {
             var settings = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path), Options);
             if (settings is { OverlayHotkey: not null, OpenDetails: not null, ComponentFilter.Count: > 0 }
-                && Enum.IsDefined(settings.OverlayCorner))
+                && Enum.IsDefined(settings.OverlayCorner) && Enum.IsDefined(settings.CompactComponent))
                 return settings;
             log?.Error($"Settings file {path} is invalid; using the defaults.");
         }

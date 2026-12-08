@@ -1,3 +1,5 @@
+using HardwareMeter.Core.Monitoring;
+
 namespace HardwareMeter.Core.Settings;
 
 /// <summary>The screen corner the Overlay is pinned to.</summary>
@@ -28,6 +30,9 @@ public sealed record AppSettings
 
     /// <summary>The Component filter: the Components the Dashboard shows a card for; all five by default, never none.</summary>
     public ComponentSet ComponentFilter { get; init; } = ComponentSet.All;
+
+    /// <summary>The one Component Compact shows in Overview, whether or not the Component filter shows it; CPU by default.</summary>
+    public Component CompactComponent { get; init; } = Component.Cpu;
 
     /// <summary>The Dashboard window's last size and position in physical pixels, or <c>null</c> before it was first shown.</summary>
     public PixelRect? DashboardBounds { get; init; }

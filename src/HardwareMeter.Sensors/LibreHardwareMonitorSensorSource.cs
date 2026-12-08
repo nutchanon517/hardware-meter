@@ -18,6 +18,7 @@ public sealed class LibreHardwareMonitorSensorSource : ISensorSource, IDisposabl
     private bool _pawnIoCheckFailing;
     private bool _systemDiskLookupFailing;
     private bool _networkLookupFailing;
+    private bool _memoryReadFailing;
 
     public LibreHardwareMonitorSensorSource(IErrorLog log)
     {
@@ -41,6 +42,7 @@ public sealed class LibreHardwareMonitorSensorSource : ISensorSource, IDisposabl
         var sensors = new List<Sensor>();
         foreach (var hardware in _computer.Hardware)
             Collect(hardware, sensors);
+        sensors.AddRange(PhysicalMemory());
         return new SensorSnapshot(sensors, pawnIoInstalled)
         {
             SystemDisk = SystemDisk(),
@@ -56,7 +58,8 @@ public sealed class LibreHardwareMonitorSensorSource : ISensorSource, IDisposabl
         {
             IsCpuEnabled = true,
             IsGpuEnabled = true,
-            IsMemoryEnabled = true,
+            // Off: RAM is read from Windows (PhysicalMemory), as this group takes seconds to open when elevated.
+            IsMemoryEnabled = false,
             IsStorageEnabled = true,
             IsNetworkEnabled = true,
         };
@@ -127,6 +130,24 @@ public sealed class LibreHardwareMonitorSensorSource : ISensorSource, IDisposabl
                 _log.Error("Finding the active network adapters failed.", e);
             _networkLookupFailing = true;
             return null;
+        }
+    }
+
+    // No RAM Sensors when the read fails, so RAM shows "—"; logged once until it succeeds again.
+    private IEnumerable<Sensor> PhysicalMemory()
+    {
+        try
+        {
+            var memory = Sensors.PhysicalMemory.Read().ToArray();
+            _memoryReadFailing = false;
+            return memory;
+        }
+        catch (Exception e)
+        {
+            if (!_memoryReadFailing)
+                _log.Error("Reading the physical memory's use failed.", e);
+            _memoryReadFailing = true;
+            return [];
         }
     }
 
