@@ -40,7 +40,7 @@ public sealed class HistoryGraph : ContentControl
         Content = _plot;
         ApplyDarkTheme(_plot.Plot);
 
-        // Subscribed only while shown: a collapsed card's graphs are released and no longer redrawn.
+        // Subscribed only while shown: a closed Detail's graph is released and no longer redrawn.
         Loaded += (_, _) =>
         {
             Subscribe(Metric, SecondAxisMetric);
