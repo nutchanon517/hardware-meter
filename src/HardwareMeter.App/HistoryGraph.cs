@@ -1,16 +1,21 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Input;
 using HardwareMeter.Core.Monitoring;
 using HardwareMeter.Core.ViewModels;
 using ScottPlot;
 using ScottPlot.WPF;
+using Brush = System.Windows.Media.Brush;
+using SolidColorBrush = System.Windows.Media.SolidColorBrush;
 
 namespace HardwareMeter.App;
 
 /// <summary>
 /// A line graph of a Metric's Recent history over the last 10 minutes, optionally with a second Metric,
 /// such as the Component's temperature, on a right-hand axis. Readings with no value are drawn as gaps.
+/// With <see cref="ShowsHover"/>, hovering shows the time and every line's value at that point.
 /// </summary>
 public sealed class HistoryGraph : ContentControl
 {
@@ -20,6 +25,9 @@ public sealed class HistoryGraph : ContentControl
     public static readonly DependencyProperty SecondAxisMetricProperty = DependencyProperty.Register(
         nameof(SecondAxisMetric), typeof(MetricViewModel), typeof(HistoryGraph), new PropertyMetadata(null, OnMetricChanged));
 
+    public static readonly DependencyProperty ShowsHoverProperty = DependencyProperty.Register(
+        nameof(ShowsHover), typeof(bool), typeof(HistoryGraph), new PropertyMetadata(false, OnShowsHoverChanged));
+
     // The palette of the Dashboard's dark theme (App.xaml).
     private static readonly Color CardBackground = Color.FromHex("#26262C");
     private static readonly Color AxisText = Color.FromHex("#A0A0AB");
@@ -28,25 +36,61 @@ public sealed class HistoryGraph : ContentControl
     private static readonly Color SecondLine = Color.FromHex("#FF8A4C");
 
     private readonly WpfPlot _plot = new();
+    private readonly TextBlock _hoverText = new() { FontSize = 12 };
+    private readonly Border _hoverTip;
+    private Point? _hoverPosition;
     private readonly Lock _redrawLock = new();
     private bool _redrawQueued;
     private bool _subscribed;
 
     public HistoryGraph()
     {
-        // Display only: no pan or zoom, and the mouse wheel still scrolls the Dashboard.
+        // No pan or zoom, and the mouse wheel still scrolls the Dashboard. Hit only while it shows a hover.
         _plot.UserInputProcessor.Disable();
         _plot.IsHitTestVisible = false;
-        Content = _plot;
+        _plot.MouseMove += (_, e) =>
+        {
+            _hoverPosition = e.GetPosition(_plot);
+            Redraw();
+        };
+        _plot.MouseLeave += (_, _) => EndHover();
+        // The page, not the graph, scrolls under the mouse wheel.
+        _plot.PreviewMouseWheel += (_, e) =>
+        {
+            e.Handled = true;
+            RaiseEvent(new MouseWheelEventArgs(e.MouseDevice, e.Timestamp, e.Delta) { RoutedEvent = MouseWheelEvent, Source = this });
+        };
+        _hoverTip = new Border
+        {
+            Child = _hoverText,
+            Background = (Brush)Application.Current.FindResource("Control"),
+            BorderBrush = (Brush)Application.Current.FindResource("ControlHover"),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(4),
+            Padding = new Thickness(8, 4, 8, 4),
+            HorizontalAlignment = System.Windows.HorizontalAlignment.Left,
+            VerticalAlignment = System.Windows.VerticalAlignment.Top,
+            IsHitTestVisible = false,
+            Visibility = Visibility.Collapsed,
+        };
+        Content = new Grid { Children = { _plot, _hoverTip } };
         ApplyDarkTheme(_plot.Plot);
 
-        // Subscribed only while shown: a closed Detail's graph is released and no longer redrawn.
-        Loaded += (_, _) =>
+        // Subscribed only while shown: a closed Detail's graph, and every graph of a hidden page, such as the
+        // Overview behind a Focus, is no longer redrawn; a graph removed from the window is released.
+        IsVisibleChanged += (_, _) =>
         {
-            Subscribe(Metric, SecondAxisMetric);
-            QueueRedraw();
+            if (IsVisible)
+            {
+                Subscribe(Metric, SecondAxisMetric);
+                QueueRedraw();
+            }
+            else
+            {
+                Unsubscribe(Metric, SecondAxisMetric);
+                EndHover();
+            }
         };
-        Unloaded += (_, _) => Unsubscribe(Metric, SecondAxisMetric);
     }
 
     /// <summary>The Metric drawn against the left-hand axis.</summary>
@@ -61,6 +105,67 @@ public sealed class HistoryGraph : ContentControl
     {
         get => (MetricViewModel?)GetValue(SecondAxisMetricProperty);
         set => SetValue(SecondAxisMetricProperty, value);
+    }
+
+    /// <summary>Whether hovering shows the time and the lines' values there; only in Focus.</summary>
+    public bool ShowsHover
+    {
+        get => (bool)GetValue(ShowsHoverProperty);
+        set => SetValue(ShowsHoverProperty, value);
+    }
+
+    private static void OnShowsHoverChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var graph = (HistoryGraph)d;
+        graph._plot.IsHitTestVisible = (bool)e.NewValue;
+        if (!(bool)e.NewValue)
+            graph.EndHover();
+    }
+
+    private MetricViewModel[] Lines() => new[] { Metric, SecondAxisMetric }.OfType<MetricViewModel>().ToArray();
+
+    // Shows what is under the mouse, in seconds before the latest Reading as the time axis counts them; called on
+    // every redraw, so the text follows each tick while the mouse stays still. Returns where to mark, if anywhere.
+    private double? ShowHover()
+    {
+        if (_hoverPosition is not { } position)
+            return null;
+        var scale = _plot.DisplayScale;
+        var x = _plot.Plot.GetCoordinates(new Pixel(position.X * scale, position.Y * scale)).X;
+        var hover = x <= 0 && x >= -RecentHistory.Span.TotalSeconds ? GraphHover.At(Lines(), -x) : null;
+        if (hover is null)
+        {
+            _hoverTip.Visibility = Visibility.Collapsed;
+            return null;
+        }
+
+        _hoverText.Inlines.Clear();
+        _hoverText.Inlines.Add(new Run(hover.Time) { Foreground = (Brush)Application.Current.FindResource("SecondaryText") });
+        for (var i = 0; i < hover.Values.Count; i++)
+        {
+            var color = i == 0 ? MainLine : SecondLine;
+            _hoverText.Inlines.Add(new Run("   " + hover.Values[i])
+            {
+                FontWeight = FontWeights.SemiBold,
+                Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(color.R, color.G, color.B)),
+            });
+        }
+
+        // Beside the mouse, kept inside the graph.
+        _hoverTip.Visibility = Visibility.Visible;
+        _hoverTip.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        var left = Math.Max(0, Math.Min(ActualWidth - _hoverTip.DesiredSize.Width, position.X + 12));
+        _hoverTip.Margin = new Thickness(left, 4, 0, 0);
+        return x;
+    }
+
+    private void EndHover()
+    {
+        _hoverTip.Visibility = Visibility.Collapsed;
+        if (_hoverPosition is null)
+            return;
+        _hoverPosition = null;
+        Redraw();
     }
 
     private static void OnMetricChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -153,6 +258,8 @@ public sealed class HistoryGraph : ContentControl
             plot.Axes.Right.Label.Text = "";
 
         plot.Axes.SetLimitsX(-RecentHistory.Span.TotalSeconds, 0);
+        if (ShowHover() is { } hoverX)
+            plot.Add.VerticalLine(hoverX, 1, AxisText);
         _plot.Refresh();
     }
 
