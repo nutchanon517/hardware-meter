@@ -11,7 +11,7 @@ namespace HardwareMeter.App;
 
 /// <summary>
 /// The Tray icon: draws the <see cref="TrayViewModel"/>'s temperature into a notification-area icon and
-/// offers Open Dashboard, Settings and Exit. WPF has no notification-area icon, so this uses Windows Forms' (ADR-0005).
+/// offers Open Dashboard, Show/Hide Overlay, Settings and Exit. WPF has no notification-area icon, so this uses Windows Forms' (ADR-0005).
 /// </summary>
 internal sealed class TrayIcon : IDisposable
 {
@@ -24,7 +24,9 @@ internal sealed class TrayIcon : IDisposable
     private int _redrawQueued;
     private bool _disposed;
 
-    public TrayIcon(TrayViewModel tray, Dispatcher dispatcher, Action openDashboard, Action openSettings, Action exit)
+    public TrayIcon(
+        TrayViewModel tray, OverlayViewModel overlay, Dispatcher dispatcher, Action openDashboard, Action openSettings,
+        Action exit)
     {
         _tray = tray;
         _dispatcher = dispatcher;
@@ -32,6 +34,9 @@ internal sealed class TrayIcon : IDisposable
         var menu = new Forms.ContextMenuStrip();
         _defaultItemFont = new Font(menu.Font, System.Drawing.FontStyle.Bold);
         menu.Items.Add("Open Dashboard", null, (_, _) => openDashboard()).Font = _defaultItemFont;
+        var overlayItem = menu.Items.Add("Show Overlay", null, (_, _) => overlay.Toggle());
+        // Named for what a click will do, read as the menu opens.
+        menu.Opening += (_, _) => overlayItem.Text = overlay.IsVisible ? "Hide Overlay" : "Show Overlay";
         menu.Items.Add("Settings", null, (_, _) => openSettings());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => exit());
