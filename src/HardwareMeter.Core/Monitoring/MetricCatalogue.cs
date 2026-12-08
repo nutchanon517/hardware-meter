@@ -88,6 +88,18 @@ public static class MetricCatalogue
         _ => throw new ArgumentOutOfRangeException(nameof(component), component, null),
     };
 
+    /// <summary>
+    /// The Metrics Compact shows as large numbers: the main Metric and temperature where there is one, Used and
+    /// Usage for RAM, and Download and Upload for Network.
+    /// </summary>
+    public static IReadOnlyList<Metric> Key(Component component) => component switch
+    {
+        Component.Ram => [RamUsed, RamUsage],
+        Component.Network => [NetworkDownload, NetworkUpload],
+        _ => [Main(component), Temperature(component)
+            ?? throw new InvalidOperationException($"{component} has no temperature to show in Compact.")],
+    };
+
     public static string DisplayName(Component component) => component switch
     {
         Component.Cpu => "CPU",

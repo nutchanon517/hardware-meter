@@ -1,6 +1,6 @@
 namespace HardwareMeter.Core.ViewModels;
 
-/// <summary>How the Dashboard arranges its content for the window's current size. Compact is not built yet.</summary>
+/// <summary>How the Dashboard arranges its content for the window's current size.</summary>
 public enum Layout
 {
     /// <summary>Cards in one column.</summary>
@@ -11,12 +11,15 @@ public enum Layout
 
     /// <summary>Cards in a grid of two or three columns.</summary>
     Full,
+
+    /// <summary>A single Component: the Compact Component in Overview, the focused one in Focus.</summary>
+    Compact,
 }
 
 /// <summary>Picks the Dashboard's Layout from its content size (title bar excluded), in device-independent pixels.</summary>
 public static class DashboardLayout
 {
-    /// <summary>Below this width or this height a window is Compact-sized; until Compact is built it gets Vertical.</summary>
+    /// <summary>Below this width or this height the window is Compact.</summary>
     public const double CompactWidth = 380, CompactHeight = 200;
 
     /// <summary>Narrower than this is Vertical.</summary>
@@ -44,7 +47,7 @@ public static class DashboardLayout
     public static Layout For(double width, double height)
     {
         if (width < CompactWidth || height < CompactHeight)
-            return Layout.Vertical;
+            return Layout.Compact;
         if (width < VerticalWidth)
             return Layout.Vertical;
         return height < HorizontalHeight ? Layout.Horizontal : Layout.Full;
@@ -52,7 +55,7 @@ public static class DashboardLayout
 
     /// <summary>
     /// How many cards sit side by side and how wide each one is, for this Layout, content width and number of shown
-    /// cards. A Vertical card's width is <see cref="double.NaN"/>: it takes the whole width.
+    /// cards. A Vertical or Compact card's width is <see cref="double.NaN"/>: it takes the whole width.
     /// </summary>
     public static (int Columns, double CardWidth) Arrange(Layout layout, double width, int cards)
     {

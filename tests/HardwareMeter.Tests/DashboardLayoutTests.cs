@@ -5,10 +5,11 @@ namespace HardwareMeter.Tests;
 public class DashboardLayoutTests
 {
     [Theory]
-    // Compact sizes (under 380 wide or 200 tall) use Vertical until Compact is built.
-    [InlineData(220, 100, Layout.Vertical)]
-    [InlineData(379, 600, Layout.Vertical)]
-    [InlineData(960, 199, Layout.Vertical)]
+    // Under 380 wide or 200 tall is Compact.
+    [InlineData(220, 100, Layout.Compact)]
+    [InlineData(379, 600, Layout.Compact)]
+    [InlineData(960, 199, Layout.Compact)]
+    [InlineData(380, 200, Layout.Vertical)]
     [InlineData(420, 600, Layout.Vertical)]
     [InlineData(699, 300, Layout.Vertical)]
     [InlineData(699, 900, Layout.Vertical)]
