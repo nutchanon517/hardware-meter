@@ -5,6 +5,7 @@
     <Application.Resources>
         <SolidColorBrush x:Key="WindowBackground" Color="#FF1B1B1F" />
         <SolidColorBrush x:Key="CardBackground" Color="#FF26262C" />
+        <SolidColorBrush x:Key="CardHover" Color="#FF2C2C33" />
         <SolidColorBrush x:Key="PrimaryText" Color="#FFF2F2F5" />
         <SolidColorBrush x:Key="SecondaryText" Color="#FFA0A0AB" />
         <SolidColorBrush x:Key="Control" Color="#FF3A3A42" />

@@ -9,7 +9,8 @@ namespace HardwareMeter.Core.ViewModels;
 
 /// <summary>
 /// The Dashboard: one card per Component, in catalogue order, and the Component filter's toolbar that picks which
-/// of them the Overview shows.
+/// of them the Overview shows. It is in Overview, or in Focus on one Component after a card is opened; it always
+/// starts in Overview.
 /// </summary>
 public sealed class DashboardViewModel : ObservableObject
 {
@@ -20,6 +21,8 @@ public sealed class DashboardViewModel : ObservableObject
     private double _height = DashboardLayout.FirstRunHeight;
     private Layout _layout;
     private double _cardWidth;
+    private FocusViewModel? _focus;
+    private FocusArrangement _focusArrangement = FocusArrangement.For(Layout.Horizontal, DashboardLayout.FirstRunWidth);
 
     public DashboardViewModel(MonitoringCore monitoring, LiveSettings settings, IErrorLog log, IDisplays displays)
     {
@@ -80,6 +83,33 @@ public sealed class DashboardViewModel : ObservableObject
         }
     }
 
+    /// <summary>The Component shown in Focus, or null while the Dashboard is in Overview.</summary>
+    public FocusViewModel? Focus
+    {
+        get => _focus;
+        private set
+        {
+            if (SetField(ref _focus, value))
+                OnPropertyChanged(nameof(IsInFocus));
+        }
+    }
+
+    /// <summary>Whether the Dashboard is in Focus rather than Overview.</summary>
+    public bool IsInFocus => Focus is not null;
+
+    /// <summary>How Focus arranges its sections for the current Layout and width.</summary>
+    public FocusArrangement FocusArrangement
+    {
+        get => _focusArrangement;
+        private set => SetField(ref _focusArrangement, value);
+    }
+
+    /// <summary>Opens a card's Component in Focus. Not remembered: every run starts in Overview.</summary>
+    public void Open(ComponentCardViewModel card) => Focus = new FocusViewModel(card) { Arrangement = FocusArrangement };
+
+    /// <summary>Returns from Focus to the Overview, as it was left. Does nothing in Overview.</summary>
+    public void Back() => Focus = null;
+
     /// <summary>The window's content (title bar excluded) is now this size, in device-independent pixels.</summary>
     public void Resize(double width, double height)
     {
@@ -116,6 +146,9 @@ public sealed class DashboardViewModel : ObservableObject
     {
         Layout = DashboardLayout.For(_width, _height);
         (_, CardWidth) = DashboardLayout.Arrange(Layout, _width, ShownCards.Count);
+        FocusArrangement = FocusArrangement.For(Layout, _width);
+        if (Focus is not null)
+            Focus.Arrangement = FocusArrangement;
     }
 
     private ComponentCardViewModel[] Shown() =>
@@ -248,6 +281,44 @@ public sealed class ComponentCardViewModel : ObservableObject
     public MainGraphViewModel? OpenDetail => IsDetailOpen ? MainGraph : null;
 }
 
+/// <summary>
+/// One Component on a page of its own, always with its full Detail: every Metric's current value (with a bar where
+/// it is bounded), the main graph, a min / average / max table and a graph for every Metric.
+/// </summary>
+public sealed class FocusViewModel : ObservableObject
+{
+    private FocusArrangement _arrangement = FocusArrangement.For(Layout.Vertical, 0);
+
+    public FocusViewModel(ComponentCardViewModel card)
+    {
+        Title = card.Title;
+        Metrics = card.Metrics;
+        MainGraph = card.MainGraph;
+        MainGraphTitle = MainGraph.Temperature is null
+            ? $"{MainGraph.Metric.Name}, last 10 minutes"
+            : $"{MainGraph.Metric.Name} and temperature, last 10 minutes";
+    }
+
+    /// <summary>The Component's name, beside Back.</summary>
+    public string Title { get; }
+
+    /// <summary>Every Metric of the Component, in catalogue order: for the values, the table and one graph each.</summary>
+    public IReadOnlyList<MetricViewModel> Metrics { get; }
+
+    /// <summary>The main Metric, with the Component's temperature on a second axis where it has one.</summary>
+    public MainGraphViewModel MainGraph { get; }
+
+    /// <summary>The main graph's heading, for example "Usage and temperature, last 10 minutes".</summary>
+    public string MainGraphTitle { get; }
+
+    /// <summary>How the sections are arranged; follows the Dashboard's Layout.</summary>
+    public FocusArrangement Arrangement
+    {
+        get => _arrangement;
+        set => SetField(ref _arrangement, value);
+    }
+}
+
 /// <summary>A card's main graph: its main Metric, and its temperature on a second axis where it has one.</summary>
 public sealed record MainGraphViewModel(MetricViewModel Metric, MetricViewModel? Temperature)
 {
@@ -266,6 +337,7 @@ public sealed class MetricViewModel : ObservableObject
     private string _minText = Unavailable;
     private string _averageText = Unavailable;
     private string _maxText = Unavailable;
+    private double? _fraction;
 
     public MetricViewModel(Metric metric, MonitoringCore monitoring)
     {
@@ -324,9 +396,25 @@ public sealed class MetricViewModel : ObservableObject
         private set => SetField(ref _maxText, value);
     }
 
+    /// <summary>
+    /// How full a bounded Metric is, from 0 to 1: a percentage out of 100, or a used/total Metric's used out of its
+    /// total. Null for an unbounded Metric, such as a temperature, or while there is no value.
+    /// </summary>
+    public double? Fraction
+    {
+        get => _fraction;
+        private set => SetField(ref _fraction, value);
+    }
+
     private void Show(Reading? reading, IReadOnlyList<Reading> history)
     {
         ValueText = Metric.Format(reading);
+        Fraction = reading switch
+        {
+            { Value: { } value, Total: { } total } when total > 0 => Math.Clamp(value / total, 0, 1),
+            { Value: { } value } when Metric.Unit == "%" => Math.Clamp(value / 100, 0, 1),
+            _ => null,
+        };
         UnavailableReason = reading?.Reason?.Describe();
         History = history;
         var summary = HistorySummary.Of(history);

@@ -20,9 +20,119 @@
         <ItemsPanelTemplate x:Key="GridPanel">
             <WrapPanel />
         </ItemsPanelTemplate>
+
+        <!-- An Overview card: opens its Focus when clicked or on Enter, so it shows it can be clicked and focused. -->
+        <Style x:Key="OverviewCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBackground}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="15" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ToolTip" Value="Open in Focus" />
+            <Setter Property="ToolTipService.InitialShowDelay" Value="1000" />
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource CardHover}" />
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource FocusBorder}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- One of Focus's sections. Margin 5 all round, as the cards. -->
+        <Style x:Key="FocusSection" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource CardBackground}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,12" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+
+        <Style x:Key="SectionHeading" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource SecondaryText}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <!-- How full a bounded Metric is; hidden for an unbounded one, or while there is no value. -->
+        <Style x:Key="FractionBar" TargetType="ProgressBar">
+            <Setter Property="Minimum" Value="0" />
+            <Setter Property="Maximum" Value="1" />
+            <Setter Property="Height" Value="4" />
+            <Setter Property="Margin" Value="0,3,0,0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="IsTabStop" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Grid>
+                            <Border x:Name="PART_Track" Background="{StaticResource Control}" CornerRadius="2" />
+                            <Border x:Name="PART_Indicator" Background="{StaticResource FocusBorder}" CornerRadius="2"
+                                    HorizontalAlignment="Left" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Fraction}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Focus's Back button. -->
+        <Style x:Key="BackButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+            <Setter Property="Background" Value="{StaticResource Control}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6"
+                                Padding="8,3,12,3" MinHeight="28">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                           VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="{StaticResource ControlHover}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="{StaticResource FocusBorder}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Window.Resources>
     <!-- The content's size picks the Layout; changing Layout never changes this size, so there is no flicker. -->
-    <DockPanel SizeChanged="OnContentSizeChanged">
+    <Grid SizeChanged="OnContentSizeChanged">
+    <!-- The Overview. Only hidden, not removed, while a Focus is open, so Back returns to it as it was left
+         (scroll position included); its graphs stop redrawing while it is hidden (HistoryGraph). -->
+    <DockPanel>
+        <DockPanel.Style>
+            <Style TargetType="DockPanel">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsInFocus}" Value="True">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </DockPanel.Style>
         <!-- The Component filter: one toggle per Component; the last one on can't be turned off. -->
         <DockPanel DockPanel.Dock="Top" Margin="12,12,12,0">
             <TextBlock Text="Show" Foreground="{StaticResource SecondaryText}" FontSize="13"
@@ -71,8 +181,10 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <!-- Margin 5 all round: 10 between cards; the list's own margin of 7 makes 12 at the edges (DashboardLayout). -->
-                        <Border Background="{StaticResource CardBackground}" CornerRadius="8" Padding="16" Margin="5"
-                                VerticalAlignment="Top"
+                        <!-- Clicking the card, or pressing Enter on it, opens its Focus; the Detail button doesn't. -->
+                        <Border Style="{StaticResource OverviewCard}"
+                                MouseLeftButtonDown="OnCardMouseDown" MouseLeftButtonUp="OnCardMouseUp" KeyDown="OnCardKeyDown"
+                                AutomationProperties.Name="{Binding Title, StringFormat='Open {0} in Focus'}"
                                 Width="{Binding DataContext.CardWidth, RelativeSource={RelativeSource AncestorType=Window}}">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,8">
@@ -151,4 +263,179 @@
             </ItemsControl>
         </ScrollViewer>
     </DockPanel>
+    <!-- The Focus page: null in Overview, so its graphs exist only while a Component is in Focus. -->
+    <ContentControl Content="{Binding Focus}" Focusable="False">
+        <ContentControl.Resources>
+            <DataTemplate DataType="{x:Type vm:FocusViewModel}">
+                <DockPanel>
+                    <!-- No filter toolbar: only Back and the Component's name. -->
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,10,12,0">
+                        <Button Content="Back" Click="OnBackClick" Style="{StaticResource BackButton}"
+                                ToolTip="Back to the Overview (Esc)" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="SemiBold" Margin="12,0,0,0"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <!-- Three columns: fixed left, the rest, fixed right; each Layout places the sections
+                             (FocusArrangement). An empty fixed column takes no room. -->
+                        <Grid Margin="7">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Now: every Metric's current value, with a bar where it is bounded. -->
+                            <Border Style="{StaticResource FocusSection}"
+                                    Grid.Row="{Binding Arrangement.Now.Row}" Grid.Column="{Binding Arrangement.Now.Column}"
+                                    Grid.ColumnSpan="{Binding Arrangement.Now.ColumnSpan}" Grid.RowSpan="{Binding Arrangement.Now.RowSpan}"
+                                    Width="{Binding Arrangement.Now.Width}">
+                                <StackPanel>
+                                    <TextBlock Text="Now" Style="{StaticResource SectionHeading}" />
+                                    <ItemsControl ItemsSource="{Binding Metrics}" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,3">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                                                   FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0" />
+                                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="13"
+                                                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                                    </DockPanel>
+                                                    <ProgressBar Value="{Binding Fraction, Mode=OneWay, TargetNullValue=0}"
+                                                                 Style="{StaticResource FractionBar}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- The main graph: the main Metric, with the temperature on the right axis where there is one. -->
+                            <Border Style="{StaticResource FocusSection}"
+                                    Grid.Row="{Binding Arrangement.MainGraph.Row}" Grid.Column="{Binding Arrangement.MainGraph.Column}"
+                                    Grid.ColumnSpan="{Binding Arrangement.MainGraph.ColumnSpan}" Grid.RowSpan="{Binding Arrangement.MainGraph.RowSpan}"
+                                    Width="{Binding Arrangement.MainGraph.Width}">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="{Binding MainGraphTitle}" Style="{StaticResource SectionHeading}" />
+                                    <local:HistoryGraph MinHeight="{Binding Arrangement.MainGraphHeight}" ShowsHover="True"
+                                                        Metric="{Binding MainGraph.Metric}" SecondAxisMetric="{Binding MainGraph.Temperature}" />
+                                </DockPanel>
+                            </Border>
+
+                            <!-- Min / average / max of every Metric over the Recent history. -->
+                            <Border Style="{StaticResource FocusSection}"
+                                    Grid.Row="{Binding Arrangement.Table.Row}" Grid.Column="{Binding Arrangement.Table.Column}"
+                                    Grid.ColumnSpan="{Binding Arrangement.Table.ColumnSpan}" Grid.RowSpan="{Binding Arrangement.Table.RowSpan}"
+                                    Width="{Binding Arrangement.Table.Width}">
+                                <StackPanel Grid.IsSharedSizeScope="True">
+                                    <TextBlock Text="Min, average and max" Style="{StaticResource SectionHeading}" />
+                                    <Grid TextElement.FontSize="12" TextElement.Foreground="{StaticResource SecondaryText}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Min" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Avg" />
+                                            <ColumnDefinition Width="Auto" SharedSizeGroup="Max" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Last 10 min" />
+                                        <TextBlock Grid.Column="1" Text="Min" TextAlignment="Right" Margin="10,0,0,0" />
+                                        <TextBlock Grid.Column="2" Text="Avg" TextAlignment="Right" Margin="10,0,0,0" />
+                                        <TextBlock Grid.Column="3" Text="Max" TextAlignment="Right" Margin="10,0,0,0" />
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{Binding Metrics}" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,2" TextElement.FontSize="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Min" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Avg" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Max" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}"
+                                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding MinText}" TextAlignment="Right" Margin="10,0,0,0" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding AverageText}" TextAlignment="Right" Margin="10,0,0,0" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding MaxText}" TextAlignment="Right" Margin="10,0,0,0" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- A graph for every Metric: one column, a sideways row, or a grid. -->
+                            <Border Style="{StaticResource FocusSection}"
+                                    Grid.Row="{Binding Arrangement.Graphs.Row}" Grid.Column="{Binding Arrangement.Graphs.Column}"
+                                    Grid.ColumnSpan="{Binding Arrangement.Graphs.ColumnSpan}" Grid.RowSpan="{Binding Arrangement.Graphs.RowSpan}"
+                                    Width="{Binding Arrangement.Graphs.Width}">
+                                <StackPanel>
+                                    <TextBlock Text="Every Metric" Style="{StaticResource SectionHeading}" />
+                                    <ScrollViewer VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="OnForwardMouseWheel">
+                                        <ScrollViewer.Style>
+                                            <Style TargetType="ScrollViewer">
+                                                <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Arrangement.GraphsInARow}" Value="True">
+                                                        <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ScrollViewer.Style>
+                                        <ItemsControl ItemsSource="{Binding Metrics}" Focusable="False">
+                                            <ItemsControl.Style>
+                                                <Style TargetType="ItemsControl">
+                                                    <Setter Property="ItemsPanel">
+                                                        <Setter.Value>
+                                                            <ItemsPanelTemplate>
+                                                                <UniformGrid VerticalAlignment="Top"
+                                                                             Columns="{Binding Arrangement.GraphColumns}" />
+                                                            </ItemsPanelTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Arrangement.GraphsInARow}" Value="True">
+                                                            <Setter Property="ItemsPanel">
+                                                                <Setter.Value>
+                                                                    <ItemsPanelTemplate>
+                                                                        <StackPanel Orientation="Horizontal" />
+                                                                    </ItemsPanelTemplate>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                            <Setter Property="ItemContainerStyle">
+                                                                <Setter.Value>
+                                                                    <Style TargetType="ContentPresenter">
+                                                                        <Setter Property="Width" Value="240" />
+                                                                    </Style>
+                                                                </Setter.Value>
+                                                            </Setter>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ItemsControl.Style>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Margin="0,0,14,10">
+                                                        <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="12" />
+                                                        <local:HistoryGraph Height="120" ShowsHover="True" Metric="{Binding}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </ScrollViewer>
+                </DockPanel>
+            </DataTemplate>
+        </ContentControl.Resources>
+    </ContentControl>
+    </Grid>
 </Window>
