@@ -2,13 +2,16 @@
 
 A Windows desktop app that shows the live status of this PC's hardware: how hard each part is working and how hot it is. Vocabulary is in [`CONTEXT.md`](CONTEXT.md) and decisions are in [`docs/adr/`](docs/adr/).
 
-So far the Dashboard shows a CPU card with CPU usage and CPU package temperature, refreshed every second.
+So far the Dashboard shows, refreshed every second:
+
+- a CPU card with usage, package temperature, clock (the average of the core clocks) and power;
+- a GPU card with usage, core temperature, memory junction temperature, VRAM used/total and power for the discrete GPU. The integrated GPU is never shown.
 
 ## Requirements
 
 - Windows 10 or 11
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- The PawnIO driver, for CPU temperatures: `winget install namazso.PawnIO`. Without it, CPU temperature shows "—" with the tooltip "PawnIO driver not installed".
+- The PawnIO driver, for CPU temperature, clock and power: `winget install namazso.PawnIO`. Without it, those Metrics show "—" with the tooltip "PawnIO driver not installed".
 - Node.js, only for the commit-message hooks (`npm install`)
 
 ## Build, test and run

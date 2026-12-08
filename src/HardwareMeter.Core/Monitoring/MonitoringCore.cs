@@ -5,9 +5,12 @@ namespace HardwareMeter.Core.Monitoring;
 
 /// <summary>
 /// The value of one Metric at one moment. When it can't be read, <see cref="Value"/> is null and
-/// <see cref="Reason"/> says why.
+/// <see cref="Reason"/> says why. A used/total Metric such as VRAM also has a <see cref="Total"/>.
 /// </summary>
-public readonly record struct Reading(DateTimeOffset At, double? Value, Unavailability? Reason = null);
+public readonly record struct Reading(DateTimeOffset At, double? Value, Unavailability? Reason = null)
+{
+    public double? Total { get; init; }
+}
 
 /// <summary>
 /// On each Clock tick, reads a Sensor snapshot and maps it to one Reading per Metric in the catalogue.
