@@ -74,6 +74,10 @@ public sealed class MonitoringCore
 
             if (reason == Unavailability.ReadFailed)
             {
+                // Without an exception here, part of a read failed inside the Sensor source, which logged it.
+                if (readError is null)
+                    continue;
+
                 _log.Error("Reading the Sensors failed.", readError);
                 return; // Every Metric fails together; one entry is enough.
             }

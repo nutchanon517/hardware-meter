@@ -9,6 +9,15 @@ internal sealed class FakeSensorSource(IEnumerable<Sensor> sensors, bool pawnIoI
 
     public bool PawnIoInstalled { get; set; } = pawnIoInstalled;
 
+    /// <summary>The hardware identifier of the disk holding the system drive, as the real source reports it.</summary>
+    public string? SystemDisk { get; set; }
+
+    /// <summary>The hardware identifiers of the active network adapters, as the real source reports them.</summary>
+    public HashSet<string> ActiveNetworkAdapters { get; } = [];
+
+    /// <summary>Makes the snapshot report the active adapters as unknown, as when the real lookup fails.</summary>
+    public bool AdapterLookupFails { get; set; }
+
     private bool _failNextRead;
 
     public SensorSnapshot Read()
@@ -19,7 +28,11 @@ internal sealed class FakeSensorSource(IEnumerable<Sensor> sensors, bool pawnIoI
             throw new InvalidOperationException("Scripted Sensor source failure.");
         }
 
-        return new(_sensors.ToArray(), PawnIoInstalled);
+        return new(_sensors.ToArray(), PawnIoInstalled)
+        {
+            SystemDisk = SystemDisk,
+            ActiveNetworkAdapters = AdapterLookupFails ? null : ActiveNetworkAdapters.ToHashSet(),
+        };
     }
 
     /// <summary>Makes the next <see cref="Read"/> throw, as a real hardware read can.</summary>
@@ -34,6 +47,19 @@ internal sealed class FakeSensorSource(IEnumerable<Sensor> sensors, bool pawnIoI
         foreach (var index in matches)
             _sensors[index] = _sensors[index] with { Value = value };
     }
+
+    /// <summary>Sets the value of one named adapter's or memory item's Sensor, where several share Sensor names.</summary>
+    public void SetOn(string hardwareName, string sensorType, string name, float? value)
+    {
+        var index = _sensors.FindIndex(s => s.HardwareName == hardwareName && s.SensorType == sensorType && s.Name == name);
+        if (index < 0)
+            throw new InvalidOperationException($"No {hardwareName}/{sensorType}/{name} Sensor in the snapshot.");
+        _sensors[index] = _sensors[index] with { Value = value };
+    }
+
+    /// <summary>The hardware identifier of the library hardware item with this name.</summary>
+    public string HardwareIdentifierOf(string hardwareName) =>
+        _sensors.First(s => s.HardwareName == hardwareName).HardwareIdentifier;
 
     /// <summary>Removes every Sensor matching hardware type, Sensor type and name.</summary>
     public void Remove(string hardwareType, string sensorType, string name) =>

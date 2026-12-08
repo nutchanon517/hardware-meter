@@ -2,10 +2,15 @@
 
 A Windows desktop app that shows the live status of this PC's hardware: how hard each part is working and how hot it is. Vocabulary is in [`CONTEXT.md`](CONTEXT.md) and decisions are in [`docs/adr/`](docs/adr/).
 
-So far the Dashboard shows, refreshed every second:
+The Dashboard shows one card per Component, refreshed every second:
 
-- a CPU card with usage, package temperature, clock (the average of the core clocks) and power;
-- a GPU card with usage, core temperature, memory junction temperature, VRAM used/total and power for the discrete GPU. The integrated GPU is never shown.
+- CPU: usage, package temperature, clock (the average of the core clocks) and power;
+- GPU: usage, core temperature, memory junction temperature, VRAM used/total and power for the discrete GPU. The integrated GPU is never shown;
+- RAM: used/total and usage;
+- Disk: used/total space, read and write speed and temperature of the disk that holds Windows. Space is for the whole disk, including its recovery and EFI partitions;
+- Network: download and upload speed in Mbps, summed over the physical adapters that are connected. Virtual adapters such as VPN tunnels and WSL's switch are left out, since their traffic also passes through a physical adapter. With no adapter connected it shows 0 Mbps.
+
+Sizes are in binary units (GB = 1024³ bytes, MB/s = 1024² bytes per second), as Task Manager shows them.
 
 ## Requirements
 

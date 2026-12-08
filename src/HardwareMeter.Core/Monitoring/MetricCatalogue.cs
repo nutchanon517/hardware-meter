@@ -7,6 +7,9 @@ public enum Component
 {
     Cpu,
     Gpu,
+    Ram,
+    Disk,
+    Network,
 }
 
 /// <summary>One named, stable quantity the user sees for a Component.</summary>
@@ -37,16 +40,33 @@ public static class MetricCatalogue
     public static readonly Metric GpuVram = new(Component.Gpu, "VRAM", "GB", "0.0");
     public static readonly Metric GpuPower = new(Component.Gpu, "Power", "W", "0");
 
+    public static readonly Metric RamUsed = new(Component.Ram, "Used", "GB", "0.0");
+    public static readonly Metric RamUsage = new(Component.Ram, "Usage", "%", "0");
+
+    public static readonly Metric DiskSpace = new(Component.Disk, "Space", "GB", "0");
+    public static readonly Metric DiskRead = new(Component.Disk, "Read", "MB/s", "0.0");
+    public static readonly Metric DiskWrite = new(Component.Disk, "Write", "MB/s", "0.0");
+    public static readonly Metric DiskTemperature = new(Component.Disk, "Temperature", "°C", "0");
+
+    public static readonly Metric NetworkDownload = new(Component.Network, "Download", "Mbps", "0.0");
+    public static readonly Metric NetworkUpload = new(Component.Network, "Upload", "Mbps", "0.0");
+
     public static IReadOnlyList<Metric> All { get; } =
     [
         CpuUsage, CpuPackageTemperature, CpuClock, CpuPower,
         GpuUsage, GpuCoreTemperature, GpuMemoryJunctionTemperature, GpuVram, GpuPower,
+        RamUsed, RamUsage,
+        DiskSpace, DiskRead, DiskWrite, DiskTemperature,
+        NetworkDownload, NetworkUpload,
     ];
 
     public static string DisplayName(Component component) => component switch
     {
         Component.Cpu => "CPU",
         Component.Gpu => "GPU",
+        Component.Ram => "RAM",
+        Component.Disk => "Disk",
+        Component.Network => "Network",
         _ => throw new ArgumentOutOfRangeException(nameof(component), component, null),
     };
 }

@@ -27,6 +27,14 @@ internal sealed class TestApp
 
     public MetricViewModel GpuMetric(string name) => Metric("GPU", name);
 
+    public MetricViewModel RamMetric(string name) => Metric("RAM", name);
+
+    public MetricViewModel DiskMetric(string name) => Metric("Disk", name);
+
+    public MetricViewModel NetworkMetric(string name) => Metric("Network", name);
+
+    public ComponentCardViewModel Card(string title) => Dashboard.Cards.Single(c => c.Title == title);
+
     private MetricViewModel Metric(string card, string name) =>
-        Dashboard.Cards.Single(c => c.Title == card).Metrics.Single(m => m.Name == name);
+        Card(card).Metrics.Single(m => m.Name == name);
 }

@@ -7,7 +7,7 @@ public class DashboardGpuCardTests
     {
         var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
 
-        Assert.Equal(["CPU", "GPU"], app.Dashboard.Cards.Select(c => c.Title));
+        Assert.Equal("GPU", app.Dashboard.Cards[1].Title);
         Assert.Equal(
             ["Usage", "Temperature", "Memory temperature", "VRAM", "Power"],
             app.Dashboard.Cards[1].Metrics.Select(m => m.Name));
