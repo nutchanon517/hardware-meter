@@ -23,6 +23,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <TextBlock Text="Corner" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
             <!-- Applied to the Overlay as soon as it is picked. -->
@@ -31,7 +32,15 @@
             <TextBlock Grid.Row="1" Text="Monitor" FontSize="14" VerticalAlignment="Center" Margin="0,8,12,0" />
             <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Monitors}" DisplayMemberPath="Label"
                       SelectedItem="{Binding OverlayMonitor}" FontSize="13" Margin="0,8,0,0" />
+            <TextBlock Grid.Row="2" Text="Hotkey" FontSize="14" VerticalAlignment="Center" Margin="0,8,12,0" />
+            <!-- Records the keys pressed while it has focus; registered as soon as they make a hotkey. -->
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding OverlayHotkey, Mode=OneWay}" IsReadOnly="True"
+                     IsReadOnlyCaretVisible="False" PreviewKeyDown="OnHotkeyKeyDown" FontSize="13" Margin="0,8,0,0"
+                     Padding="2" AutomationProperties.Name="Overlay hotkey"
+                     ToolTip="Click here and press the new key combination." />
         </Grid>
+        <TextBlock Text="Shows or hides the Overlay from any app. Click the box and press a new combination."
+                   Foreground="{StaticResource SecondaryText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
         <!-- Shown only when the last change failed. -->
         <TextBlock Text="{Binding Error}" Foreground="{StaticResource ErrorText}" FontSize="12" Margin="20,8,0,0"
                    TextWrapping="Wrap">

@@ -6,14 +6,15 @@ namespace HardwareMeter.Tests;
 
 /// <summary>
 /// The app wired as in production, except for the seams: a fake Sensor source, a manual Clock, an in-memory
-/// Settings store, a fake logon task and fake monitors.
+/// Settings store, a fake logon task, fake monitors, fake global hotkeys and recorded Tray notifications.
 /// </summary>
 internal sealed class TestApp
 {
     private readonly LiveSettings _settings;
 
-    private TestApp(FakeSensorSource sensors, ISettingsStore store)
+    private TestApp(FakeSensorSource sensors, ISettingsStore store, FakeHotkeyRegistrar hotkeys)
     {
+        Hotkeys = hotkeys;
         Sensors = sensors;
         Clock = new ManualClock();
         ErrorLog = new RecordingErrorLog();
@@ -22,6 +23,7 @@ internal sealed class TestApp
         Tray = new TrayViewModel(monitoring);
         _settings = new LiveSettings(store);
         Overlay = new OverlayViewModel(monitoring, _settings, ErrorLog);
+        OverlayHotkey = new OverlayHotkey(_settings, Overlay, Hotkeys, Notifications, ErrorLog);
     }
 
     public FakeSensorSource Sensors { get; }
@@ -30,11 +32,15 @@ internal sealed class TestApp
     public DashboardViewModel Dashboard { get; }
     public TrayViewModel Tray { get; }
     public OverlayViewModel Overlay { get; }
+    public OverlayHotkey OverlayHotkey { get; }
+    public FakeHotkeyRegistrar Hotkeys { get; }
+    public RecordingNotifications Notifications { get; } = new();
     public FakeStartupTask StartupTask { get; } = new();
     public FakeDisplays Displays { get; } = new();
 
-    public static TestApp Start(FakeSensorSource sensors, ISettingsStore? store = null) =>
-        new(sensors, store ?? new InMemorySettingsStore());
+    public static TestApp Start(
+        FakeSensorSource sensors, ISettingsStore? store = null, FakeHotkeyRegistrar? hotkeys = null) =>
+        new(sensors, store ?? new InMemorySettingsStore(), hotkeys ?? new FakeHotkeyRegistrar());
 
     /// <summary>Opens the Settings window on the same live settings the Overlay follows.</summary>
     public SettingsViewModel OpenSettings() => new(_settings, StartupTask, ErrorLog, Displays);
