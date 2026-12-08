@@ -30,7 +30,7 @@ dotnet run --project src/HardwareMeter.App
 The app asks for administrator rights on every launch (a UAC prompt), because reading CPU temperatures through PawnIO needs them (ADR-0002). If you start it from an unelevated terminal, `dotnet run` fails with "The requested operation requires elevation". In that case run the built executable instead, which shows the UAC prompt:
 
 ```powershell
-.\src\HardwareMeter.App\bin\Debug\net10.0-windows\HardwareMeter.exe
+.\src\HardwareMeter.App\bin\Debug\net10.0-windows10.0.19041.0\HardwareMeter.exe
 ```
 
 ## Troubleshooting

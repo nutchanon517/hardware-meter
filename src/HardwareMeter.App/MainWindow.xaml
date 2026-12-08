@@ -1,7 +1,8 @@
 <Window x:Class="HardwareMeter.App.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Hardware Meter" Width="420" SizeToContent="Height" MinHeight="200"
+        xmlns:local="clr-namespace:HardwareMeter.App"
+        Title="Hardware Meter" Width="480" SizeToContent="Height" MinHeight="200"
         MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
         Background="{StaticResource WindowBackground}"
         Foreground="{StaticResource PrimaryText}"
@@ -13,7 +14,12 @@
                 <DataTemplate>
                     <Border Background="{StaticResource CardBackground}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
                         <StackPanel>
-                            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" />
+                            <DockPanel Margin="0,0,0,8">
+                                <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding IsExpanded}"
+                                              Style="{StaticResource ExpandToggle}"
+                                              ToolTip="Show a graph for every Metric" />
+                                <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
+                            </DockPanel>
                             <ItemsControl ItemsSource="{Binding Metrics}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -27,6 +33,21 @@
                                             <TextBlock Grid.Column="1" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
                                                        ToolTipService.InitialShowDelay="200" FontSize="16" FontWeight="SemiBold" />
                                         </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <!-- The main Metric, with the Component's temperature on the right axis where it has one. -->
+                            <local:HistoryGraph Height="150" Margin="0,8,0,0"
+                                                Metric="{Binding MainGraph.Metric}"
+                                                SecondAxisMetric="{Binding MainGraph.Temperature}" />
+                            <!-- Empty while collapsed, so no hidden graphs are redrawn every tick. -->
+                            <ItemsControl ItemsSource="{Binding ExpandedGraphs}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,12,0,0">
+                                            <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="13" />
+                                            <local:HistoryGraph Height="110" Metric="{Binding}" />
+                                        </StackPanel>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

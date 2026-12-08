@@ -60,6 +60,27 @@ public static class MetricCatalogue
         NetworkDownload, NetworkUpload,
     ];
 
+    /// <summary>The Metric a Component's card graphs by default: how hard it is working.</summary>
+    public static Metric Main(Component component) => component switch
+    {
+        Component.Cpu => CpuUsage,
+        Component.Gpu => GpuUsage,
+        Component.Ram => RamUsage,
+        Component.Disk => DiskRead,
+        Component.Network => NetworkDownload,
+        _ => throw new ArgumentOutOfRangeException(nameof(component), component, null),
+    };
+
+    /// <summary>The Component's temperature, graphed on a second axis beside its main Metric, or null if it has none.</summary>
+    public static Metric? Temperature(Component component) => component switch
+    {
+        Component.Cpu => CpuPackageTemperature,
+        Component.Gpu => GpuCoreTemperature,
+        Component.Disk => DiskTemperature,
+        Component.Ram or Component.Network => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(component), component, null),
+    };
+
     public static string DisplayName(Component component) => component switch
     {
         Component.Cpu => "CPU",
