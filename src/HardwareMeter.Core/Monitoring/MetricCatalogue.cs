@@ -15,6 +15,13 @@ public enum Component
 /// <summary>One named, stable quantity the user sees for a Component.</summary>
 public sealed record Metric(Component Component, string DisplayName, string Unit, string NumberFormat)
 {
+    /// <summary>What a Metric shows when it has no value.</summary>
+    public const string Unavailable = "—";
+
+    /// <summary>Formats a Reading of this Metric for display, or "—" when it is missing or has no value.</summary>
+    public string Format(Reading? reading) =>
+        reading is { Value: { } value } r ? Format(value, r.Total) : Unavailable;
+
     /// <summary>
     /// Formats a value for display, for example "0.8 %" or "57 °C", or with its total for a used/total
     /// Metric, for example "7.7 / 11.9 GB".

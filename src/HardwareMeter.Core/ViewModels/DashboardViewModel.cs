@@ -67,7 +67,7 @@ public sealed record MainGraphViewModel(MetricViewModel Metric, MetricViewModel?
 /// <summary>One Metric's current value and Recent history as shown on a card.</summary>
 public sealed class MetricViewModel : ObservableObject
 {
-    public const string Unavailable = "—";
+    public const string Unavailable = Metric.Unavailable;
 
     private string _valueText = Unavailable;
     private string? _unavailableReason;
@@ -111,7 +111,7 @@ public sealed class MetricViewModel : ObservableObject
 
     private void Show(Reading? reading, IReadOnlyList<Reading> history)
     {
-        ValueText = reading?.Value is { } value ? Metric.Format(value, reading.Value.Total) : Unavailable;
+        ValueText = Metric.Format(reading);
         UnavailableReason = reading?.Reason?.Describe();
         History = history;
     }

@@ -5,10 +5,18 @@
     <!-- Windows 10 2004+: the lowest version SkiaSharp.Views.WPF, under the ScottPlot graphs, targets on .NET. -->
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
+    <!-- Only for the Tray icon: WPF has no notification-area icon. -->
+    <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>HardwareMeter</AssemblyName>
     <!-- Requests administrator rights on launch (ADR-0002). -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
+
+  <!-- Windows Forms' implicit usings clash with WPF's types (Application, Color...); TrayIcon names them explicitly. -->
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\HardwareMeter.Core\HardwareMeter.Core.csproj" />
