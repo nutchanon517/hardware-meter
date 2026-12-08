@@ -8,6 +8,9 @@
     <!-- Only for the Tray icon: WPF has no notification-area icon. -->
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>HardwareMeter</AssemblyName>
+    <!-- The app's and the installer's version; raise it for each release so the installer upgrades in place.
+         Numbers only (1.2.3): the installer's file version can't hold a suffix such as -beta. -->
+    <Version>1.0.0</Version>
     <!-- Requests administrator rights on launch (ADR-0002). -->
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- The exe's icon in Explorer, the taskbar and Task Manager. -->

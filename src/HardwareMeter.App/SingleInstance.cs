@@ -8,6 +8,7 @@ namespace HardwareMeter.App;
 /// </summary>
 internal sealed class SingleInstance : IDisposable
 {
+    // The installer's AppMutex (installer\HardwareMeter.iss) uses this name to ask the user to close the app.
     private const string MutexName = @"Local\HardwareMeter.SingleInstance";
     private const string ShowDashboardEventName = @"Local\HardwareMeter.ShowDashboard";
 

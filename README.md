@@ -35,6 +35,24 @@ The app asks for administrator rights on every launch (a UAC prompt), because re
 .\src\HardwareMeter.App\bin\Debug\net10.0-windows10.0.19041.0\HardwareMeter.exe
 ```
 
+## Installer
+
+The installer is built with [Inno Setup 6](https://jrsoftware.org/isinfo.php) (ADR-0003). From a clean checkout, with the .NET 10 SDK and Inno Setup installed (`winget install JRSoftware.InnoSetup`):
+
+```powershell
+.\installer\build.ps1
+```
+
+It publishes the app self-contained for win-x64, so the target PC doesn't need .NET, and writes `artifacts\installer\HardwareMeter-<version>-setup.exe`. The version is `<Version>` in `src\HardwareMeter.App\HardwareMeter.App.csproj`. Raise it for each release.
+
+The installer:
+
+- installs the app to `Program Files\Hardware Meter` with a Start menu shortcut, then runs `winget install namazso.PawnIO`. If winget isn't available or the install fails, it explains why and offers to open PawnIO's official site, [pawnio.eu](https://pawnio.eu/);
+- upgrades in place when run over an older version, keeping the settings and the Start-with-Windows task. A running copy of the app must be closed first; the installer asks;
+- has an uninstaller that removes the app, the Start-with-Windows scheduled task and `%LOCALAPPDATA%\HardwareMeter` (settings and logs). It leaves PawnIO installed, since other tools may share it.
+
+Before a release, check by hand: install on a PC without PawnIO (PawnIO gets installed and CPU temperatures show), install with winget missing (the message and link appear), install a higher version over the old one (settings kept), and uninstall (the app, the `HardwareMeter` task and the settings are gone, and PawnIO is still listed in `winget list namazso.PawnIO`).
+
 ## Troubleshooting
 
 A Metric that can't be read shows "—"; hover over it to see why. Errors, such as the PawnIO driver failing to load, are written to a daily log file in `%LOCALAPPDATA%\HardwareMeter\logs` (`hardwaremeter-yyyy-MM-dd.log`). Files older than 7 days are deleted.
