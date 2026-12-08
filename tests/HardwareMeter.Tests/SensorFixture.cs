@@ -15,6 +15,11 @@ internal static class SensorFixture
     /// <summary>Elevated without PawnIO: CPU temperature, clock and power have no value.</summary>
     public static FakeSensorSource ElevatedWithoutPawnIo() => Load("2-elevated-no-pawnio.json");
 
+    // The dumps don't record these; they were checked on this PC (prototype/FINDINGS.md): Windows is on the
+    // only disk, and the only physical adapter that is up is "Ethernet 5" (Tailscale is a tunnel over it).
+    private const string SystemDisk = "/nvme/0";
+    private static readonly string[] ActiveNetworkAdapters = ["Ethernet 5"];
+
     private static readonly JsonSerializerOptions Options = new()
     {
         PropertyNameCaseInsensitive = true,
@@ -28,8 +33,11 @@ internal static class SensorFixture
         var dump = JsonSerializer.Deserialize<Dump>(File.ReadAllText(path), Options)
                    ?? throw new InvalidOperationException($"Empty fixture {fileName}.");
         var sensors = dump.Sensors.Select(s =>
-            new Sensor(s.HardwareType, s.HardwareName, s.SensorType, s.SensorName, s.Identifier, s.Value));
-        return new FakeSensorSource(sensors, dump.PawnIoInstalled);
+            new Sensor(s.HardwareType, s.HardwareName, s.HardwareIdentifier, s.SensorType, s.SensorName, s.Identifier, s.Value));
+        var source = new FakeSensorSource(sensors, dump.PawnIoInstalled) { SystemDisk = SystemDisk };
+        foreach (var adapter in ActiveNetworkAdapters)
+            source.ActiveNetworkAdapters.Add(source.HardwareIdentifierOf(adapter));
+        return source;
     }
 
     private sealed record Dump(bool PawnIoInstalled, List<DumpedSensor> Sensors);
@@ -37,6 +45,7 @@ internal static class SensorFixture
     private sealed record DumpedSensor(
         string HardwareType,
         string HardwareName,
+        string HardwareIdentifier,
         string SensorType,
         string SensorName,
         string Identifier,
