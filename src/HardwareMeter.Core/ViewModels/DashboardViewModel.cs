@@ -7,11 +7,25 @@ using Component = HardwareMeter.Core.Monitoring.Component;
 
 namespace HardwareMeter.Core.ViewModels;
 
-/// <summary>The Dashboard: one card per Component, in catalogue order.</summary>
-public sealed class DashboardViewModel
+/// <summary>
+/// The Dashboard: one card per Component, in catalogue order, and the Component filter's toolbar that picks which
+/// of them the Overview shows.
+/// </summary>
+public sealed class DashboardViewModel : ObservableObject
 {
-    public DashboardViewModel(MonitoringCore monitoring, LiveSettings settings, IErrorLog log)
+    private readonly LiveSettings _settings;
+    private readonly IErrorLog _log;
+    private readonly IDisplays _displays;
+    private double _width = DashboardLayout.FirstRunWidth;
+    private double _height = DashboardLayout.FirstRunHeight;
+    private Layout _layout;
+    private double _cardWidth;
+
+    public DashboardViewModel(MonitoringCore monitoring, LiveSettings settings, IErrorLog log, IDisplays displays)
     {
+        _settings = settings;
+        _log = log;
+        _displays = displays;
         Cards = MetricCatalogue.All
             .GroupBy(m => m.Component)
             .Select(g => new ComponentCardViewModel(
@@ -20,9 +34,148 @@ public sealed class DashboardViewModel
                 settings,
                 log))
             .ToArray();
+        Filter = Cards.Select(c => new ComponentToggleViewModel(c.Component, settings, log)).ToArray();
+        ShownCards = Shown();
+        Arrange();
+
+        var filter = settings.Current.ComponentFilter;
+        settings.Changed += (_, _) =>
+        {
+            if (settings.Current.ComponentFilter == filter)
+                return;
+            filter = settings.Current.ComponentFilter;
+            ShownCards = Shown();
+            OnPropertyChanged(nameof(ShownCards));
+            Arrange();
+        };
     }
 
+    /// <summary>Every Component's card, whether or not the Component filter shows it.</summary>
     public IReadOnlyList<ComponentCardViewModel> Cards { get; }
+
+    /// <summary>The Component filter's toolbar: one toggle per Component, in catalogue order.</summary>
+    public IReadOnlyList<ComponentToggleViewModel> Filter { get; }
+
+    /// <summary>The cards the Component filter lets through, in catalogue order; never none.</summary>
+    public IReadOnlyList<ComponentCardViewModel> ShownCards { get; private set; }
+
+    /// <summary>How the Overview arranges its cards; picked by <see cref="Resize"/> from the content size alone.</summary>
+    public Layout Layout
+    {
+        get => _layout;
+        private set => SetField(ref _layout, value);
+    }
+
+    /// <summary>Each card's width in Horizontal and Full; NaN in Vertical, where a card takes the whole width.</summary>
+    public double CardWidth
+    {
+        get => _cardWidth;
+        private set
+        {
+            // NaN never equals itself, so it is compared by value here.
+            if (_cardWidth.Equals(value))
+                return;
+            _cardWidth = value;
+            OnPropertyChanged(nameof(CardWidth));
+        }
+    }
+
+    /// <summary>The window's content (title bar excluded) is now this size, in device-independent pixels.</summary>
+    public void Resize(double width, double height)
+    {
+        _width = width;
+        _height = height;
+        Arrange();
+    }
+
+    /// <summary>
+    /// Where the window opens, in physical pixels: where it was left, or on the primary monitor when that spot is no
+    /// longer on a connected monitor. Null on a first run, when the window opens at its default size.
+    /// </summary>
+    public PixelRect? StartBounds() => DashboardPlacement.Restore(_settings.Current.DashboardBounds, _displays.All());
+
+    /// <summary>
+    /// Remembers the window's size and position, in physical pixels. If they can't be saved they last until the app
+    /// closes, and the error is logged.
+    /// </summary>
+    public void RememberBounds(PixelRect bounds)
+    {
+        AppSettings Changed(AppSettings s) => s with { DashboardBounds = bounds };
+        try
+        {
+            _settings.Change(Changed);
+        }
+        catch (Exception e)
+        {
+            _log.Error("Couldn't save the Dashboard's size and position.", e);
+            _settings.ChangeUnsaved(Changed);
+        }
+    }
+
+    private void Arrange()
+    {
+        Layout = DashboardLayout.For(_width, _height);
+        (_, CardWidth) = DashboardLayout.Arrange(Layout, _width, ShownCards.Count);
+    }
+
+    private ComponentCardViewModel[] Shown() =>
+        Cards.Where(c => _settings.Current.ComponentFilter.Contains(c.Component)).ToArray();
+}
+
+/// <summary>
+/// One Component's toggle in the Component filter's toolbar. At least one Component stays selected: turning off the
+/// last one does nothing. The choice is remembered; if it can't be saved it still applies until the app closes, and
+/// the error is logged.
+/// </summary>
+public sealed class ComponentToggleViewModel : ObservableObject
+{
+    private readonly Component _component;
+    private readonly LiveSettings _settings;
+    private readonly IErrorLog _log;
+
+    public ComponentToggleViewModel(Component component, LiveSettings settings, IErrorLog log)
+    {
+        _component = component;
+        _settings = settings;
+        _log = log;
+        Title = MetricCatalogue.DisplayName(component);
+
+        var wasSelected = IsSelected;
+        settings.Changed += (_, _) =>
+        {
+            if (IsSelected == wasSelected)
+                return;
+            wasSelected = IsSelected;
+            OnPropertyChanged(nameof(IsSelected));
+        };
+    }
+
+    public string Title { get; }
+
+    /// <summary>Whether the Overview shows this Component's card. Turning off the last selected one does nothing.</summary>
+    public bool IsSelected
+    {
+        get => _settings.Current.ComponentFilter.Contains(_component);
+        set
+        {
+            if (!value && _settings.Current.ComponentFilter.SequenceEqual([_component]))
+            {
+                // The view's button has already turned itself off; it is told to show this one on again.
+                OnPropertyChanged(nameof(IsSelected));
+                return;
+            }
+            AppSettings Changed(AppSettings s) => s with { ComponentFilter = s.ComponentFilter.With(_component, value) };
+            try
+            {
+                _settings.Change(Changed);
+            }
+            catch (Exception e)
+            {
+                _log.Error($"Couldn't save whether the Dashboard shows {Title}.", e);
+                _settings.ChangeUnsaved(Changed);
+            }
+        }
+    }
 }
 
 /// <summary>
@@ -60,6 +213,9 @@ public sealed class ComponentCardViewModel : ObservableObject
     }
 
     public string Title { get; }
+
+    /// <summary>The Component this card shows.</summary>
+    public Component Component => _component;
 
     public IReadOnlyList<MetricViewModel> Metrics { get; }
 

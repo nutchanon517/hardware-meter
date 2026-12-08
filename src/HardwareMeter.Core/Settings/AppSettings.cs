@@ -25,4 +25,10 @@ public sealed record AppSettings
 
     /// <summary>The Components whose card shows its Detail on the Dashboard; none by default.</summary>
     public ComponentSet OpenDetails { get; init; } = ComponentSet.Empty;
+
+    /// <summary>The Component filter: the Components the Dashboard shows a card for; all five by default, never none.</summary>
+    public ComponentSet ComponentFilter { get; init; } = ComponentSet.All;
+
+    /// <summary>The Dashboard window's last size and position in physical pixels, or <c>null</c> before it was first shown.</summary>
+    public PixelRect? DashboardBounds { get; init; }
 }

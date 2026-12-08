@@ -29,7 +29,7 @@ public sealed class AppCore
         var monitoring = new MonitoringCore(sensors, clock, log);
         // One copy of the settings, shared by the Dashboard, the Tray icon's menu, the Settings window and the Overlay.
         _settings = new LiveSettings(settingsStore);
-        Dashboard = new DashboardViewModel(monitoring, _settings, log);
+        Dashboard = new DashboardViewModel(monitoring, _settings, log, displays);
         Tray = new TrayViewModel(monitoring);
         Overlay = new OverlayViewModel(monitoring, _settings, log);
     }

@@ -3,88 +3,152 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:HardwareMeter.App"
         xmlns:vm="clr-namespace:HardwareMeter.Core.ViewModels;assembly=HardwareMeter.Core"
-        Title="Hardware Meter" Icon="/app.ico" Width="480" SizeToContent="Height" MinHeight="200"
-        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+        Title="Hardware Meter" Icon="/app.ico"
+        Width="976" Height="320" MinWidth="236" MinHeight="140" WindowStartupLocation="CenterScreen"
         Background="{StaticResource WindowBackground}"
         Foreground="{StaticResource PrimaryText}"
         FontFamily="Segoe UI">
-    <!-- Five cards can be taller than a small screen; the window then stops at the screen and scrolls. -->
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <ItemsControl ItemsSource="{Binding Cards}" Margin="16">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate>
-                    <Border Background="{StaticResource CardBackground}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
-                        <StackPanel>
-                            <DockPanel Margin="0,0,0,8">
-                                <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding IsDetailOpen}"
-                                              Style="{StaticResource DetailToggle}"
-                                              ToolTip="Show the graph and min / average / max of the last 10 minutes" />
-                                <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
-                            </DockPanel>
-                            <ItemsControl ItemsSource="{Binding Metrics}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid Margin="0,4">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="14" />
-                                            <!-- The tooltip explains a "—"; it is null, so not shown, while there is a value. -->
-                                            <TextBlock Grid.Column="1" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
-                                                       ToolTipService.InitialShowDelay="200" FontSize="16" FontWeight="SemiBold" />
-                                        </Grid>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                            <!-- The Detail: null while closed, so a closed card's graph is released and not redrawn. -->
-                            <ContentControl Content="{Binding OpenDetail}" Focusable="False">
-                                <!-- Found by type, not set as ContentTemplate: an explicit ContentTemplate is drawn even for null. -->
-                                <ContentControl.Resources>
-                                    <DataTemplate DataType="{x:Type vm:MainGraphViewModel}">
-                                        <StackPanel Margin="0,8,0,0">
-                                            <!-- The main Metric, with the Component's temperature on the right axis where it has one. -->
-                                            <local:HistoryGraph Height="150" Metric="{Binding Metric}"
-                                                                SecondAxisMetric="{Binding Temperature}" />
-                                            <!-- Min / average / max of the graphed Metrics over the Recent history. -->
-                                            <Grid Margin="0,8,0,0" TextElement.FontSize="13"
-                                                  TextElement.Foreground="{StaticResource SecondaryText}">
+    <!-- A first run's content is about 960 × 280 (Horizontal); the window's size adds the title bar and borders.
+         It shrinks to about 220 × 100 of content. A remembered size and position are applied in code-behind. -->
+    <Window.Resources>
+        <ItemsPanelTemplate x:Key="ColumnPanel">
+            <StackPanel />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="RowPanel">
+            <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="GridPanel">
+            <WrapPanel />
+        </ItemsPanelTemplate>
+    </Window.Resources>
+    <!-- The content's size picks the Layout; changing Layout never changes this size, so there is no flicker. -->
+    <DockPanel SizeChanged="OnContentSizeChanged">
+        <!-- The Component filter: one toggle per Component; the last one on can't be turned off. -->
+        <DockPanel DockPanel.Dock="Top" Margin="12,12,12,0">
+            <TextBlock Text="Show" Foreground="{StaticResource SecondaryText}" FontSize="13"
+                       VerticalAlignment="Top" Margin="0,6,8,0" />
+            <ItemsControl ItemsSource="{Binding Filter}" Focusable="False">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <ToggleButton Content="{Binding Title}" IsChecked="{Binding IsSelected}"
+                                      Style="{StaticResource FilterChip}" Margin="0,0,6,6" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+        <!-- Vertical: one column. Horizontal: one row, scrolling sideways. Full: a grid of 2–3 columns. -->
+        <ScrollViewer>
+            <ScrollViewer.Style>
+                <Style TargetType="ScrollViewer">
+                    <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                    <Setter Property="HorizontalScrollBarVisibility" Value="Disabled" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Layout}" Value="{x:Static vm:Layout.Horizontal}">
+                            <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ScrollViewer.Style>
+            <ItemsControl ItemsSource="{Binding ShownCards}" Margin="7" Focusable="False">
+                <ItemsControl.Style>
+                    <Style TargetType="ItemsControl">
+                        <Setter Property="ItemsPanel" Value="{StaticResource ColumnPanel}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Layout}" Value="{x:Static vm:Layout.Horizontal}">
+                                <Setter Property="ItemsPanel" Value="{StaticResource RowPanel}" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Layout}" Value="{x:Static vm:Layout.Full}">
+                                <Setter Property="ItemsPanel" Value="{StaticResource GridPanel}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ItemsControl.Style>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <!-- Margin 5 all round: 10 between cards; the list's own margin of 7 makes 12 at the edges (DashboardLayout). -->
+                        <Border Background="{StaticResource CardBackground}" CornerRadius="8" Padding="16" Margin="5"
+                                VerticalAlignment="Top"
+                                Width="{Binding DataContext.CardWidth, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,8">
+                                    <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding IsDetailOpen}"
+                                                  Style="{StaticResource DetailToggle}"
+                                                  ToolTip="Show the graph and min / average / max of the last 10 minutes" />
+                                    <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <ItemsControl ItemsSource="{Binding Metrics}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,4">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="80" />
-                                                    <ColumnDefinition Width="80" />
-                                                    <ColumnDefinition Width="80" />
+                                                    <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="1" Text="Min" TextAlignment="Right" />
-                                                <TextBlock Grid.Column="2" Text="Avg" TextAlignment="Right" />
-                                                <TextBlock Grid.Column="3" Text="Max" TextAlignment="Right" />
+                                                <!-- Trimmed rather than run into the value on a narrow Horizontal card. -->
+                                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="14"
+                                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" Margin="0,0,8,0" />
+                                                <!-- The tooltip explains a "—"; it is null, so not shown, while there is a value. -->
+                                                <TextBlock Grid.Column="1" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                                           ToolTipService.InitialShowDelay="200" FontSize="16" FontWeight="SemiBold" />
                                             </Grid>
-                                            <ItemsControl ItemsSource="{Binding Metrics}">
-                                                <ItemsControl.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <Grid Margin="0,2" TextElement.FontSize="13">
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="*" />
-                                                                <ColumnDefinition Width="80" />
-                                                                <ColumnDefinition Width="80" />
-                                                                <ColumnDefinition Width="80" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" />
-                                                            <TextBlock Grid.Column="1" Text="{Binding MinText}" TextAlignment="Right" />
-                                                            <TextBlock Grid.Column="2" Text="{Binding AverageText}" TextAlignment="Right" />
-                                                            <TextBlock Grid.Column="3" Text="{Binding MaxText}" TextAlignment="Right" />
-                                                        </Grid>
-                                                    </DataTemplate>
-                                                </ItemsControl.ItemTemplate>
-                                            </ItemsControl>
-                                        </StackPanel>
-                                    </DataTemplate>
-                                </ContentControl.Resources>
-                            </ContentControl>
-                        </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-    </ScrollViewer>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <!-- The Detail: null while closed, so a closed card's graph is released and not redrawn. -->
+                                <ContentControl Content="{Binding OpenDetail}" Focusable="False">
+                                    <!-- Found by type, not set as ContentTemplate: an explicit ContentTemplate is drawn even for null. -->
+                                    <ContentControl.Resources>
+                                        <DataTemplate DataType="{x:Type vm:MainGraphViewModel}">
+                                            <!-- The table's columns share their widths, sized to their text, so it fits a narrow card. -->
+                                            <StackPanel Margin="0,8,0,0" Grid.IsSharedSizeScope="True">
+                                                <!-- The main Metric, with the Component's temperature on the right axis where it has one. -->
+                                                <local:HistoryGraph Height="150" Metric="{Binding Metric}"
+                                                                    SecondAxisMetric="{Binding Temperature}" />
+                                                <!-- Min / average / max of the graphed Metrics over the Recent history. -->
+                                                <Grid Margin="0,8,0,0" TextElement.FontSize="13"
+                                                      TextElement.Foreground="{StaticResource SecondaryText}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Min" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Avg" />
+                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="Max" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="1" Text="Min" TextAlignment="Right" Margin="12,0,0,0" />
+                                                    <TextBlock Grid.Column="2" Text="Avg" TextAlignment="Right" Margin="12,0,0,0" />
+                                                    <TextBlock Grid.Column="3" Text="Max" TextAlignment="Right" Margin="12,0,0,0" />
+                                                </Grid>
+                                                <ItemsControl ItemsSource="{Binding Metrics}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="0,2" TextElement.FontSize="13">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Min" />
+                                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Avg" />
+                                                                    <ColumnDefinition Width="Auto" SharedSizeGroup="Max" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" />
+                                                                <TextBlock Grid.Column="1" Text="{Binding MinText}" TextAlignment="Right" Margin="12,0,0,0" />
+                                                                <TextBlock Grid.Column="2" Text="{Binding AverageText}" TextAlignment="Right" Margin="12,0,0,0" />
+                                                                <TextBlock Grid.Column="3" Text="{Binding MaxText}" TextAlignment="Right" Margin="12,0,0,0" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ContentControl.Resources>
+                                </ContentControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
 </Window>
