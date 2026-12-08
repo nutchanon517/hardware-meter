@@ -29,8 +29,36 @@ _Avoid_: Log, history database
 ### Views
 
 **Dashboard**:
-The main window, with one card per Component showing its Metrics and their Recent history.
+The main window, with one card per shown Component; it is either in Overview or in Focus.
 _Avoid_: Main screen, home page
+
+**Component filter**:
+The user's choice of which Components the Dashboard shows; remembered between runs.
+_Avoid_: Item filter, visibility settings
+
+**Overview**:
+The Dashboard showing every Component the Component filter lets through, even just one, each card with only its Metrics' current values; a card's Detail is hidden until the user opens it.
+_Avoid_: Multi view, grid view
+
+**Focus**:
+A page of its own showing one Component, always with its Detail; reached only by opening a card from Overview, and left with Back.
+_Avoid_: Single view, detail page
+
+**Layout**:
+How the Dashboard arranges its content for the window's current size: Compact, Vertical, Horizontal or Full. Chosen by the window's size alone, never by the user.
+_Avoid_: Mode, view (Overview and Focus are not Layouts)
+
+**Compact**:
+The Layout for a small window: a single Component only, the Compact Component in Overview and the focused one in Focus.
+_Avoid_: Mini mode, widget
+
+**Compact Component**:
+The one Component Compact shows in Overview, picked from a dropdown in Compact itself, whether or not the Component filter shows it; CPU until the user picks one. Remembered between runs.
+_Avoid_: Pinned Component, favourite
+
+**Detail**:
+The graphs and other visualisations of a Component's Recent history, beyond its current values.
+_Avoid_: Expanded card, function
 
 **Tray icon**:
 The app's icon in the Windows notification area, showing the current CPU temperature; it stays when the Dashboard is closed.
