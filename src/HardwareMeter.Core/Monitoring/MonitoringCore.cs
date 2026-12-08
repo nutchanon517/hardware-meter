@@ -22,6 +22,8 @@ public sealed class MonitoringCore
     private readonly IClock _clock;
     private readonly IErrorLog _log;
     private IReadOnlyDictionary<Metric, Reading> _current = new Dictionary<Metric, Reading>();
+    private readonly Dictionary<Metric, RecentHistory> _history = MetricCatalogue.All.ToDictionary(m => m, _ => new RecentHistory());
+    private IReadOnlyDictionary<Metric, IReadOnlyList<Reading>> _historySnapshots = new Dictionary<Metric, IReadOnlyList<Reading>>();
 
     public MonitoringCore(ISensorSource sensors, IClock clock, IErrorLog log)
     {
@@ -36,6 +38,13 @@ public sealed class MonitoringCore
 
     /// <summary>The latest Reading of a Metric, or null before the first tick.</summary>
     public Reading? Current(Metric metric) => _current.TryGetValue(metric, out var reading) ? reading : null;
+
+    /// <summary>
+    /// A Metric's Recent history as of the latest tick, oldest first: at most the last 600 Readings, with
+    /// unavailable ones kept as gaps. Empty before the first tick. Later ticks don't change it.
+    /// </summary>
+    public IReadOnlyList<Reading> History(Metric metric) =>
+        _historySnapshots.TryGetValue(metric, out var history) ? history : [];
 
     private void Tick()
     {
@@ -57,6 +66,10 @@ public sealed class MonitoringCore
         _current = MetricCatalogue.All.ToDictionary(
             m => m,
             m => snapshot is null ? new Reading(at, null, Unavailability.ReadFailed) : SensorMapping.Map(m, snapshot, at));
+
+        foreach (var (metric, reading) in _current)
+            _history[metric].Add(reading);
+        _historySnapshots = _history.ToDictionary(h => h.Key, h => (IReadOnlyList<Reading>)h.Value.Snapshot());
 
         LogNewErrors(previous, readError);
         Updated?.Invoke(this, EventArgs.Empty);

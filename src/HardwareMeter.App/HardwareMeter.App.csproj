@@ -2,7 +2,8 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Windows 10 2004+: the lowest version SkiaSharp.Views.WPF, under the ScottPlot graphs, targets on .NET. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <AssemblyName>HardwareMeter</AssemblyName>
     <!-- Requests administrator rights on launch (ADR-0002). -->
@@ -12,6 +13,10 @@
   <ItemGroup>
     <ProjectReference Include="..\HardwareMeter.Core\HardwareMeter.Core.csproj" />
     <ProjectReference Include="..\HardwareMeter.Sensors\HardwareMeter.Sensors.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ScottPlot.WPF" Version="5.1.59" />
   </ItemGroup>
 
 </Project>

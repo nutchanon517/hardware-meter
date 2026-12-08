@@ -1,10 +1,77 @@
 <Application x:Class="HardwareMeter.App.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- The Dashboard's dark theme. HistoryGraph uses the same colours for the graphs. -->
     <Application.Resources>
         <SolidColorBrush x:Key="WindowBackground" Color="#FF1B1B1F" />
         <SolidColorBrush x:Key="CardBackground" Color="#FF26262C" />
         <SolidColorBrush x:Key="PrimaryText" Color="#FFF2F2F5" />
         <SolidColorBrush x:Key="SecondaryText" Color="#FFA0A0AB" />
+        <SolidColorBrush x:Key="Control" Color="#FF3A3A42" />
+        <SolidColorBrush x:Key="ControlHover" Color="#FF4A4A54" />
+
+        <!-- A card's expand/collapse button: a chevron that points down when collapsed and up when expanded. -->
+        <Style x:Key="ExpandToggle" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="{StaticResource SecondaryText}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="4" Padding="8,2">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="Label" Text="Details" FontSize="13" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Chevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10"
+                                           Margin="6,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Label" Property="Text" Value="Less" />
+                                <Setter TargetName="Chevron" Property="Text" Value="&#xE70E;" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="{StaticResource Control}" />
+                                <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ToolTip">
+            <Setter Property="Background" Value="{StaticResource Control}" />
+            <Setter Property="Foreground" Value="{StaticResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{StaticResource ControlHover}" />
+        </Style>
+
+        <!-- A thin dark scroll bar in place of the light system one. -->
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="10" />
+            <Setter Property="MinWidth" Value="10" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="Bar" Background="{StaticResource Control}" CornerRadius="4" Margin="2" />
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bar" Property="Background" Value="{StaticResource ControlHover}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Application.Resources>
 </Application>
