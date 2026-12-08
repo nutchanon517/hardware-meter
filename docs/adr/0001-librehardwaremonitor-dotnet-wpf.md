@@ -7,3 +7,4 @@ Hardware Meter reads every sensor (CPU, GPU, RAM, disk, network) through LibreHa
 - The app is Windows-only.
 - LibreHardwareMonitorLib is MPL-2.0: consume it unmodified from NuGet; any change to its own source files must be published.
 - Low-level sensors go through the PawnIO driver, which is installed separately once with admin rights (see ADR-0002).
+- One exception: physical memory (RAM used, available and load) is read from Windows with `GlobalMemoryStatusEx`, in the same shape as the library's "Total Memory" Sensors. When the app is elevated, the library's Memory group also probes every RAM module's SPD chip over SMBus for temperatures. That took about 4.4 seconds on every start, and the library has no setting to skip it. The app never showed those temperatures.
