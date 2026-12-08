@@ -1,3 +1,4 @@
+using HardwareMeter.Core.Monitoring;
 using HardwareMeter.Core.Settings;
 
 namespace HardwareMeter.Tests;
@@ -24,6 +25,7 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.Null(settings.OverlayMonitor);
         Assert.False(settings.OverlayVisible);
         Assert.False(settings.StartWithWindows);
+        Assert.Empty(settings.OpenDetails);
     }
 
     [Fact]
@@ -36,6 +38,7 @@ public sealed class SettingsStoreTests : IDisposable
             OverlayMonitor = @"\\.\DISPLAY2",
             OverlayVisible = true,
             StartWithWindows = true,
+            OpenDetails = new ComponentSet([Component.Network, Component.Cpu]),
         };
 
         CreateStore().Save(saved);
@@ -51,6 +54,9 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData("[1, 2, 3]")]
     [InlineData("""{ "OverlayCorner": "Middle" }""")]
     [InlineData("""{ "OverlayHotkey": null }""")]
+    [InlineData("""{ "OpenDetails": null }""")]
+    [InlineData("""{ "OpenDetails": ["Cpu", "Printer"] }""")]
+    [InlineData("""{ "OpenDetails": [0] }""")]
     public void A_corrupt_settings_file_falls_back_to_the_defaults(string contents)
     {
         Directory.CreateDirectory(_directory);
@@ -72,5 +78,15 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.True(settings.StartWithWindows);
         Assert.Equal("Ctrl+Shift+O", settings.OverlayHotkey);
         Assert.Equal(OverlayCorner.TopRight, settings.OverlayCorner);
+    }
+
+    [Fact]
+    public void Open_Details_are_saved_by_Component_name()
+    {
+        CreateStore().Save(new AppSettings { OpenDetails = new ComponentSet([Component.Gpu, Component.Cpu]) });
+
+        var json = File.ReadAllText(Path.Combine(_directory, "settings.json"));
+
+        Assert.Contains("\"OpenDetails\": [\n    \"Cpu\",\n    \"Gpu\"\n  ]", json.ReplaceLineEndings("\n"));
     }
 }

@@ -22,4 +22,7 @@ public sealed record AppSettings
     public bool OverlayVisible { get; init; }
 
     public bool StartWithWindows { get; init; }
+
+    /// <summary>The Components whose card shows its Detail on the Dashboard; none by default.</summary>
+    public ComponentSet OpenDetails { get; init; } = ComponentSet.Empty;
 }

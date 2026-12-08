@@ -11,8 +11,8 @@
         <SolidColorBrush x:Key="ControlHover" Color="#FF4A4A54" />
         <SolidColorBrush x:Key="ErrorText" Color="#FFEF5350" />
 
-        <!-- A card's expand/collapse button: a chevron that points down when collapsed and up when expanded. -->
-        <Style x:Key="ExpandToggle" TargetType="ToggleButton">
+        <!-- A card's Detail button: a chevron that points down while the Detail is closed and up while it is open. -->
+        <Style x:Key="DetailToggle" TargetType="ToggleButton">
             <Setter Property="Foreground" Value="{StaticResource SecondaryText}" />
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Cursor" Value="Hand" />
@@ -21,14 +21,13 @@
                     <ControlTemplate TargetType="ToggleButton">
                         <Border x:Name="Chrome" Background="{TemplateBinding Background}" CornerRadius="4" Padding="8,2">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock x:Name="Label" Text="Details" FontSize="13" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Label" Text="Detail" FontSize="13" VerticalAlignment="Center" />
                                 <TextBlock x:Name="Chevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10"
                                            Margin="6,0,0,0" VerticalAlignment="Center" />
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Label" Property="Text" Value="Less" />
                                 <Setter TargetName="Chevron" Property="Text" Value="&#xE70E;" />
                             </Trigger>
                             <Trigger Property="IsMouseOver" Value="True">

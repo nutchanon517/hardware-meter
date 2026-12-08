@@ -15,9 +15,9 @@
                     <Border Background="{StaticResource CardBackground}" CornerRadius="8" Padding="16" Margin="0,0,0,12">
                         <StackPanel>
                             <DockPanel Margin="0,0,0,8">
-                                <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding IsExpanded}"
-                                              Style="{StaticResource ExpandToggle}"
-                                              ToolTip="Show a graph for every Metric" />
+                                <ToggleButton DockPanel.Dock="Right" IsChecked="{Binding IsDetailOpen}"
+                                              Style="{StaticResource DetailToggle}"
+                                              ToolTip="Show the graph and min / average / max of the last 10 minutes" />
                                 <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
                             </DockPanel>
                             <ItemsControl ItemsSource="{Binding Metrics}">
@@ -36,21 +36,49 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <!-- The main Metric, with the Component's temperature on the right axis where it has one. -->
-                            <local:HistoryGraph Height="150" Margin="0,8,0,0"
-                                                Metric="{Binding MainGraph.Metric}"
-                                                SecondAxisMetric="{Binding MainGraph.Temperature}" />
-                            <!-- Empty while collapsed, so no hidden graphs are redrawn every tick. -->
-                            <ItemsControl ItemsSource="{Binding ExpandedGraphs}">
-                                <ItemsControl.ItemTemplate>
+                            <!-- The Detail: null while closed, so a closed card's graph is released and not redrawn. -->
+                            <ContentControl Content="{Binding OpenDetail}" Focusable="False">
+                                <ContentControl.ContentTemplate>
                                     <DataTemplate>
-                                        <StackPanel Margin="0,12,0,0">
-                                            <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="13" />
-                                            <local:HistoryGraph Height="110" Metric="{Binding}" />
+                                        <StackPanel Margin="0,8,0,0">
+                                            <!-- The main Metric, with the Component's temperature on the right axis where it has one. -->
+                                            <local:HistoryGraph Height="150" Metric="{Binding Metric}"
+                                                                SecondAxisMetric="{Binding Temperature}" />
+                                            <!-- Min / average / max of the graphed Metrics over the Recent history. -->
+                                            <Grid Margin="0,8,0,0" TextElement.FontSize="13"
+                                                  TextElement.Foreground="{StaticResource SecondaryText}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="80" />
+                                                    <ColumnDefinition Width="80" />
+                                                    <ColumnDefinition Width="80" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="1" Text="Min" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="2" Text="Avg" TextAlignment="Right" />
+                                                <TextBlock Grid.Column="3" Text="Max" TextAlignment="Right" />
+                                            </Grid>
+                                            <ItemsControl ItemsSource="{Binding Metrics}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid Margin="0,2" TextElement.FontSize="13">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="80" />
+                                                                <ColumnDefinition Width="80" />
+                                                                <ColumnDefinition Width="80" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" />
+                                                            <TextBlock Grid.Column="1" Text="{Binding MinText}" TextAlignment="Right" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding AverageText}" TextAlignment="Right" />
+                                                            <TextBlock Grid.Column="3" Text="{Binding MaxText}" TextAlignment="Right" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
                                         </StackPanel>
                                     </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
+                                </ContentControl.ContentTemplate>
+                            </ContentControl>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
