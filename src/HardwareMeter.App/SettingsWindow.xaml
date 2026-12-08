@@ -1,0 +1,30 @@
+<Window x:Class="HardwareMeter.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Hardware Meter Settings" Width="360" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackground}"
+        Foreground="{StaticResource PrimaryText}"
+        FontFamily="Segoe UI">
+    <StackPanel Margin="16">
+        <CheckBox IsChecked="{Binding StartWithWindows}" Foreground="{StaticResource PrimaryText}" FontSize="14"
+                  VerticalContentAlignment="Center">
+            Start with Windows
+        </CheckBox>
+        <TextBlock Text="Starts in the tray when you sign in, without a UAC prompt."
+                   Foreground="{StaticResource SecondaryText}" FontSize="12" Margin="20,4,0,0" TextWrapping="Wrap" />
+        <!-- Shown only when the last change failed. -->
+        <TextBlock Text="{Binding Error}" Foreground="{StaticResource ErrorText}" FontSize="12" Margin="20,8,0,0"
+                   TextWrapping="Wrap">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Error}" Value="{x:Null}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+    </StackPanel>
+</Window>

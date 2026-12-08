@@ -9,6 +9,7 @@
         <SolidColorBrush x:Key="SecondaryText" Color="#FFA0A0AB" />
         <SolidColorBrush x:Key="Control" Color="#FF3A3A42" />
         <SolidColorBrush x:Key="ControlHover" Color="#FF4A4A54" />
+        <SolidColorBrush x:Key="ErrorText" Color="#FFEF5350" />
 
         <!-- A card's expand/collapse button: a chevron that points down when collapsed and up when expanded. -->
         <Style x:Key="ExpandToggle" TargetType="ToggleButton">

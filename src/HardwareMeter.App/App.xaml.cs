@@ -1,6 +1,7 @@
 using System.Windows;
 using HardwareMeter.Core.Logging;
 using HardwareMeter.Core.Monitoring;
+using HardwareMeter.Core.Settings;
 using HardwareMeter.Core.ViewModels;
 using HardwareMeter.Sensors;
 
@@ -8,20 +9,35 @@ namespace HardwareMeter.App;
 
 /// <summary>
 /// Composition root: wires the real Sensor source and Clock to the Dashboard and the Tray icon. Closing the
-/// Dashboard only hides it; Exit on the Tray icon's menu is the only way to quit.
+/// Dashboard only hides it; Exit on the Tray icon's menu is the only way to quit. Only one copy runs: a second
+/// launch shows this copy's Dashboard and exits. Started at logon (<see cref="ScheduledStartupTask"/>), it
+/// starts in the tray without the Dashboard.
 /// </summary>
 public partial class App : Application
 {
+    private SingleInstance? _singleInstance;
     private LibreHardwareMonitorSensorSource? _sensors;
     private TimerClock? _clock;
     private TrayIcon? _trayIcon;
+    private DailyFileLog? _log;
+    private SettingsWindow? _settingsWindow;
     private bool _exiting;
 
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
-        var log = new DailyFileLog(DailyFileLog.DefaultDirectory, () => DateTimeOffset.Now);
+        var startedAtLogon = e.Args.Contains(ScheduledStartupTask.StartupArgument, StringComparer.OrdinalIgnoreCase);
+        // Checked before the Sensor source opens, so a second launch never starts a second monitoring loop.
+        // A copy started at logon while one already runs just exits rather than pop up the Dashboard.
+        _singleInstance = SingleInstance.TryAcquire(signalRunningCopy: !startedAtLogon);
+        if (_singleInstance is null)
+        {
+            Shutdown();
+            return;
+        }
+
+        var log = _log = new DailyFileLog(DailyFileLog.DefaultDirectory, () => DateTimeOffset.Now);
         DispatcherUnhandledException += (_, args) => log.Error("Unhandled UI error.", args.Exception);
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
             log.Error("Unhandled error.", args.ExceptionObject as Exception);
@@ -42,18 +58,42 @@ public partial class App : Application
             args.Cancel = true;
             MainWindow.Hide();
         };
-        _trayIcon = new TrayIcon(new TrayViewModel(monitoring), Dispatcher, OpenDashboard, Quit);
+        _trayIcon = new TrayIcon(new TrayViewModel(monitoring), Dispatcher, OpenDashboard, OpenSettings, Quit);
+        // Another launch's request arrives on a thread-pool thread; the Dashboard is shown on the UI thread.
+        _singleInstance.ListenForShowDashboard(() => Dispatcher.BeginInvoke(OpenDashboard));
 
-        MainWindow.Show();
+        if (!startedAtLogon)
+            MainWindow.Show();
         _clock.Start();
     }
 
     private void OpenDashboard()
     {
-        MainWindow.Show();
-        if (MainWindow.WindowState == WindowState.Minimized)
-            MainWindow.WindowState = WindowState.Normal;
-        MainWindow.Activate();
+        if (!_exiting)
+            ShowInFront(MainWindow);
+    }
+
+    // One Settings window at a time; it is read from the Settings store each time it opens.
+    private void OpenSettings()
+    {
+        if (_settingsWindow is null)
+        {
+            _settingsWindow = new SettingsWindow
+            {
+                DataContext = new SettingsViewModel(
+                    new JsonSettingsStore(JsonSettingsStore.DefaultPath, _log), new ScheduledStartupTask(), _log!),
+            };
+            _settingsWindow.Closed += (_, _) => _settingsWindow = null;
+        }
+        ShowInFront(_settingsWindow);
+    }
+
+    private static void ShowInFront(Window window)
+    {
+        window.Show();
+        if (window.WindowState == WindowState.Minimized)
+            window.WindowState = WindowState.Normal;
+        window.Activate();
     }
 
     private void Quit()
@@ -67,6 +107,7 @@ public partial class App : Application
         _trayIcon?.Dispose();
         _clock?.Dispose();
         _sensors?.Dispose();
+        _singleInstance?.Dispose();
         base.OnExit(e);
     }
 }

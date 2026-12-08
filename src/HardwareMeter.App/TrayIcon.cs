@@ -11,7 +11,7 @@ namespace HardwareMeter.App;
 
 /// <summary>
 /// The Tray icon: draws the <see cref="TrayViewModel"/>'s temperature into a notification-area icon and
-/// offers Open Dashboard and Exit. WPF has no notification-area icon, so this uses Windows Forms' (ADR-0005).
+/// offers Open Dashboard, Settings and Exit. WPF has no notification-area icon, so this uses Windows Forms' (ADR-0005).
 /// </summary>
 internal sealed class TrayIcon : IDisposable
 {
@@ -24,7 +24,7 @@ internal sealed class TrayIcon : IDisposable
     private int _redrawQueued;
     private bool _disposed;
 
-    public TrayIcon(TrayViewModel tray, Dispatcher dispatcher, Action openDashboard, Action exit)
+    public TrayIcon(TrayViewModel tray, Dispatcher dispatcher, Action openDashboard, Action openSettings, Action exit)
     {
         _tray = tray;
         _dispatcher = dispatcher;
@@ -32,6 +32,8 @@ internal sealed class TrayIcon : IDisposable
         var menu = new Forms.ContextMenuStrip();
         _defaultItemFont = new Font(menu.Font, System.Drawing.FontStyle.Bold);
         menu.Items.Add("Open Dashboard", null, (_, _) => openDashboard()).Font = _defaultItemFont;
+        menu.Items.Add("Settings", null, (_, _) => openSettings());
+        menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => exit());
 
         _icon = new Forms.NotifyIcon { ContextMenuStrip = menu };
