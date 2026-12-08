@@ -284,7 +284,8 @@
                 </Style.Triggers>
             </Style>
         </DockPanel.Style>
-        <ComboBox DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="6,4,6,0" MinWidth="96" FontSize="11"
+        <ComboBox DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="6,4,6,0" MinWidth="96"
+                  Style="{StaticResource ChipDropdown}"
                   ItemsSource="{Binding Cards}" SelectedItem="{Binding CompactCard}" DisplayMemberPath="Title"
                   ToolTip="The Component shown here" AutomationProperties.Name="Compact Component" />
         <Border Style="{StaticResource OverviewCard}" DataContext="{Binding CompactCard}" Margin="4"
