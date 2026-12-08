@@ -26,6 +26,9 @@ public sealed class ComponentSet : IEquatable<ComponentSet>, IReadOnlyCollection
 
     public static ComponentSet Empty { get; } = new([]);
 
+    /// <summary>Every Component.</summary>
+    public static ComponentSet All { get; } = new(Enum.GetValues<Component>());
+
     public int Count => _components.Length;
 
     public bool Contains(Component component) => _components.Contains(component);

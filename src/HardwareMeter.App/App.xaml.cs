@@ -113,6 +113,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        // Exit closes the Dashboard without the Closing that a hide raises, so its bounds are saved here too.
+        (MainWindow as MainWindow)?.RememberBounds();
         _overlayHotkey?.Dispose();
         _hotkeys?.Dispose();
         _trayIcon?.Dispose();

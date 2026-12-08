@@ -26,6 +26,8 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.False(settings.OverlayVisible);
         Assert.False(settings.StartWithWindows);
         Assert.Empty(settings.OpenDetails);
+        Assert.Equal(Enum.GetValues<Component>(), settings.ComponentFilter);
+        Assert.Null(settings.DashboardBounds);
     }
 
     [Fact]
@@ -39,6 +41,8 @@ public sealed class SettingsStoreTests : IDisposable
             OverlayVisible = true,
             StartWithWindows = true,
             OpenDetails = new ComponentSet([Component.Network, Component.Cpu]),
+            ComponentFilter = new ComponentSet([Component.Ram, Component.Gpu]),
+            DashboardBounds = new PixelRect(-1500, 40, 976, 320),
         };
 
         CreateStore().Save(saved);
@@ -57,6 +61,9 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData("""{ "OpenDetails": null }""")]
     [InlineData("""{ "OpenDetails": ["Cpu", "Printer"] }""")]
     [InlineData("""{ "OpenDetails": [0] }""")]
+    [InlineData("""{ "ComponentFilter": null }""")]
+    [InlineData("""{ "ComponentFilter": [] }""")]
+    [InlineData("""{ "ComponentFilter": ["Cpu", "Printer"] }""")]
     public void A_corrupt_settings_file_falls_back_to_the_defaults(string contents)
     {
         Directory.CreateDirectory(_directory);

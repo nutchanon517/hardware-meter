@@ -53,6 +53,9 @@ internal sealed class TestApp
 
     public ComponentCardViewModel Card(string title) => Dashboard.Cards.Single(c => c.Title == title);
 
+    /// <summary>A Component's toggle in the Component filter's toolbar.</summary>
+    public ComponentToggleViewModel Toggle(string title) => Dashboard.Filter.Single(t => t.Title == title);
+
     private MetricViewModel Metric(string card, string name) =>
         Card(card).Metrics.Single(m => m.Name == name);
 }
