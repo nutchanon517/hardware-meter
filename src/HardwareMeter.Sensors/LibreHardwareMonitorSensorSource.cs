@@ -109,7 +109,7 @@ public sealed class LibreHardwareMonitorSensorSource : ISensorSource, IDisposabl
     /// adapter "/nic/{escaped interface GUID}"; filter-driver layers and virtual adapters such as VPN tunnels
     /// and Hyper-V switches drop out, since their traffic also passes through a physical adapter.
     /// </summary>
-    private IReadOnlySet<string> ActiveNetworkAdapters()
+    private IReadOnlySet<string>? ActiveNetworkAdapters()
     {
         try
         {
@@ -126,7 +126,7 @@ public sealed class LibreHardwareMonitorSensorSource : ISensorSource, IDisposabl
             if (!_networkLookupFailing)
                 _log.Error("Finding the active network adapters failed.", e);
             _networkLookupFailing = true;
-            return new HashSet<string>();
+            return null;
         }
     }
 

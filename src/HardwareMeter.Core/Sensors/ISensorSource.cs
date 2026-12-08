@@ -30,10 +30,11 @@ public sealed record SensorSnapshot(IReadOnlyList<Sensor> Sensors, bool PawnIoIn
     public string? SystemDisk { get; init; }
 
     /// <summary>
-    /// The hardware identifiers of the network adapters that are up, excluding loopback and tunnels.
-    /// The library also lists each adapter's filter-driver layers, which never appear here.
+    /// The hardware identifiers of the physical network adapters that are up; empty when offline, null when
+    /// they couldn't be found (the Sensor source logs why). The library also lists each adapter's
+    /// filter-driver layers and virtual adapters, which never appear here.
     /// </summary>
-    public IReadOnlySet<string> ActiveNetworkAdapters { get; init; } = new HashSet<string>();
+    public IReadOnlySet<string>? ActiveNetworkAdapters { get; init; }
 }
 
 /// <summary>

@@ -71,7 +71,7 @@ internal static class SensorMapping
 
     // Excludes adapters that are down and the filter-driver layers, which repeat their adapter's traffic.
     private static readonly HardwareFilter ActiveNetworkAdapters = (s, snapshot) =>
-        s.HardwareType == "Network" && snapshot.ActiveNetworkAdapters.Contains(s.HardwareIdentifier);
+        s.HardwareType == "Network" && snapshot.ActiveNetworkAdapters?.Contains(s.HardwareIdentifier) == true;
 
     private static Rule RuleFor(Metric metric)
     {
@@ -123,9 +123,9 @@ internal static class SensorMapping
         if (metric == MetricCatalogue.DiskTemperature)
             return new(One(SystemDisk, "Temperature", "Composite Temperature"));
         if (metric == MetricCatalogue.NetworkDownload)
-            return new(SumOf(ActiveNetworkAdapters, "Throughput", "Download Speed"), BytesToMegabits);
+            return new(NetworkSpeed("Download Speed"), BytesToMegabits);
         if (metric == MetricCatalogue.NetworkUpload)
-            return new(SumOf(ActiveNetworkAdapters, "Throughput", "Upload Speed"), BytesToMegabits);
+            return new(NetworkSpeed("Upload Speed"), BytesToMegabits);
         throw new ArgumentOutOfRangeException(nameof(metric), metric, "No mapping for this Metric.");
     }
 
@@ -144,27 +144,38 @@ internal static class SensorMapping
         return HasValue(sensor) ? new(sensor.Value!.Value, null) : new(null, Unavailability.NoValue);
     };
 
+    /// <summary>
+    /// The total speed of the active network adapters. With none active the PC is offline, so it is 0; when
+    /// they couldn't be found, the Sensors couldn't be read.
+    /// </summary>
+    private static SensorReader NetworkSpeed(string name)
+    {
+        var sum = AllOf(ActiveNetworkAdapters, "Throughput", n => n == name, values => values.Sum(), whenNone: 0);
+        return snapshot => snapshot.ActiveNetworkAdapters is null ? new(null, Unavailability.ReadFailed) : sum(snapshot);
+    }
+
     /// <summary>The mean of every matching Sensor.</summary>
     private static SensorReader MeanOf(HardwareFilter hardware, string sensorType, Func<string, bool> name) =>
         AllOf(hardware, sensorType, name, values => values.Average());
 
-    /// <summary>The sum of every matching Sensor, for example one per network adapter.</summary>
-    private static SensorReader SumOf(HardwareFilter hardware, string sensorType, string name) =>
-        AllOf(hardware, sensorType, n => n == name, values => values.Sum());
-
     /// <summary>
     /// Combines every matching Sensor. If any of them has no value there is none, since a result from only
-    /// some of them would be misleading.
+    /// some of them would be misleading. If none match, the result is <paramref name="whenNone"/>, or
+    /// "no sensor" without one.
     /// </summary>
     private static SensorReader AllOf(
-        HardwareFilter hardware, string sensorType, Func<string, bool> name, Func<IEnumerable<double>, double> combine) =>
+        HardwareFilter hardware,
+        string sensorType,
+        Func<string, bool> name,
+        Func<IEnumerable<double>, double> combine,
+        double? whenNone = null) =>
         snapshot =>
         {
             var matching = snapshot.Sensors
                 .Where(s => hardware(s, snapshot) && s.SensorType == sensorType && name(s.Name))
                 .ToList();
             if (matching.Count == 0)
-                return new(null, Unavailability.NoSensor);
+                return whenNone is { } none ? new(none, null) : new(null, Unavailability.NoSensor);
             if (!matching.All(HasValue))
                 return new(null, Unavailability.NoValue);
             return new(combine(matching.Select(s => (double)s.Value!.Value)), null);

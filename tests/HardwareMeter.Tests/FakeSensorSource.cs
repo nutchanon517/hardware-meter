@@ -15,6 +15,9 @@ internal sealed class FakeSensorSource(IEnumerable<Sensor> sensors, bool pawnIoI
     /// <summary>The hardware identifiers of the active network adapters, as the real source reports them.</summary>
     public HashSet<string> ActiveNetworkAdapters { get; } = [];
 
+    /// <summary>Makes the snapshot report the active adapters as unknown, as when the real lookup fails.</summary>
+    public bool AdapterLookupFails { get; set; }
+
     private bool _failNextRead;
 
     public SensorSnapshot Read()
@@ -28,7 +31,7 @@ internal sealed class FakeSensorSource(IEnumerable<Sensor> sensors, bool pawnIoI
         return new(_sensors.ToArray(), PawnIoInstalled)
         {
             SystemDisk = SystemDisk,
-            ActiveNetworkAdapters = ActiveNetworkAdapters.ToHashSet(),
+            ActiveNetworkAdapters = AdapterLookupFails ? null : ActiveNetworkAdapters.ToHashSet(),
         };
     }
 

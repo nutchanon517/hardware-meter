@@ -74,15 +74,34 @@ public class DashboardNetworkCardTests
     }
 
     [Fact]
-    public void With_no_active_adapter_Network_shows_a_dash()
+    public void With_no_active_adapter_Network_shows_0_Mbps()
     {
         var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
+        // Offline: no traffic, rather than a missing Sensor.
         app.Sensors.ActiveNetworkAdapters.Clear();
 
         app.Clock.Tick();
 
+        Assert.Equal("0.0 Mbps", app.NetworkMetric("Download").ValueText);
+        Assert.Equal("0.0 Mbps", app.NetworkMetric("Upload").ValueText);
+        Assert.Null(app.NetworkMetric("Download").UnavailableReason);
+    }
+
+    [Fact]
+    public void When_finding_the_active_adapters_fails_Network_shows_that_Sensors_could_not_be_read()
+    {
+        var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
+        app.Sensors.AdapterLookupFails = true;
+
+        app.Clock.Tick();
+
         Assert.Equal("—", app.NetworkMetric("Download").ValueText);
-        Assert.Equal("No sensor found", app.NetworkMetric("Download").UnavailableReason);
+        Assert.Equal("Could not read sensors", app.NetworkMetric("Download").UnavailableReason);
+        Assert.Equal("Could not read sensors", app.NetworkMetric("Upload").UnavailableReason);
+        // Other Metrics are unaffected.
+        Assert.Equal("57 °C", app.CpuMetric("Temperature").ValueText);
+        // The Sensor source logs the failure with its exception; the core doesn't log it again.
+        Assert.Empty(app.ErrorLog.Errors);
     }
 
     [Fact]

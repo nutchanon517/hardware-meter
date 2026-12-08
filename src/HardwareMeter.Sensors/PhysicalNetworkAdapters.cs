@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Runtime.InteropServices;
 
 namespace HardwareMeter.Sensors;
@@ -9,17 +10,8 @@ namespace HardwareMeter.Sensors;
 /// </summary>
 internal static class PhysicalNetworkAdapters
 {
-    // Offsets into MIB_IF_ROW2 (netioapi.h) and MIB_IF_TABLE2, checked on this PC's x64 Windows 11.
-    private const int FirstRowOffset = 8;
-    private const int RowSize = 1352;
-    private const int InterfaceGuidOffset = 12;
-    private const int FlagsOffset = 1152;
-    private const int OperStatusOffset = 1156;
-
-    // InterfaceAndOperStatusFlags bits.
     private const byte HardwareInterface = 0x01;
     private const byte FilterInterface = 0x02;
-
     private const int IfOperStatusUp = 1;
 
     /// <summary>The interface GUIDs of the hardware adapters whose status is up.</summary>
@@ -27,20 +19,21 @@ internal static class PhysicalNetworkAdapters
     {
         var error = GetIfTable2(out var table);
         if (error != 0)
-            throw new System.ComponentModel.Win32Exception(error, "GetIfTable2 failed.");
+            throw new Win32Exception(error, "GetIfTable2 failed.");
         try
         {
             var up = new HashSet<Guid>();
             var count = Marshal.ReadInt32(table);
+            var first = table + Marshal.OffsetOf<MibIfTable2>(nameof(MibIfTable2.Table));
+            var rowSize = Marshal.SizeOf<MibIfRow2>();
             for (var i = 0; i < count; i++)
             {
-                var row = table + FirstRowOffset + (i * RowSize);
-                var flags = Marshal.ReadByte(row + FlagsOffset);
-                if ((flags & HardwareInterface) != 0
-                    && (flags & FilterInterface) == 0
-                    && Marshal.ReadInt32(row + OperStatusOffset) == IfOperStatusUp)
+                var row = Marshal.PtrToStructure<MibIfRow2>(first + (i * rowSize));
+                if ((row.InterfaceAndOperStatusFlags & HardwareInterface) != 0
+                    && (row.InterfaceAndOperStatusFlags & FilterInterface) == 0
+                    && row.OperStatus == IfOperStatusUp)
                 {
-                    up.Add(Marshal.PtrToStructure<Guid>(row + InterfaceGuidOffset));
+                    up.Add(row.InterfaceGuid);
                 }
             }
 
@@ -57,4 +50,73 @@ internal static class PhysicalNetworkAdapters
 
     [DllImport("iphlpapi.dll")]
     private static extern void FreeMibTable(IntPtr memory);
+
+    // The fields are only written by the marshaller.
+#pragma warning disable CS0649, CS0169
+
+    /// <summary>MIB_IF_TABLE2 (netioapi.h): a count followed by that many rows; only the first is declared.</summary>
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MibIfTable2
+    {
+        public uint NumEntries;
+        public MibIfRow2 Table;
+    }
+
+    /// <summary>MIB_IF_ROW2 (netioapi.h), declared in full so the marshaller computes its layout.</summary>
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct MibIfRow2
+    {
+        private const int IfMaxStringSize = 256;
+        private const int IfMaxPhysAddressLength = 32;
+
+        public ulong InterfaceLuid;
+        public uint InterfaceIndex;
+        public Guid InterfaceGuid;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = IfMaxStringSize + 1)]
+        public string Alias;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = IfMaxStringSize + 1)]
+        public string Description;
+        public uint PhysicalAddressLength;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = IfMaxPhysAddressLength)]
+        public byte[] PhysicalAddress;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = IfMaxPhysAddressLength)]
+        public byte[] PermanentPhysicalAddress;
+        public uint Mtu;
+        public uint Type;
+        public int TunnelType;
+        public int MediaType;
+        public int PhysicalMediumType;
+        public int AccessType;
+        public int DirectionType;
+
+        /// <summary>Bit fields: HardwareInterface, FilterInterface, ConnectorPresent, NotAuthenticated, ...</summary>
+        public byte InterfaceAndOperStatusFlags;
+        public int OperStatus;
+        public int AdminStatus;
+        public int MediaConnectState;
+        public Guid NetworkGuid;
+        public int ConnectionType;
+        public ulong TransmitLinkSpeed;
+        public ulong ReceiveLinkSpeed;
+        public ulong InOctets;
+        public ulong InUcastPkts;
+        public ulong InNUcastPkts;
+        public ulong InDiscards;
+        public ulong InErrors;
+        public ulong InUnknownProtos;
+        public ulong InUcastOctets;
+        public ulong InMulticastOctets;
+        public ulong InBroadcastOctets;
+        public ulong OutOctets;
+        public ulong OutUcastPkts;
+        public ulong OutNUcastPkts;
+        public ulong OutDiscards;
+        public ulong OutErrors;
+        public ulong OutUcastOctets;
+        public ulong OutMulticastOctets;
+        public ulong OutBroadcastOctets;
+        public ulong OutQLen;
+    }
+
+#pragma warning restore CS0649, CS0169
 }
