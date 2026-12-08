@@ -10,6 +10,8 @@ The Dashboard shows one card per Component, refreshed every second:
 - Disk: used/total space, read and write speed and temperature of the disk that holds Windows. Space is for the whole disk, including its recovery and EFI partitions;
 - Network: download and upload speed in Mbps, summed over the physical adapters that are connected. Virtual adapters such as VPN tunnels and WSL's switch are left out, since their traffic also passes through a physical adapter. With no adapter connected it shows 0 Mbps.
 
+The Tray icon shows the CPU package temperature, green below 70 °C, yellow from 70 °C to 85 °C and red above 85 °C, or a grey "—" when it can't be read. Hover over it for CPU, GPU and RAM at a glance; click it to open the Dashboard. Closing the Dashboard only hides it: monitoring and the Tray icon keep running. Choose Exit on the Tray icon's menu to quit.
+
 Sizes are in binary units (GB = 1024³ bytes, MB/s = 1024² bytes per second), as Task Manager shows them.
 
 ## Requirements
