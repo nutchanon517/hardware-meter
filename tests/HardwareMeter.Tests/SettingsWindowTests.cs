@@ -166,6 +166,50 @@ public class SettingsWindowTests
     }
 
     [Fact]
+    public void The_Overlay_hotkey_is_Ctrl_Shift_O_by_default()
+    {
+        Assert.Equal("Ctrl+Shift+O", Open().OverlayHotkey);
+    }
+
+    [Fact]
+    public void A_changed_hotkey_is_remembered_as_written_in_one_way()
+    {
+        Open().OverlayHotkey = "alt + ctrl + h";
+
+        Assert.Equal("Ctrl+Alt+H", Open().OverlayHotkey);
+        Assert.Equal("Ctrl+Alt+H", _store.Load().OverlayHotkey);
+    }
+
+    [Fact]
+    public void A_hotkey_that_cannot_be_used_is_not_saved_springs_back_and_says_why()
+    {
+        var settings = Open();
+        var changed = new List<string?>();
+        settings.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        settings.OverlayHotkey = "Shift+O";
+
+        Assert.Equal("Ctrl+Shift+O", settings.OverlayHotkey);
+        Assert.Equal("Ctrl+Shift+O", _store.Load().OverlayHotkey);
+        Assert.Equal(
+            "\"Shift+O\" can't be a hotkey. Hold Ctrl, Alt or Win with a letter, digit, F-key or navigation key.",
+            settings.Error);
+        Assert.Contains(nameof(SettingsViewModel.OverlayHotkey), changed);
+    }
+
+    [Fact]
+    public void When_the_hotkey_cannot_be_saved_it_springs_back_and_says_why()
+    {
+        var settings = Open();
+        _store.FailSave = true;
+
+        settings.OverlayHotkey = "Ctrl+Alt+H";
+
+        Assert.Equal("Ctrl+Shift+O", settings.OverlayHotkey);
+        Assert.Equal("Couldn't save the Overlay hotkey. See the log for details.", settings.Error);
+    }
+
+    [Fact]
     public void When_the_monitor_cannot_be_saved_it_springs_back_and_says_why()
     {
         var settings = Open();

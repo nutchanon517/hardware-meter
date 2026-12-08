@@ -103,6 +103,23 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// The hotkey that toggles the Overlay, such as "Ctrl+Shift+O", saved in one spelling and registered at once.
+    /// One that can't be a hotkey, or can't be saved, keeps the previous value and <see cref="Error"/> says why.
+    /// </summary>
+    public string OverlayHotkey
+    {
+        get => _settings.Current.OverlayHotkey;
+        set
+        {
+            if (Hotkey.TryParse(value, out var hotkey))
+                Save(s => s with { OverlayHotkey = hotkey.ToString() }, "Overlay hotkey");
+            else
+                Error = Hotkey.Unusable(value);
+            OnPropertyChanged(nameof(OverlayHotkey));
+        }
+    }
+
     /// <summary>Why the last change didn't take effect, or <c>null</c>.</summary>
     public string? Error
     {

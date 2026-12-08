@@ -11,7 +11,7 @@ namespace HardwareMeter.App;
 /// Composition root: wires the real Sensor source, Clock and Settings store to the Dashboard, the Tray icon and
 /// the Overlay. Closing the Dashboard only hides it; Exit on the Tray icon's menu is the only way to quit. Only one
 /// copy runs: a second launch shows this copy's Dashboard and exits. Started at logon (<see cref="ScheduledStartupTask"/>), it
-/// starts in the tray without the Dashboard.
+/// starts in the tray without the Dashboard. A global hotkey (<see cref="OverlayHotkey"/>) toggles the Overlay.
 /// </summary>
 public partial class App : Application
 {
@@ -23,6 +23,8 @@ public partial class App : Application
     private SettingsWindow? _settingsWindow;
     private LiveSettings? _settings;
     private OverlayWindow? _overlayWindow;
+    private Win32HotkeyRegistrar? _hotkeys;
+    private OverlayHotkey? _overlayHotkey;
     private bool _exiting;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -65,6 +67,9 @@ public partial class App : Application
         var overlay = new OverlayViewModel(monitoring, _settings, log);
         _overlayWindow = new OverlayWindow(overlay, new ScreenDisplays());
         _trayIcon = new TrayIcon(new TrayViewModel(monitoring), overlay, Dispatcher, OpenDashboard, OpenSettings, Quit);
+        // After the Tray icon, which tells the user if the hotkey can't be registered.
+        _hotkeys = new Win32HotkeyRegistrar();
+        _overlayHotkey = new OverlayHotkey(_settings, overlay, _hotkeys, _trayIcon, log);
         // Another launch's request arrives on a thread-pool thread; the Dashboard is shown on the UI thread.
         _singleInstance.ListenForShowDashboard(() => Dispatcher.BeginInvoke(OpenDashboard));
 
@@ -111,6 +116,8 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _overlayHotkey?.Dispose();
+        _hotkeys?.Dispose();
         _trayIcon?.Dispose();
         _overlayWindow?.Close();
         _clock?.Dispose();

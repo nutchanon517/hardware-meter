@@ -4,6 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Threading;
+using HardwareMeter.Core.Settings;
 using HardwareMeter.Core.ViewModels;
 using Forms = System.Windows.Forms;
 
@@ -11,9 +12,10 @@ namespace HardwareMeter.App;
 
 /// <summary>
 /// The Tray icon: draws the <see cref="TrayViewModel"/>'s temperature into a notification-area icon and
-/// offers Open Dashboard, Show/Hide Overlay, Settings and Exit. WPF has no notification-area icon, so this uses Windows Forms' (ADR-0005).
+/// offers Open Dashboard, Show/Hide Overlay, Settings and Exit, and shows the app's notifications. WPF has no
+/// notification-area icon, so this uses Windows Forms' (ADR-0005).
 /// </summary>
-internal sealed class TrayIcon : IDisposable
+internal sealed class TrayIcon : INotifications, IDisposable
 {
     private readonly TrayViewModel _tray;
     private readonly Dispatcher _dispatcher;
@@ -79,6 +81,13 @@ internal sealed class TrayIcon : IDisposable
         _icon.Icon = _drawn;
         if (previous is not null)
             DestroyIcon(previous);
+    }
+
+    /// <summary>Shown as a Windows notification from the Tray icon. Call on the UI thread.</summary>
+    public void Warn(string title, string text)
+    {
+        if (!_disposed)
+            _icon.ShowBalloonTip(10_000, title, text, Forms.ToolTipIcon.Warning);
     }
 
     // NotifyIcon.Text throws above 127 characters. TrayViewModel stays well under; this keeps a longer
