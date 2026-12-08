@@ -13,6 +13,25 @@
         </CheckBox>
         <TextBlock Text="Starts in the tray when you sign in, without a UAC prompt."
                    Foreground="{StaticResource SecondaryText}" FontSize="12" Margin="20,4,0,0" TextWrapping="Wrap" />
+
+        <TextBlock Text="Overlay" FontSize="14" FontWeight="SemiBold" Margin="0,20,0,0" />
+        <Grid Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Corner" FontSize="14" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <!-- Applied to the Overlay as soon as it is picked. -->
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Corners}" DisplayMemberPath="Label"
+                      SelectedValuePath="Value" SelectedValue="{Binding OverlayCorner}" FontSize="13" />
+            <TextBlock Grid.Row="1" Text="Monitor" FontSize="14" VerticalAlignment="Center" Margin="0,8,12,0" />
+            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Monitors}" DisplayMemberPath="Label"
+                      SelectedItem="{Binding OverlayMonitor}" FontSize="13" Margin="0,8,0,0" />
+        </Grid>
         <!-- Shown only when the last change failed. -->
         <TextBlock Text="{Binding Error}" Foreground="{StaticResource ErrorText}" FontSize="12" Margin="20,8,0,0"
                    TextWrapping="Wrap">

@@ -8,9 +8,9 @@ using HardwareMeter.Sensors;
 namespace HardwareMeter.App;
 
 /// <summary>
-/// Composition root: wires the real Sensor source and Clock to the Dashboard and the Tray icon. Closing the
-/// Dashboard only hides it; Exit on the Tray icon's menu is the only way to quit. Only one copy runs: a second
-/// launch shows this copy's Dashboard and exits. Started at logon (<see cref="ScheduledStartupTask"/>), it
+/// Composition root: wires the real Sensor source, Clock and Settings store to the Dashboard, the Tray icon and
+/// the Overlay. Closing the Dashboard only hides it; Exit on the Tray icon's menu is the only way to quit. Only one
+/// copy runs: a second launch shows this copy's Dashboard and exits. Started at logon (<see cref="ScheduledStartupTask"/>), it
 /// starts in the tray without the Dashboard.
 /// </summary>
 public partial class App : Application
@@ -21,6 +21,8 @@ public partial class App : Application
     private TrayIcon? _trayIcon;
     private DailyFileLog? _log;
     private SettingsWindow? _settingsWindow;
+    private LiveSettings? _settings;
+    private OverlayWindow? _overlayWindow;
     private bool _exiting;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -58,12 +60,18 @@ public partial class App : Application
             args.Cancel = true;
             MainWindow.Hide();
         };
-        _trayIcon = new TrayIcon(new TrayViewModel(monitoring), Dispatcher, OpenDashboard, OpenSettings, Quit);
+        // One copy of the settings, shared by the Tray icon's menu, the Settings window and the Overlay.
+        _settings = new LiveSettings(new JsonSettingsStore(JsonSettingsStore.DefaultPath, log));
+        var overlay = new OverlayViewModel(monitoring, _settings, log);
+        _overlayWindow = new OverlayWindow(overlay, new ScreenDisplays());
+        _trayIcon = new TrayIcon(new TrayViewModel(monitoring), overlay, Dispatcher, OpenDashboard, OpenSettings, Quit);
         // Another launch's request arrives on a thread-pool thread; the Dashboard is shown on the UI thread.
         _singleInstance.ListenForShowDashboard(() => Dispatcher.BeginInvoke(OpenDashboard));
 
         if (!startedAtLogon)
             MainWindow.Show();
+        // Shown again if it was showing when the app last closed.
+        _overlayWindow.Follow();
         _clock.Start();
     }
 
@@ -73,15 +81,14 @@ public partial class App : Application
             ShowInFront(MainWindow);
     }
 
-    // One Settings window at a time; it is read from the Settings store each time it opens.
+    // One Settings window at a time; its monitor list is read each time it opens.
     private void OpenSettings()
     {
         if (_settingsWindow is null)
         {
             _settingsWindow = new SettingsWindow
             {
-                DataContext = new SettingsViewModel(
-                    new JsonSettingsStore(JsonSettingsStore.DefaultPath, _log), new ScheduledStartupTask(), _log!),
+                DataContext = new SettingsViewModel(_settings!, new ScheduledStartupTask(), _log!, new ScreenDisplays()),
             };
             _settingsWindow.Closed += (_, _) => _settingsWindow = null;
         }
@@ -105,6 +112,7 @@ public partial class App : Application
     protected override void OnExit(ExitEventArgs e)
     {
         _trayIcon?.Dispose();
+        _overlayWindow?.Close();
         _clock?.Dispose();
         _sensors?.Dispose();
         _singleInstance?.Dispose();

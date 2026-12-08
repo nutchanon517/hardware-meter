@@ -9,7 +9,10 @@ public class SettingsWindowTests
     private readonly FakeStartupTask _task = new();
     private readonly RecordingErrorLog _log = new();
 
-    private SettingsViewModel Open() => new(_store, _task, _log);
+    private readonly FakeDisplays _displays = new();
+
+    // A new LiveSettings each time, as the app has after a restart.
+    private SettingsViewModel Open() => new(new LiveSettings(_store), _task, _log, _displays);
 
     [Fact]
     public void Start_with_Windows_is_off_by_default()
@@ -88,10 +91,89 @@ public class SettingsWindowTests
     public void Changing_Start_with_Windows_keeps_the_other_settings()
     {
         var store = new InMemorySettingsStore(new AppSettings { OverlayCorner = OverlayCorner.BottomRight });
-        var settings = new SettingsViewModel(store, _task, _log);
+        var settings = new SettingsViewModel(new LiveSettings(store), _task, _log, _displays);
 
         settings.StartWithWindows = true;
 
         Assert.Equal(OverlayCorner.BottomRight, store.Load().OverlayCorner);
+    }
+
+    [Fact]
+    public void The_four_corners_are_offered_and_top_right_is_chosen_by_default()
+    {
+        var settings = Open();
+
+        Assert.Equal(
+            ["Top left", "Top right", "Bottom left", "Bottom right"],
+            settings.Corners.Select(c => c.Label));
+        Assert.Equal(OverlayCorner.TopRight, settings.OverlayCorner);
+    }
+
+    [Fact]
+    public void A_changed_corner_is_remembered()
+    {
+        Open().OverlayCorner = OverlayCorner.BottomLeft;
+
+        Assert.Equal(OverlayCorner.BottomLeft, Open().OverlayCorner);
+    }
+
+    [Fact]
+    public void When_the_corner_cannot_be_saved_it_springs_back_and_says_why()
+    {
+        var settings = Open();
+        var changed = new List<string?>();
+        settings.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        _store.FailSave = true;
+
+        settings.OverlayCorner = OverlayCorner.BottomLeft;
+
+        Assert.Equal(OverlayCorner.TopRight, settings.OverlayCorner);
+        Assert.Equal("Couldn't save the Overlay corner. See the log for details.", settings.Error);
+        Assert.Contains(nameof(SettingsViewModel.OverlayCorner), changed);
+    }
+
+    [Fact]
+    public void The_primary_monitor_is_offered_first_and_chosen_by_default_then_each_connected_monitor()
+    {
+        var settings = Open();
+
+        Assert.Equal(
+            ["Primary monitor", "Display 1 (primary)", "Display 2"],
+            settings.Monitors.Select(m => m.Label));
+        Assert.Null(settings.OverlayMonitor.DeviceName);
+    }
+
+    [Fact]
+    public void A_chosen_monitor_is_remembered()
+    {
+        var settings = Open();
+
+        settings.OverlayMonitor = settings.Monitors.Single(m => m.Label == "Display 2");
+
+        Assert.Equal(@"\\.\DISPLAY2", Open().OverlayMonitor.DeviceName);
+        Assert.Equal(@"\\.\DISPLAY2", _store.Load().OverlayMonitor);
+    }
+
+    [Fact]
+    public void A_chosen_monitor_that_is_disconnected_is_still_shown_as_the_choice()
+    {
+        _store.Save(new AppSettings { OverlayMonitor = @"\\.\DISPLAY3" });
+
+        var settings = Open();
+
+        Assert.Equal("Display 3 (not connected)", settings.OverlayMonitor.Label);
+        Assert.Contains(settings.OverlayMonitor, settings.Monitors);
+    }
+
+    [Fact]
+    public void When_the_monitor_cannot_be_saved_it_springs_back_and_says_why()
+    {
+        var settings = Open();
+        _store.FailSave = true;
+
+        settings.OverlayMonitor = settings.Monitors.Single(m => m.Label == "Display 2");
+
+        Assert.Null(settings.OverlayMonitor.DeviceName);
+        Assert.Equal("Couldn't save the Overlay monitor. See the log for details.", settings.Error);
     }
 }
