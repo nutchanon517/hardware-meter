@@ -26,6 +26,14 @@ _Avoid_: Metric (they are not the same thing)
 The last 10 minutes of Readings for every Metric, kept only while the app runs and lost when it closes.
 _Avoid_: Log, history database
 
+**Threshold**:
+One of a Metric's two user-editable limits, Warning and Critical, with Warning below Critical; a used/total Metric's Thresholds are a percentage of its total. Only temperatures, percentages and used/total Metrics have Thresholds.
+_Avoid_: Min/max (those are the Recent history's summary), limit, alarm
+
+**Status**:
+How worrying a Metric's current Reading is against its Thresholds: Normal (green), Warning (yellow) or Critical (red). A Metric without Thresholds, or without a Reading, has no Status.
+_Avoid_: Level, state, health
+
 ### Views
 
 **Dashboard**:
