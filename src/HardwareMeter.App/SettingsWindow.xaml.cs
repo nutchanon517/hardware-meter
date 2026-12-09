@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using HardwareMeter.Core.Settings;
@@ -39,4 +40,14 @@ public partial class SettingsWindow : Window
         var keyName = Hotkey.KeyName(KeyInterop.VirtualKeyFromKey(key)) ?? key.ToString();
         ((SettingsViewModel)DataContext).OverlayHotkey = Hotkey.Format(hotkeyModifiers, keyName);
     }
+
+    // Enter applies a Threshold field as leaving it does.
+    private void OnThresholdKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+            ((TextBox)sender).GetBindingExpression(TextBox.TextProperty)?.UpdateSource();
+    }
+
+    private void OnResetThresholdsClick(object sender, RoutedEventArgs e) =>
+        ((SettingsViewModel)DataContext).ResetThresholds();
 }

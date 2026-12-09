@@ -34,6 +34,9 @@ public sealed record AppSettings
     /// <summary>The one Component Compact shows in Overview, whether or not the Component filter shows it; CPU by default.</summary>
     public Component CompactComponent { get; init; } = Component.Cpu;
 
+    /// <summary>The Warm and Hot Thresholds of the seven Metrics that have a Band; the spec's table by default.</summary>
+    public Thresholds Thresholds { get; init; } = new();
+
     /// <summary>The Dashboard window's last size and position in physical pixels, or <c>null</c> before it was first shown.</summary>
     public PixelRect? DashboardBounds { get; init; }
 }

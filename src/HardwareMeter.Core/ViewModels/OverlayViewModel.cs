@@ -18,11 +18,11 @@ public sealed class OverlayViewModel : ObservableObject
         _log = log;
         Metrics =
         [
-            new("CPU temp", MetricCatalogue.CpuPackageTemperature, monitoring),
-            new("CPU usage", MetricCatalogue.CpuUsage, monitoring),
-            new("GPU temp", MetricCatalogue.GpuCoreTemperature, monitoring),
-            new("GPU usage", MetricCatalogue.GpuUsage, monitoring),
-            new("RAM usage", MetricCatalogue.RamUsage, monitoring),
+            new("CPU temp", MetricCatalogue.CpuPackageTemperature, monitoring, settings),
+            new("CPU usage", MetricCatalogue.CpuUsage, monitoring, settings),
+            new("GPU temp", MetricCatalogue.GpuCoreTemperature, monitoring, settings),
+            new("GPU usage", MetricCatalogue.GpuUsage, monitoring, settings),
+            new("RAM usage", MetricCatalogue.RamUsage, monitoring, settings),
         ];
         settings.Changed += (_, _) =>
         {
@@ -63,15 +63,23 @@ public sealed class OverlayViewModel : ObservableObject
     }
 }
 
-/// <summary>One Metric on the Overlay: a short label and its current value.</summary>
+/// <summary>One Metric on the Overlay: a short label and its current value, coloured by its Band.</summary>
 public sealed class OverlayMetricViewModel : ObservableObject
 {
     private string _valueText = Metric.Unavailable;
+    private Band? _band;
 
-    public OverlayMetricViewModel(string label, Metric metric, MonitoringCore monitoring)
+    public OverlayMetricViewModel(string label, Metric metric, MonitoringCore monitoring, LiveSettings settings)
     {
         Label = label;
-        monitoring.Updated += (_, _) => ValueText = metric.Format(monitoring.Current(metric));
+        _band = settings.Current.Thresholds.BandOf(metric, null);
+        monitoring.Updated += (_, _) =>
+        {
+            var reading = monitoring.Current(metric);
+            ValueText = metric.Format(reading);
+            Band = settings.Current.Thresholds.BandOf(metric, reading);
+        };
+        settings.Changed += (_, _) => Band = settings.Current.Thresholds.BandOf(metric, monitoring.Current(metric));
     }
 
     /// <summary>A short name such as "CPU temp", short enough for the small panel.</summary>
@@ -82,6 +90,13 @@ public sealed class OverlayMetricViewModel : ObservableObject
     {
         get => _valueText;
         private set => SetField(ref _valueText, value);
+    }
+
+    /// <summary>The current Reading's Band, the same as the Dashboard shows for it.</summary>
+    public Band? Band
+    {
+        get => _band;
+        private set => SetField(ref _band, value);
     }
 }
 

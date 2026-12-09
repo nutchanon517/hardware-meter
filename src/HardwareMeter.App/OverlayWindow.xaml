@@ -16,7 +16,7 @@
                             <ColumnDefinition Width="Auto" MinWidth="64" SharedSizeGroup="Value" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="{Binding Label}" Foreground="#FFC8C8D0" Margin="0,1,12,1" />
-                        <TextBlock Grid.Column="1" Text="{Binding ValueText}" FontWeight="SemiBold" TextAlignment="Right"
+                        <TextBlock Grid.Column="1" Text="{Binding ValueText}" Style="{StaticResource BandedValue}" FontWeight="SemiBold" TextAlignment="Right"
                                    Margin="0,1" />
                     </Grid>
                 </DataTemplate>

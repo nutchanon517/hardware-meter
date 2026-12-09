@@ -22,6 +22,14 @@ _Avoid_: Sample, data point, value
 A raw measurement source exposed by the hardware library, named differently on each machine; only Metrics are shown to the user.
 _Avoid_: Metric (they are not the same thing)
 
+**Threshold**:
+A value at which a Metric's Reading moves into a higher Band, a Reading exactly at it included: each such Metric has one for Warm and one for Hot, which the user can change. Only temperatures and usage percentages have Thresholds.
+_Avoid_: Limit, alert level
+
+**Band**:
+How high a Reading is against its Metric's Thresholds: Normal, Warm or Hot, or Unavailable when it has no value. The Dashboard, the Overlay and the Tray icon all show the same Band for the same Reading.
+_Avoid_: Status (the app's whole purpose is "status"), alert, level
+
 **Recent history**:
 The last 10 minutes of Readings for every Metric, kept only while the app runs and lost when it closes.
 _Avoid_: Log, history database

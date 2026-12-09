@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using HardwareMeter.Core.Logging;
+using HardwareMeter.Core.Monitoring;
 using HardwareMeter.Core.Settings;
 
 namespace HardwareMeter.Core.ViewModels;
@@ -27,6 +29,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _startupTask = startupTask;
         _log = log;
         Monitors = MonitorOptions(displays.All(), settings.Current.OverlayMonitor);
+        Thresholds = Settings.Thresholds.Metrics.Select(m => new ThresholdViewModel(m, this)).ToArray();
     }
 
     /// <summary>The four corners the Overlay can be pinned to, in reading order.</summary>
@@ -120,6 +123,37 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
+    /// <summary>The Warm and Hot Thresholds of each Metric that has a Band, temperatures first.</summary>
+    public IReadOnlyList<ThresholdViewModel> Thresholds { get; }
+
+    /// <summary>Restores every Threshold to the spec's defaults. If that can't be saved nothing changes.</summary>
+    public void ResetThresholds()
+    {
+        Save(s => s with { Thresholds = new Settings.Thresholds() }, "Thresholds");
+        foreach (var row in Thresholds)
+            row.Refresh();
+    }
+
+    /// <summary>The Thresholds a Metric has now.</summary>
+    internal MetricThresholds ThresholdsOf(Metric metric) => _settings.Current.Thresholds.For(metric)!;
+
+    /// <summary>
+    /// Saves a Metric's new Thresholds and applies them at once, or, when they are invalid or can't be saved, keeps
+    /// the old ones and says why in <see cref="Error"/>.
+    /// </summary>
+    internal void ChangeThresholds(Metric metric, string label, MetricThresholds thresholds)
+    {
+        if (Settings.Thresholds.Problem(metric, thresholds) is { } problem)
+        {
+            Error = $"{label}: {problem}";
+            return;
+        }
+        Save(s => s with { Thresholds = s.Thresholds.With(metric, thresholds) }, $"{label} Thresholds");
+    }
+
+    /// <summary>Reports a Threshold that isn't a number.</summary>
+    internal void RejectThreshold(string label) => Error = $"{label}: Enter a number.";
+
     /// <summary>Why the last change didn't take effect, or <c>null</c>.</summary>
     public string? Error
     {
@@ -179,4 +213,70 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [GeneratedRegex(@"^\\\\\.\\DISPLAY(\d+)$", RegexOptions.IgnoreCase)]
     private static partial Regex DisplayNumber();
+}
+
+/// <summary>
+/// One Metric's Thresholds in Settings: two number fields, Warm and Hot. A value that isn't a number, breaks
+/// Warm &lt; Hot or is out of range is rejected: the field springs back and the Settings window's Error says why.
+/// </summary>
+public sealed class ThresholdViewModel : ObservableObject
+{
+    private readonly Metric _metric;
+    private readonly SettingsViewModel _owner;
+
+    internal ThresholdViewModel(Metric metric, SettingsViewModel owner)
+    {
+        _metric = metric;
+        _owner = owner;
+        Label = $"{MetricCatalogue.DisplayName(metric.Component)} {metric.DisplayName.ToLowerInvariant()}";
+    }
+
+    /// <summary>For example "CPU temperature" or "RAM usage".</summary>
+    public string Label { get; }
+
+    /// <summary>"°C" or "%".</summary>
+    public string Unit => _metric.Unit;
+
+    /// <summary>The Warm Threshold, for example "70".</summary>
+    public string Warm
+    {
+        get => Text(_owner.ThresholdsOf(_metric).Warm);
+        set
+        {
+            if (Number(value) is { } warm)
+                _owner.ChangeThresholds(_metric, Label, _owner.ThresholdsOf(_metric) with { Warm = warm });
+            OnPropertyChanged(nameof(Warm));
+        }
+    }
+
+    /// <summary>The Hot Threshold, for example "85".</summary>
+    public string Hot
+    {
+        get => Text(_owner.ThresholdsOf(_metric).Hot);
+        set
+        {
+            if (Number(value) is { } hot)
+                _owner.ChangeThresholds(_metric, Label, _owner.ThresholdsOf(_metric) with { Hot = hot });
+            OnPropertyChanged(nameof(Hot));
+        }
+    }
+
+    /// <summary>Tells the fields the Thresholds changed elsewhere, as Reset to defaults does.</summary>
+    internal void Refresh()
+    {
+        OnPropertyChanged(nameof(Warm));
+        OnPropertyChanged(nameof(Hot));
+    }
+
+    private double? Number(string? text)
+    {
+        // The user's own decimal separator, or a point.
+        if (double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out var value)
+            || double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value))
+            return value;
+        _owner.RejectThreshold(Label);
+        return null;
+    }
+
+    private static string Text(double value) => value.ToString("0.##", CultureInfo.CurrentCulture);
 }

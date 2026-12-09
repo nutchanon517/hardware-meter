@@ -34,7 +34,7 @@ public sealed class DashboardViewModel : ObservableObject
             .GroupBy(m => m.Component)
             .Select(g => new ComponentCardViewModel(
                 g.Key,
-                g.Select(m => new MetricViewModel(m, monitoring)).ToArray(),
+                g.Select(m => new MetricViewModel(m, monitoring, settings)).ToArray(),
                 settings,
                 log))
             .ToArray();
@@ -372,11 +372,19 @@ public sealed class MetricViewModel : ObservableObject
     private string _averageText = Unavailable;
     private string _maxText = Unavailable;
     private double? _fraction;
+    private Band? _band;
 
-    public MetricViewModel(Metric metric, MonitoringCore monitoring)
+    public MetricViewModel(Metric metric, MonitoringCore monitoring, LiveSettings settings)
     {
         Metric = metric;
-        monitoring.Updated += (_, _) => Show(monitoring.Current(metric), monitoring.History(metric));
+        _band = settings.Current.Thresholds.BandOf(metric, null);
+        monitoring.Updated += (_, _) =>
+        {
+            var reading = monitoring.Current(metric);
+            Show(reading, monitoring.History(metric));
+            Band = settings.Current.Thresholds.BandOf(metric, reading);
+        };
+        settings.Changed += (_, _) => Band = settings.Current.Thresholds.BandOf(metric, monitoring.Current(metric));
     }
 
     public Metric Metric { get; }
@@ -390,6 +398,16 @@ public sealed class MetricViewModel : ObservableObject
     {
         get => _valueText;
         private set => SetField(ref _valueText, value);
+    }
+
+    /// <summary>
+    /// The current Reading's Band against the Metric's Thresholds, which colours the value; null for a Metric that has
+    /// no Thresholds. Follows a Threshold change at once.
+    /// </summary>
+    public Band? Band
+    {
+        get => _band;
+        private set => SetField(ref _band, value);
     }
 
     /// <summary>Why the value shows "—", for the tooltip; null while it shows a value or before the first tick.</summary>
