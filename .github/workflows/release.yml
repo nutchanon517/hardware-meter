@@ -1,0 +1,86 @@
+name: Release
+
+# Pushing a v* tag (only admins may, by the release-tags-create ruleset) builds the installer from that commit and
+# attaches it to a draft release, with notes drafted from the Conventional Commits since the previous tag. Reword the
+# notes and publish the draft by hand: releases are immutable once published, so the draft is the last chance to
+# check the installer (README, "Installer").
+on:
+  push:
+    tags: ['v*']
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write     # create the draft release and upload the installer
+      id-token: write     # sign the build provenance attestation
+      attestations: write
+    steps:
+      # v6.1+ detects SHA-256 repositories; older versions fail to fetch our 64-char commit IDs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The release notes list the commits since the previous v* tag, so they need the history and tags.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/packages.lock.json'
+
+      - name: Check that the tag matches the app's version
+        id: version
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $version = "$(dotnet msbuild src/HardwareMeter.App/HardwareMeter.App.csproj -getProperty:Version)".Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $version) { throw 'Could not read the app version.' }
+          if ($env:TAG -ne "v$version") {
+            Write-Output "::error::Tag $env:TAG does not match <Version>$version</Version> in HardwareMeter.App.csproj."
+            exit 1
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Install Inno Setup
+        run: choco install innosetup --version 6.7.1 --yes --no-progress
+
+      - name: Run the tests
+        run: dotnet test --configuration Release
+
+      - name: Build the installer
+        shell: pwsh
+        run: ./installer/build.ps1
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: artifacts/installer/HardwareMeter-${{ steps.version.outputs.version }}-setup.exe
+
+      - name: Attach the installer to a draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $installer = "artifacts/installer/HardwareMeter-$env:VERSION-setup.exe"
+          $existing = gh release view $env:TAG --json isDraft 2>$null | ConvertFrom-Json
+          if (-not $existing) {
+            # Notes drafted from the feat and fix commits since the previous release; reword them before publishing.
+            # A rerun keeps the draft's notes, which may already be edited.
+            ./.github/scripts/release-notes.ps1 -Tag $env:TAG -OutFile release-notes.md
+            gh release create $env:TAG $installer --draft --verify-tag --title "Hardware Meter $env:VERSION" --notes-file release-notes.md
+          } elseif ($existing.isDraft) {
+            gh release upload $env:TAG $installer --clobber
+          } else {
+            Write-Output "::error::Release $env:TAG is already published, and published releases are immutable."
+            exit 1
+          }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
