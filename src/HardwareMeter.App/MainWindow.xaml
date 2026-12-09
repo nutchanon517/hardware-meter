@@ -208,7 +208,7 @@
                                                 <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="14"
                                                            TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" Margin="0,0,8,0" />
                                                 <!-- The tooltip explains a "—"; it is null, so not shown, while there is a value. -->
-                                                <TextBlock Grid.Column="1" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                                <TextBlock Grid.Column="1" Text="{Binding ValueText}" Style="{StaticResource BandedValue}" ToolTip="{Binding UnavailableReason}"
                                                            ToolTipService.InitialShowDelay="200" FontSize="16" FontWeight="SemiBold" />
                                             </Grid>
                                         </DataTemplate>
@@ -305,7 +305,7 @@
                         <Viewbox Stretch="Uniform" StretchDirection="DownOnly" Margin="4,0">
                             <StackPanel>
                                 <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="12" />
-                                <TextBlock Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                <TextBlock Text="{Binding ValueText}" Style="{StaticResource BandedValue}" ToolTip="{Binding UnavailableReason}"
                                            FontSize="30" FontWeight="SemiBold" />
                             </StackPanel>
                         </Viewbox>
@@ -335,7 +335,8 @@
                     <DockPanel DockPanel.Dock="Top" Margin="6,6,8,0">
                         <Button Content="Back" Click="OnBackClick" Style="{StaticResource BackButton}"
                                 ToolTip="Back to the Overview (Esc)" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding MainGraph.Metric.ValueText}" ToolTip="{Binding MainGraph.Metric.UnavailableReason}"
+                        <TextBlock DataContext="{Binding MainGraph.Metric}" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                   Style="{StaticResource BandedValue}"
                                    FontSize="16" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"
                                    TextTrimming="CharacterEllipsis" />
                     </DockPanel>
@@ -388,7 +389,7 @@
                                             <DataTemplate>
                                                 <StackPanel Margin="0,3">
                                                     <DockPanel>
-                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding ValueText}" ToolTip="{Binding UnavailableReason}"
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding ValueText}" Style="{StaticResource BandedValue}" ToolTip="{Binding UnavailableReason}"
                                                                    FontSize="13" FontWeight="SemiBold" Margin="10,0,0,0" />
                                                         <TextBlock Text="{Binding Name}" Foreground="{StaticResource SecondaryText}" FontSize="13"
                                                                    TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />

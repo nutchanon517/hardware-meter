@@ -1,41 +1,24 @@
 using System.Globalization;
 using HardwareMeter.Core.Monitoring;
+using HardwareMeter.Core.Settings;
 
 namespace HardwareMeter.Core.ViewModels;
 
-/// <summary>How hot the CPU is, which sets the Tray icon's colour.</summary>
-public enum TemperatureBand
-{
-    /// <summary>The temperature can't be read: a neutral icon.</summary>
-    Unavailable,
-
-    /// <summary>Below 70 °C: green.</summary>
-    Normal,
-
-    /// <summary>70 °C to 85 °C inclusive: yellow.</summary>
-    Warm,
-
-    /// <summary>Above 85 °C: red.</summary>
-    Hot,
-}
-
 /// <summary>
-/// The Tray icon: the CPU package temperature drawn into the icon, coloured by band, and a tooltip
-/// summarising the key Metrics.
+/// The Tray icon: the CPU package temperature drawn into the icon, coloured by its Band against the CPU temperature
+/// Thresholds, and a tooltip summarising the key Metrics.
 /// </summary>
 public sealed class TrayViewModel : ObservableObject
 {
-    public const double WarmFrom = 70;
-    public const double HotAbove = 85;
-
     private string _temperatureText = Metric.Unavailable;
-    private TemperatureBand _band = TemperatureBand.Unavailable;
+    private Band _band = Band.Unavailable;
     private string _tooltip;
 
-    public TrayViewModel(MonitoringCore monitoring)
+    public TrayViewModel(MonitoringCore monitoring, LiveSettings settings)
     {
         _tooltip = Summary(monitoring);
-        monitoring.Updated += (_, _) => Show(monitoring);
+        monitoring.Updated += (_, _) => Show(monitoring, settings);
+        settings.Changed += (_, _) => Band = BandOf(monitoring, settings);
     }
 
     /// <summary>The whole-number CPU package temperature, for example "57", or "—" when it can't be read.</summary>
@@ -45,7 +28,8 @@ public sealed class TrayViewModel : ObservableObject
         private set => SetField(ref _temperatureText, value);
     }
 
-    public TemperatureBand Band
+    /// <summary>The CPU package temperature's Band, which sets the icon's colour: green, yellow, red or neutral.</summary>
+    public Band Band
     {
         get => _band;
         private set => SetField(ref _band, value);
@@ -60,25 +44,19 @@ public sealed class TrayViewModel : ObservableObject
         private set => SetField(ref _tooltip, value);
     }
 
-    /// <summary>
-    /// The band a temperature in °C falls in. It is compared unrounded, as the issue's boundaries (69.9, 85.1)
-    /// require, so 69.9 is Normal even though the icon shows "70".
-    /// </summary>
-    public static TemperatureBand BandOf(double? celsius) => celsius switch
-    {
-        null => TemperatureBand.Unavailable,
-        < WarmFrom => TemperatureBand.Normal,
-        <= HotAbove => TemperatureBand.Warm,
-        _ => TemperatureBand.Hot,
-    };
-
-    private void Show(MonitoringCore monitoring)
+    private void Show(MonitoringCore monitoring, LiveSettings settings)
     {
         var celsius = monitoring.Current(MetricCatalogue.CpuPackageTemperature)?.Value;
         TemperatureText = celsius is { } c ? c.ToString("0", CultureInfo.InvariantCulture) : Metric.Unavailable;
-        Band = BandOf(celsius);
+        Band = BandOf(monitoring, settings);
         Tooltip = Summary(monitoring);
     }
+
+    private static Band BandOf(MonitoringCore monitoring, LiveSettings settings) =>
+        // Through the same path as the Dashboard and the Overlay, so all three show the same Band for the same Reading.
+        settings.Current.Thresholds.BandOf(
+            MetricCatalogue.CpuPackageTemperature, monitoring.Current(MetricCatalogue.CpuPackageTemperature))
+        ?? Band.Unavailable;
 
     private static string Summary(MonitoringCore monitoring)
     {

@@ -1,3 +1,4 @@
+using HardwareMeter.Core.Monitoring;
 using HardwareMeter.Core.ViewModels;
 
 namespace HardwareMeter.Tests;
@@ -10,7 +11,7 @@ public class TrayIconTests
         var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
 
         Assert.Equal("—", app.Tray.TemperatureText);
-        Assert.Equal(TemperatureBand.Unavailable, app.Tray.Band);
+        Assert.Equal(Band.Unavailable, app.Tray.Band);
     }
 
     [Fact]
@@ -22,17 +23,18 @@ public class TrayIconTests
 
         // Fixture: Cpu / Temperature / "CPU Package" = 57.
         Assert.Equal("57", app.Tray.TemperatureText);
-        Assert.Equal(TemperatureBand.Normal, app.Tray.Band);
+        Assert.Equal(Band.Normal, app.Tray.Band);
     }
 
     [Theory]
-    [InlineData(40f, TemperatureBand.Normal)]
-    [InlineData(69.9f, TemperatureBand.Normal)]
-    [InlineData(70f, TemperatureBand.Warm)]
-    [InlineData(85f, TemperatureBand.Warm)]
-    [InlineData(85.1f, TemperatureBand.Hot)]
-    [InlineData(101f, TemperatureBand.Hot)]
-    public void The_colour_band_follows_the_temperature_at_the_boundaries(float celsius, TemperatureBand band)
+    [InlineData(40f, Band.Normal)]
+    [InlineData(69.9f, Band.Normal)]
+    [InlineData(70f, Band.Warm)]
+    [InlineData(84.9f, Band.Warm)]
+    [InlineData(85f, Band.Hot)]
+    [InlineData(85.1f, Band.Hot)]
+    [InlineData(101f, Band.Hot)]
+    public void The_colour_band_follows_the_temperature_at_the_boundaries(float celsius, Band band)
     {
         var app = TestApp.Start(SensorFixture.ElevatedWithPawnIo());
         app.Sensors.Set("Cpu", "Temperature", "CPU Package", celsius);
@@ -54,7 +56,7 @@ public class TrayIconTests
         app.Clock.Tick();
 
         Assert.Equal("86", app.Tray.TemperatureText);
-        Assert.Equal(TemperatureBand.Hot, app.Tray.Band);
+        Assert.Equal(Band.Hot, app.Tray.Band);
         Assert.Contains(nameof(TrayViewModel.TemperatureText), changed);
         Assert.Contains(nameof(TrayViewModel.Band), changed);
         Assert.Contains(nameof(TrayViewModel.Tooltip), changed);
@@ -68,7 +70,7 @@ public class TrayIconTests
         app.Clock.Tick();
 
         Assert.Equal("—", app.Tray.TemperatureText);
-        Assert.Equal(TemperatureBand.Unavailable, app.Tray.Band);
+        Assert.Equal(Band.Unavailable, app.Tray.Band);
     }
 
     [Fact]
@@ -81,7 +83,7 @@ public class TrayIconTests
         app.Clock.Tick();
 
         Assert.Equal("—", app.Tray.TemperatureText);
-        Assert.Equal(TemperatureBand.Unavailable, app.Tray.Band);
+        Assert.Equal(Band.Unavailable, app.Tray.Band);
     }
 
     [Fact]

@@ -29,6 +29,7 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.Equal(Enum.GetValues<Component>(), settings.ComponentFilter);
         Assert.Null(settings.DashboardBounds);
         Assert.Equal(Component.Cpu, settings.CompactComponent);
+        Assert.Equal(new Thresholds(), settings.Thresholds);
     }
 
     [Fact]
@@ -45,6 +46,11 @@ public sealed class SettingsStoreTests : IDisposable
             ComponentFilter = new ComponentSet([Component.Ram, Component.Gpu]),
             DashboardBounds = new PixelRect(-1500, 40, 976, 320),
             CompactComponent = Component.Network,
+            Thresholds = new Thresholds
+            {
+                CpuTemperature = new MetricThresholds(65.5, 80),
+                RamUsage = new MetricThresholds(80, 100),
+            },
         };
 
         CreateStore().Save(saved);
@@ -69,6 +75,10 @@ public sealed class SettingsStoreTests : IDisposable
     [InlineData("""{ "CompactComponent": "Printer" }""")]
     [InlineData("""{ "CompactComponent": 1 }""")]
     [InlineData("""{ "CompactComponent": null }""")]
+    [InlineData("""{ "Thresholds": null }""")]
+    [InlineData("""{ "Thresholds": { "CpuTemperature": null } }""")]
+    [InlineData("""{ "Thresholds": { "CpuTemperature": { "Warm": 90, "Hot": 80 } } }""")]
+    [InlineData("""{ "Thresholds": { "RamUsage": { "Warm": 50, "Hot": 120 } } }""")]
     public void A_corrupt_settings_file_falls_back_to_the_defaults(string contents)
     {
         Directory.CreateDirectory(_directory);
@@ -90,6 +100,18 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.True(settings.StartWithWindows);
         Assert.Equal("Ctrl+Shift+O", settings.OverlayHotkey);
         Assert.Equal(OverlayCorner.TopRight, settings.OverlayCorner);
+    }
+
+    [Fact]
+    public void A_settings_file_missing_some_Thresholds_keeps_the_defaults_for_those()
+    {
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(Path.Combine(_directory, "settings.json"),
+            """{ "Thresholds": { "DiskTemperature": { "Warm": 45, "Hot": 55 } } }""");
+
+        var settings = CreateStore().Load();
+
+        Assert.Equal(new Thresholds { DiskTemperature = new MetricThresholds(45, 55) }, settings.Thresholds);
     }
 
     [Fact]

@@ -4,6 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Threading;
+using HardwareMeter.Core.Monitoring;
 using HardwareMeter.Core.Settings;
 using HardwareMeter.Core.ViewModels;
 using Forms = System.Windows.Forms;
@@ -22,7 +23,7 @@ internal sealed class TrayIcon : INotifications, IDisposable
     private readonly Forms.NotifyIcon _icon;
     private readonly Font _defaultItemFont;
     private Icon? _drawn;
-    private (string Text, TemperatureBand Band)? _drawnState;
+    private (string Text, Band Band)? _drawnState;
     private int _redrawQueued;
     private bool _disposed;
 
@@ -109,13 +110,13 @@ internal sealed class TrayIcon : INotifications, IDisposable
     }
 
     // The number in white or black on a rounded square of the band's colour, readable on light and dark taskbars.
-    private static Icon Draw(string text, TemperatureBand band)
+    private static Icon Draw(string text, Band band)
     {
         var (background, foreground) = band switch
         {
-            TemperatureBand.Normal => (Color.FromArgb(0x2E, 0x7D, 0x32), Color.White),
-            TemperatureBand.Warm => (Color.FromArgb(0xF9, 0xA8, 0x25), Color.Black),
-            TemperatureBand.Hot => (Color.FromArgb(0xC6, 0x28, 0x28), Color.White),
+            Band.Normal => (Color.FromArgb(0x2E, 0x7D, 0x32), Color.White),
+            Band.Warm => (Color.FromArgb(0xF9, 0xA8, 0x25), Color.Black),
+            Band.Hot => (Color.FromArgb(0xC6, 0x28, 0x28), Color.White),
             _ => (Color.FromArgb(0x61, 0x61, 0x61), Color.White),
         };
 

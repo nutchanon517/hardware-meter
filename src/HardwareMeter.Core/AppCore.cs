@@ -30,7 +30,7 @@ public sealed class AppCore
         // One copy of the settings, shared by the Dashboard, the Tray icon's menu, the Settings window and the Overlay.
         _settings = new LiveSettings(settingsStore);
         Dashboard = new DashboardViewModel(monitoring, _settings, log, displays);
-        Tray = new TrayViewModel(monitoring);
+        Tray = new TrayViewModel(monitoring, _settings);
         Overlay = new OverlayViewModel(monitoring, _settings, log);
     }
 
