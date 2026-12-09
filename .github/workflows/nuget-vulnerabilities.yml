@@ -1,0 +1,67 @@
+name: NuGet vulnerabilities
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Daily, because new advisories are published for packages we already use.
+    - cron: '41 2 * * *'
+
+permissions: {}
+
+jobs:
+  vulnerable-packages:
+    # Restore must resolve the WPF and Windows-only packages as the real build does.
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      # v6.1+ detects SHA-256 repositories; older versions fail to fetch our 64-char commit IDs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore
+      - name: Fail on any vulnerable direct or transitive package
+        shell: pwsh
+        run: |
+          # `dotnet list package --vulnerable` exits 0 even when it finds something, so read its JSON.
+          $raw = dotnet list package --vulnerable --include-transitive --format json
+          if ($LASTEXITCODE -ne 0) { $raw; exit $LASTEXITCODE }
+          $report = $raw | Out-String | ConvertFrom-Json
+
+          foreach ($problem in @($report.problems)) {
+            if ($problem) { Write-Output "::error::$($problem.text)" }
+          }
+
+          $found = foreach ($project in @($report.projects)) {
+            foreach ($framework in @($project.frameworks)) {
+              foreach ($package in @($framework.topLevelPackages) + @($framework.transitivePackages)) {
+                foreach ($vulnerability in @($package.vulnerabilities)) {
+                  if ($vulnerability) {
+                    [pscustomobject]@{
+                      Project   = Split-Path $project.path -Leaf
+                      Framework = $framework.framework
+                      Package   = $package.id
+                      Version   = $package.resolvedVersion
+                      Severity  = $vulnerability.severity
+                      Advisory  = $vulnerability.advisoryurl
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          if ($found) {
+            $found | Format-Table -AutoSize | Out-String -Width 300
+            foreach ($f in $found) {
+              Write-Output "::error::$($f.Package) $($f.Version) ($($f.Severity)) in $($f.Project): $($f.Advisory)"
+            }
+            exit 1
+          }
+          if (@($report.problems | Where-Object { $_ }).Count -gt 0) { exit 1 }
+          Write-Output 'No vulnerable NuGet packages found.'
