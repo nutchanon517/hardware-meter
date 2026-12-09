@@ -35,3 +35,12 @@ updates:
     groups:
       actions:
         patterns: ['*']
+
+  # The .NET SDK pinned in global.json, which CI and local builds both use.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope

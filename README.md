@@ -17,7 +17,7 @@ Sizes are in binary units (GB = 1024³ bytes, MB/s = 1024² bytes per second), a
 ## Requirements
 
 - Windows 10 or 11
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), the version pinned in `global.json` or a later patch of it
 - The PawnIO driver, for CPU temperature, clock and power: `winget install namazso.PawnIO`. Without it, those Metrics show "—" with the tooltip "PawnIO driver not installed".
 - Node.js, only for the commit-message hooks (`npm install`)
 
@@ -28,6 +28,8 @@ dotnet build
 dotnet test
 dotnet run --project src/HardwareMeter.App
 ```
+
+Package versions are locked in each project's `packages.lock.json`. After adding or changing a package, commit the updated lock files too: CI restores in locked mode and fails if they don't match.
 
 The app asks for administrator rights on every launch (a UAC prompt), because reading CPU temperatures through PawnIO needs them (ADR-0002). If you start it from an unelevated terminal, `dotnet run` fails with "The requested operation requires elevation". In that case run the built executable instead, which shows the UAC prompt:
 
