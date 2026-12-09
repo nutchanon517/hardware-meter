@@ -29,7 +29,17 @@ public sealed partial class SettingsViewModel : ObservableObject
         _startupTask = startupTask;
         _log = log;
         Monitors = MonitorOptions(displays.All(), settings.Current.OverlayMonitor);
-        Thresholds = Settings.Thresholds.Metrics.Select(m => new ThresholdViewModel(m, this)).ToArray();
+        Thresholds = Settings.Thresholds.Metrics
+            .Select(m => new ThresholdViewModel(m, settings.Current.Thresholds.For(m)!))
+            .ToArray();
+        foreach (var row in Thresholds)
+        {
+            row.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(ThresholdViewModel.IsChanged))
+                    OnPropertyChanged(nameof(HasUnappliedThresholds));
+            };
+        }
     }
 
     /// <summary>The four corners the Overlay can be pinned to, in reading order.</summary>
@@ -123,36 +133,53 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
     }
 
-    /// <summary>The Warm and Hot Thresholds of each Metric that has a Band, temperatures first.</summary>
+    /// <summary>
+    /// The Warm and Hot Thresholds of each Metric that has a Band, temperatures first. Edits are drafts until
+    /// <see cref="ApplyThresholds"/>.
+    /// </summary>
     public IReadOnlyList<ThresholdViewModel> Thresholds { get; }
 
-    /// <summary>Restores every Threshold to the spec's defaults. If that can't be saved nothing changes.</summary>
-    public void ResetThresholds()
-    {
-        Save(s => s with { Thresholds = new Settings.Thresholds() }, "Thresholds");
-        foreach (var row in Thresholds)
-            row.Refresh();
-    }
-
-    /// <summary>The Thresholds a Metric has now.</summary>
-    internal MetricThresholds ThresholdsOf(Metric metric) => _settings.Current.Thresholds.For(metric)!;
+    /// <summary>Whether any Threshold field has been edited since the Thresholds were last applied.</summary>
+    public bool HasUnappliedThresholds => Thresholds.Any(t => t.IsChanged);
 
     /// <summary>
-    /// Saves a Metric's new Thresholds and applies them at once, or, when they are invalid or can't be saved, keeps
-    /// the old ones and says why in <see cref="Error"/>.
+    /// Saves every Threshold field and applies them at once, while Settings stays open. All are checked first: if
+    /// any isn't a number, is out of range or has Warm not below Hot, nothing is saved, the drafts stay as typed and
+    /// <see cref="Error"/> says which Metric and why. If they can't be saved they stay unapplied.
     /// </summary>
-    internal void ChangeThresholds(Metric metric, string label, MetricThresholds thresholds)
+    public void ApplyThresholds()
     {
-        if (Settings.Thresholds.Problem(metric, thresholds) is { } problem)
+        var thresholds = _settings.Current.Thresholds;
+        foreach (var row in Thresholds)
         {
-            Error = $"{label}: {problem}";
-            return;
+            if (row.Read() is not { } read)
+            {
+                Error = $"{row.Label}: Enter a number.";
+                return;
+            }
+            if (Settings.Thresholds.Problem(row.Metric, read) is { } problem)
+            {
+                Error = $"{row.Label}: {problem}";
+                return;
+            }
+            thresholds = thresholds.With(row.Metric, read);
         }
-        Save(s => s with { Thresholds = s.Thresholds.With(metric, thresholds) }, $"{label} Thresholds");
+        if (Save(s => s with { Thresholds = thresholds }, "Thresholds"))
+            ShowThresholds();
     }
 
-    /// <summary>Reports a Threshold that isn't a number.</summary>
-    internal void RejectThreshold(string label) => Error = $"{label}: Enter a number.";
+    /// <summary>Restores every Threshold to the spec's defaults and drops any drafts. If that can't be saved nothing changes.</summary>
+    public void ResetThresholds()
+    {
+        if (Save(s => s with { Thresholds = new Settings.Thresholds() }, "Thresholds"))
+            ShowThresholds();
+    }
+
+    private void ShowThresholds()
+    {
+        foreach (var row in Thresholds)
+            row.Show(_settings.Current.Thresholds.For(row.Metric)!);
+    }
 
     /// <summary>Why the last change didn't take effect, or <c>null</c>.</summary>
     public string? Error
@@ -161,17 +188,20 @@ public sealed partial class SettingsViewModel : ObservableObject
         private set => SetField(ref _error, value);
     }
 
-    private void Save(Func<AppSettings, AppSettings> change, string what)
+    // Whether the change was saved.
+    private bool Save(Func<AppSettings, AppSettings> change, string what)
     {
         try
         {
             _settings.Change(change);
             Error = null;
+            return true;
         }
         catch (Exception e)
         {
             _log.Error($"Couldn't save the {what}.", e);
             Error = $"Couldn't save the {what}. See the log for details.";
+            return false;
         }
     }
 
@@ -216,67 +246,84 @@ public sealed partial class SettingsViewModel : ObservableObject
 }
 
 /// <summary>
-/// One Metric's Thresholds in Settings: two number fields, Warm and Hot. A value that isn't a number, breaks
-/// Warm &lt; Hot or is out of range is rejected: the field springs back and the Settings window's Error says why.
+/// One Metric's Thresholds in Settings: two number fields, Warm and Hot, holding drafts until the Settings window's
+/// Apply. A field accepts only a number from 0 to 999.99 as it is typed (<see cref="Accepts"/>).
 /// </summary>
-public sealed class ThresholdViewModel : ObservableObject
+public sealed partial class ThresholdViewModel : ObservableObject
 {
-    private readonly Metric _metric;
-    private readonly SettingsViewModel _owner;
+    private MetricThresholds _applied;
+    private string _warm;
+    private string _hot;
 
-    internal ThresholdViewModel(Metric metric, SettingsViewModel owner)
+    internal ThresholdViewModel(Metric metric, MetricThresholds applied)
     {
-        _metric = metric;
-        _owner = owner;
+        Metric = metric;
         Label = $"{MetricCatalogue.DisplayName(metric.Component)} {metric.DisplayName.ToLowerInvariant()}";
+        _applied = applied;
+        _warm = Text(applied.Warm);
+        _hot = Text(applied.Hot);
     }
+
+    internal Metric Metric { get; }
 
     /// <summary>For example "CPU temperature" or "RAM usage".</summary>
     public string Label { get; }
 
     /// <summary>"°C" or "%".</summary>
-    public string Unit => _metric.Unit;
+    public string Unit => Metric.Unit;
 
-    /// <summary>The Warm Threshold, for example "70".</summary>
+    /// <summary>The Warm field, for example "70": the applied Threshold until it is edited.</summary>
     public string Warm
     {
-        get => Text(_owner.ThresholdsOf(_metric).Warm);
-        set
-        {
-            if (Number(value) is { } warm)
-                _owner.ChangeThresholds(_metric, Label, _owner.ThresholdsOf(_metric) with { Warm = warm });
-            OnPropertyChanged(nameof(Warm));
-        }
+        get => _warm;
+        set => Edit(ref _warm, value);
     }
 
-    /// <summary>The Hot Threshold, for example "85".</summary>
+    /// <summary>The Hot field, for example "85": the applied Threshold until it is edited.</summary>
     public string Hot
     {
-        get => Text(_owner.ThresholdsOf(_metric).Hot);
-        set
-        {
-            if (Number(value) is { } hot)
-                _owner.ChangeThresholds(_metric, Label, _owner.ThresholdsOf(_metric) with { Hot = hot });
-            OnPropertyChanged(nameof(Hot));
-        }
+        get => _hot;
+        set => Edit(ref _hot, value);
     }
 
-    /// <summary>Tells the fields the Thresholds changed elsewhere, as Reset to defaults does.</summary>
-    internal void Refresh()
+    /// <summary>Whether either field differs from the applied Thresholds.</summary>
+    public bool IsChanged => _warm != Text(_applied.Warm) || _hot != Text(_applied.Hot);
+
+    /// <summary>
+    /// Whether a field may hold this text: up to three digits, then optionally a point and up to two more, such as
+    /// "85" or "92.5". Anything else, a sign, a space or a comma included, is refused as it is typed or pasted.
+    /// </summary>
+    public static bool Accepts(string text) => FieldText().IsMatch(text);
+
+    /// <summary>The two fields as Thresholds, or null when either isn't a number.</summary>
+    internal MetricThresholds? Read() =>
+        Number(_warm) is { } warm && Number(_hot) is { } hot ? new MetricThresholds(warm, hot) : null;
+
+    /// <summary>Shows newly applied Thresholds in both fields, dropping any draft.</summary>
+    internal void Show(MetricThresholds applied)
     {
+        _applied = applied;
+        _warm = Text(applied.Warm);
+        _hot = Text(applied.Hot);
         OnPropertyChanged(nameof(Warm));
         OnPropertyChanged(nameof(Hot));
+        OnPropertyChanged(nameof(IsChanged));
     }
 
-    private double? Number(string? text)
+    private void Edit(ref string field, string value, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)
     {
-        // The user's own decimal separator, or a point.
-        if (double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out var value)
-            || double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value))
-            return value;
-        _owner.RejectThreshold(Label);
-        return null;
+        var wasChanged = IsChanged;
+        if (!SetField(ref field, value ?? "", name))
+            return;
+        if (IsChanged != wasChanged)
+            OnPropertyChanged(nameof(IsChanged));
     }
 
-    private static string Text(double value) => value.ToString("0.##", CultureInfo.CurrentCulture);
+    private static double? Number(string text) =>
+        double.TryParse(text, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var value) ? value : null;
+
+    private static string Text(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+
+    [GeneratedRegex(@"^\d{0,3}(\.\d{0,2})?$")]
+    private static partial Regex FieldText();
 }

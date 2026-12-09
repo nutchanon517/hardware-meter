@@ -59,7 +59,7 @@
                 <TextBlock Grid.Column="1" Text="Warm" Margin="4,0" />
                 <TextBlock Grid.Column="2" Text="Hot" Margin="4,0" />
             </Grid>
-            <!-- Each field is applied when it loses focus or Enter is pressed; a rejected value springs back. -->
+            <!-- Each field takes only a number, as typed or pasted; edits apply together with Apply or Enter. -->
             <ItemsControl Grid.Row="1" ItemsSource="{Binding Thresholds}" Focusable="False">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -71,11 +71,15 @@
                                 <ColumnDefinition Width="28" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="{Binding Label}" FontSize="13" VerticalAlignment="Center" />
-                            <TextBox Grid.Column="1" Text="{Binding Warm, UpdateSourceTrigger=LostFocus}" FontSize="13"
-                                     Margin="4,0" Padding="2" KeyDown="OnThresholdKeyDown"
+                            <TextBox Grid.Column="1" Text="{Binding Warm, UpdateSourceTrigger=PropertyChanged}" FontSize="13"
+                                     Margin="4,0" Padding="2" MaxLength="6" InputMethod.IsInputMethodEnabled="False"
+                                     KeyDown="OnThresholdKeyDown" PreviewKeyDown="OnThresholdPreviewKeyDown"
+                                     PreviewTextInput="OnThresholdTextInput" DataObject.Pasting="OnThresholdPasting"
                                      AutomationProperties.Name="{Binding Label, StringFormat={}{0} Warm}" />
-                            <TextBox Grid.Column="2" Text="{Binding Hot, UpdateSourceTrigger=LostFocus}" FontSize="13"
-                                     Margin="4,0" Padding="2" KeyDown="OnThresholdKeyDown"
+                            <TextBox Grid.Column="2" Text="{Binding Hot, UpdateSourceTrigger=PropertyChanged}" FontSize="13"
+                                     Margin="4,0" Padding="2" MaxLength="6" InputMethod.IsInputMethodEnabled="False"
+                                     KeyDown="OnThresholdKeyDown" PreviewKeyDown="OnThresholdPreviewKeyDown"
+                                     PreviewTextInput="OnThresholdTextInput" DataObject.Pasting="OnThresholdPasting"
                                      AutomationProperties.Name="{Binding Label, StringFormat={}{0} Hot}" />
                             <TextBlock Grid.Column="3" Text="{Binding Unit}" Foreground="{StaticResource SecondaryText}"
                                        FontSize="13" VerticalAlignment="Center" />
@@ -84,8 +88,13 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </Grid>
-        <Button Content="Reset to defaults" Click="OnResetThresholdsClick" HorizontalAlignment="Left" FontSize="13"
-                Padding="10,3" Margin="0,10,0,0" />
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+            <!-- Enabled while a field differs from the applied Thresholds; applies them without closing Settings. -->
+            <Button Content="Apply" Click="OnApplyThresholdsClick" IsEnabled="{Binding HasUnappliedThresholds}"
+                    FontSize="13" Padding="16,3" />
+            <Button Content="Reset to defaults" Click="OnResetThresholdsClick" FontSize="13" Padding="10,3"
+                    Margin="8,0,0,0" />
+        </StackPanel>
         <!-- Shown only when the last change failed. -->
         <TextBlock Text="{Binding Error}" Foreground="{StaticResource ErrorText}" FontSize="12" Margin="20,8,0,0"
                    TextWrapping="Wrap">

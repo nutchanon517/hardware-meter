@@ -161,6 +161,7 @@ public class BandTests
 
         // Fixture: CPU package 57 °C.
         cpuTemperature.Warm = "50";
+        settings.ApplyThresholds();
 
         Assert.Equal(Band.Warm, app.CpuMetric("Temperature").Band);
         Assert.Equal(Band.Warm, app.Overlay.Metrics.Single(m => m.Label == "CPU temp").Band);
