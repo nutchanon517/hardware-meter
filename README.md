@@ -53,7 +53,9 @@ The installer:
 - upgrades in place when run over an older version, keeping the settings and the Start-with-Windows task. A running copy of the app must be closed first; the installer asks;
 - has an uninstaller that removes the app, the Start-with-Windows scheduled task and `%LOCALAPPDATA%\HardwareMeter` (settings and logs). It leaves PawnIO installed, since other tools may share it.
 
-Before a release, check by hand: install on a PC without PawnIO (PawnIO gets installed and CPU temperatures show), install with winget missing (the message and link appear), install a higher version over the old one (settings kept), and uninstall (the app, the `HardwareMeter` task and the settings are gone, and PawnIO is still listed in `winget list namazso.PawnIO`).
+To release, raise `<Version>`, merge, then push a matching tag (`git tag v1.2.3` then `git push origin v1.2.3`). The Release workflow tests and builds the installer from that tag, attests its provenance, and attaches it to a draft release. Write the notes and publish the draft yourself: a published release can't be changed.
+
+Before publishing a release, check by hand: install on a PC without PawnIO (PawnIO gets installed and CPU temperatures show), install with winget missing (the message and link appear), install a higher version over the old one (settings kept), and uninstall (the app, the `HardwareMeter` task and the settings are gone, and PawnIO is still listed in `winget list namazso.PawnIO`).
 
 ## Troubleshooting
 
